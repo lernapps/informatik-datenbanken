@@ -20,36 +20,43 @@ blocks:
             kann die Datentypen ganze Zahl, Kommazahl, Text und Wahrheitswert unterscheiden und für eine Angabe den
             passenden Datentyp wählen.
 
-            Ein **Datentyp** legt fest, welche Art von Wert in einem Feld stehen darf. In dieser App hat jeder Typ ein
+            Ein **Datentyp** legt fest, welche Art von Wert eine Angabe haben darf. In dieser App hat jeder Typ ein
             Zeichen und eine Farbe:
           en: |
             On the next page every attribute gets a data type. For that you need **data types**: I can tell apart the
             data types integer, decimal number, text and Boolean, and choose the right data type for a piece of
             information.
 
-            A **data type** fixes what kind of value a field may hold. In this app each type has a sign and a colour:
-      - type: vue-component
-        component: DatenModell
-        props:
-          boxes:
-            - name:
-                de: Beispiele
-                en: Examples
-              attributes:
-                - { name: { de: "seiten: 212", en: "seiten: 212" }, type: zahl }
-                - { name: { de: "preis: 12.95", en: "preis: 12.95" }, type: kommazahl }
-                - { name: { de: "titel: Torjäger", en: "titel: Torjäger" }, type: text }
-                - { name: { de: "ausgeliehen: wahr", en: "ausgeliehen: true" }, type: wahrheitswert }
-          words:
-            key: { de: Primärschlüssel, en: primary key }
-            foreign: { de: Fremdschlüssel, en: foreign key }
-            zahl: { de: ganze Zahl, en: integer }
-            kommazahl: { de: Kommazahl, en: decimal number }
-            text: { de: Text, en: text }
-            wahrheitswert: { de: Wahrheitswert, en: Boolean }
-        nojs:
-          de: "Vier Beispiele mit ihrem Datentyp: seiten 212 ist eine ganze Zahl (#), preis 12.95 eine Kommazahl (#.#), titel Torjäger ein Text (Abc), ausgeliehen wahr ein Wahrheitswert (✓/✗)."
-          en: "Four examples with their data type: seiten 212 is an integer (#), preis 12.95 a decimal number (#.#), titel Torjäger text (Abc), ausgeliehen true a Boolean (✓/✗)."
+            A **data type** fixes what kind of value a piece of information may have. In this app each type has a sign and a colour:
+      - type: table
+        caption:
+          de: "Vier Angaben über ein Buch mit ihrem Datentyp, seinem Zeichen und seiner Farbe"
+          en: "Four pieces of information about a book with their data type, its sign and its colour"
+        header:
+          - { de: Angabe, en: Information }
+          - { de: Datentyp, en: Data type }
+          - { de: Zeichen, en: Sign }
+        rows:
+          - [
+              { de: "seiten: 212", en: "seiten (pages): 212" },
+              { de: ganze Zahl, en: integer },
+              { de: "Zeichen #, blau", en: "sign #, blue" },
+            ]
+          - [
+              { de: "preis: 12.95", en: "preis (price): 12.95" },
+              { de: Kommazahl, en: decimal number },
+              { de: "Zeichen #.#, blau", en: "sign #.#, blue" },
+            ]
+          - [
+              { de: "titel: Torjäger", en: "titel (title): Torjäger" },
+              { de: Text, en: text },
+              { de: "Zeichen Abc, violett", en: "sign Abc, violet" },
+            ]
+          - [
+              { de: "ausgeliehen: wahr", en: "ausgeliehen (on loan): true" },
+              { de: Wahrheitswert, en: Boolean },
+              { de: "Zeichen ✓/✗, grün", en: "sign ✓/✗, green" },
+            ]
       - type: text
         text:
           de: |

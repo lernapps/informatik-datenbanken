@@ -152,6 +152,13 @@ blocks:
             Text goes in single quotes: **'Krimi'**. A semicolon ends the query.
       - type: definition
         term:
+          de: Abfrage
+          en: query
+        explanation:
+          de: Eine Anweisung an die Datenbank, die bestimmte Daten heraussucht, zum Beispiel mit SELECT.
+          en: An instruction to the database that picks out certain data, for example with SELECT.
+      - type: definition
+        term:
           de: Ergebnistabelle
           en: result table
         explanation:
@@ -380,11 +387,11 @@ blocks:
                     en: "No book is non-fiction and a comic at the same time. For “one or the other” you need OR."
             - task:
                 de:
-                  Selin erinnert sich nur an das Wort „Spur“ im Titel. Gib Titel und Autor (autor) aller Bücher aus, in deren Titel
-                  „Spur“ vorkommt.
+                  Selin erinnert sich nur an „Spur“ im Titel. Gib Titel und Autor (autor) aller Bücher aus, in deren Titel die
+                  Buchstaben „Spur“ vorkommen, auch in einem längeren Wort wie „Spuren“.
                 en:
-                  Selin only remembers the word “Spur” in the title. Give the title and author (autor) of all books whose title
-                  contains “Spur”.
+                  Selin only remembers “Spur” in the title. Give the title and author (autor) of all books whose title contains
+                  the letters “Spur”, also inside a longer word such as “Spuren”.
               solution: SELECT titel, autor FROM buch WHERE titel LIKE '%Spur%';
               mistakes:
                 - sql: SELECT titel, autor FROM buch WHERE titel = 'Spur';
@@ -410,8 +417,8 @@ blocks:
               mistakes:
                 - sql: SELECT titel FROM buch WHERE genre = 'Krimi' AND seiten < 200;
                   message:
-                    de: "Das sind die kurzen Krimis. Ali will gerade keine Krimis: Setze NOT direkt vor genre = 'Krimi'."
-                    en: "Those are the short crime novels. Ali wants no crime novels: put NOT directly in front of genre = 'Krimi'."
+                    de: "Das sind die kurzen Krimis. Ali will gerade keine Krimis. Wie drehst du die Bedingung genre = 'Krimi' um?"
+                    en: "Those are the short crime novels. Ali wants no crime novels. How do you turn the condition genre = 'Krimi' round?"
                 - sql: SELECT titel FROM buch WHERE NOT genre = 'Krimi' AND seiten <= 200;
                   message:
                     de: "„Weniger als 200“ heißt < 200. Mit <= zählt ein Buch mit genau 200 Seiten mit."
@@ -477,8 +484,8 @@ blocks:
               mistakes:
                 - sql: SELECT vorname, klasse FROM leser WHERE klasse = '9a' AND klasse = '9b' AND klasse = '9c';
                   message:
-                    de: "Deine Abfrage findet niemanden. Niemand ist in drei Klassen zugleich: Für „die eine oder die andere Klasse“ brauchst du OR. Prüfe auch die Kleinschreibung: '9a'."
-                    en: "Your query finds nobody. Nobody is in three classes at once: for “one class or another” you need OR. Check the small letters too: '9a'."
+                    de: "Deine Abfrage findet niemanden. Prüfe zwei Dinge: Niemand ist in drei Klassen zugleich, für „die eine oder die andere Klasse“ brauchst du OR. Und die Klassen stehen klein geschrieben in der Tabelle: '9a'."
+                    en: "Your query finds nobody. Check two things: nobody is in three classes at once, so for “one class or another” you need OR. And the classes are written in small letters in the table: '9a'."
                 - sql: SELECT vorname, klasse FROM leser WHERE klasse LIKE '9%';
                   message:
                     de: "LIKE '9%' findet alle 9. Klassen, auch eine 9d. Gesucht sind nur 9a, 9b und 9c."

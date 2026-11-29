@@ -11,8 +11,8 @@
   anzahl: 87
   felder: 3
 - text:
-    de: "Die Fahrplan-App speichert für jede der 1260 Haltestellen Name, Ort, Linie, Breite und Länge."
-    en: "The timetable app stores name, town, line, latitude and longitude for each of its 1260 stops."
+    de: "Die Fahrplan-App speichert für jede der 1260 Haltestellen Name, Ort, Gleis, Breite und Länge."
+    en: "The timetable app stores name, town, platform, latitude and longitude for each of its 1260 stops."
   anzahl: 1260
   felder: 5
 - text:
@@ -31,8 +31,8 @@
   anzahl: 26
   felder: 4
 - text:
-    de: "Die Schulmensa speichert für jedes ihrer 35 Gerichte Name, Preis, ob es vegetarisch ist, Allergene und Kalorien."
-    en: "The school canteen stores name, price, whether it is vegetarian, allergens and calories for each of its 35 dishes."
+    de: "Die Schulmensa speichert für jedes ihrer 35 Gerichte Name, Preis, ob es vegetarisch ist, Preis für Gäste und Kalorien."
+    en: "The school canteen stores name, price, whether it is vegetarian, price for guests and calories for each of its 35 dishes."
   anzahl: 35
   felder: 5
 - text:

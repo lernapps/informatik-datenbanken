@@ -47,14 +47,14 @@ blocks:
         mistakes:
           - answer: 3000
             message:
-              de: "3000 ist der Wert, der in der Ergebnistabelle steht. Die Tabelle selbst hat nur eine Zeile mit dieser Zahl."
-              en: "3000 is the value in the result table. The table itself has only one row with this number."
+              de: "3000 ist der Wert, der in der Ergebnistabelle steht. Die Ergebnistabelle hat nur eine Zeile mit dieser Zahl."
+              en: "3000 is the value in the result table. The result table has only one row with this number."
         hint:
           de: COUNT(*) gibt keine Bücher aus, sondern eine einzige Zahl.
           en: COUNT(*) does not give out books, but one single number.
         explanation:
-          de: "COUNT(*) fasst alle Zeilen zu einer Zahl zusammen: Die Ergebnistabelle hat eine Zeile, darin steht 3000."
-          en: "COUNT(*) sums up all rows into one number: the result table has one row, and it says 3000."
+          de: "COUNT(*) zählt die Zeilen und gibt eine einzige Zahl aus: Die Ergebnistabelle hat eine Zeile, darin steht 3000."
+          en: "COUNT(*) counts the rows and gives out one single number: the result table has one row, and it says 3000."
   - type: section
     id: erklaerung
     title:
@@ -123,12 +123,12 @@ blocks:
       - type: true-false
         id: ohne-order-by
         text:
-          de: Ohne ORDER BY kommen die Zeilen einer Abfrage immer in derselben Reihenfolge.
-          en: Without ORDER BY the rows of a query always come in the same order.
+          de: Ohne ORDER BY ist garantiert, dass die Zeilen einer Abfrage immer in derselben Reihenfolge kommen.
+          en: Without ORDER BY it is guaranteed that the rows of a query always come in the same order.
         answer: false
         explanation:
-          de: "Ohne ORDER BY legt die Datenbank die Reihenfolge nicht fest; sie kann sich ändern. Wer eine Reihenfolge braucht, schreibt ORDER BY."
-          en: "Without ORDER BY the database does not fix the order; it can change. If you need an order, write ORDER BY."
+          de: "Ohne ORDER BY ist keine Reihenfolge garantiert. Oft bleibt sie gleich, sie kann sich aber ändern, zum Beispiel bei großen Tabellen. Wer eine Reihenfolge braucht, schreibt ORDER BY."
+          en: "Without ORDER BY no order is guaranteed. It often stays the same, but it can change, for example with large tables. If you need an order, write ORDER BY."
   - type: section
     id: uebung
     title:
@@ -207,8 +207,8 @@ blocks:
                     de: "Du zählst alle Bücher. Mit WHERE zählst du nur die Krimis."
                     en: "You count all books. With WHERE you count only the crime novels."
             - task:
-                de: "Wie viele Bücher sind gerade ausgeliehen? Zähle in der Tabelle ausleihe (Datenfelder ausleihe_id, leser_id, buch_id, zurueckgegeben) alle Ausleihen, die noch nicht zurückgegeben sind."
-                en: "How many books are out on loan right now? In the table ausleihe (fields ausleihe_id, leser_id, buch_id, zurueckgegeben = returned), count all loans that have not been returned yet."
+                de: "Wie viele Ausleihen sind noch offen? Zähle in der Tabelle ausleihe (Datenfelder ausleihe_id, leser_id, buch_id, zurueckgegeben) alle Ausleihen, die noch nicht zurückgegeben sind."
+                en: "How many loans are still open? In the table ausleihe (fields ausleihe_id, leser_id, buch_id, zurueckgegeben = returned), count all loans that have not been returned yet."
               solution: SELECT COUNT(*) FROM ausleihe WHERE zurueckgegeben = false;
               mistakes:
                 - sql: SELECT COUNT(*) FROM ausleihe WHERE zurueckgegeben = true;
@@ -246,8 +246,8 @@ blocks:
       - type: text
         text:
           de: |
-            **Lea:** Super, jetzt finden und zählen wir alles. Aber was, wenn sich etwas ändert? Ich bin nämlich in eine
-            andere Klasse gewechselt.
+            **Lea:** Super, jetzt finden und zählen wir alles. Aber was, wenn sich etwas ändert? Wenn zum Beispiel jemand
+            die Klasse wechselt?
           en: |
-            **Lea:** Great, now we can find and count everything. But what if something changes? I've moved to another
-            class, you know.
+            **Lea:** Great, now we can find and count everything. But what if something changes? If somebody changes
+            class, for example?

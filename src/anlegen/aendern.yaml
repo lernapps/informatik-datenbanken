@@ -10,21 +10,21 @@ blocks:
   - type: section
     id: einstieg
     title:
-      de: Lea wechselt die Klasse
-      en: Lea changes class
+      de: Was, wenn jemand die Klasse wechselt?
+      en: What if somebody changes class?
     blocks:
       - type: text
         text:
           de: |
-            **Lea:** Ich bin jetzt in der 9c. Steht das schon in der Datenbank?
+            **Lea:** Angenommen, ich wechsle in die 9c. Wie ändert man das in der Datenbank?
 
-            **Jona:** Noch nicht. Ich ändere deine Klasse.
+            **Jona:** Probieren wir es mit dir aus. Ich ändere deine Klasse.
 
             **Ben:** Aber pass auf, dass du nicht alle in die 9c steckst!
           en: |
-            **Lea:** I'm in 9c now. Is that in the database yet?
+            **Lea:** Suppose I move to 9c. How do you change that in the database?
 
-            **Jona:** Not yet. I'll change your class.
+            **Jona:** Let's try it with you. I'll change your class.
 
             **Ben:** But be careful not to put everybody in 9c!
       - type: text
@@ -50,8 +50,8 @@ blocks:
           - left: { de: SELECT, en: SELECT }
             right: { de: liest nur, en: only reads }
         explanation:
-          de: "INSERT, UPDATE und DELETE ändern die Tabelle. SELECT liest nur und gibt eine Ergebnistabelle zurück."
-          en: "INSERT, UPDATE and DELETE change the table. SELECT only reads and gives back a result table."
+          de: "INSERT, UPDATE und DELETE ändern die Tabelle. SELECT liest nur und gibt eine Ergebnistabelle zurück, eine neue Tabelle mit dem Ergebnis."
+          en: "INSERT, UPDATE and DELETE change the table. SELECT only reads and gives back a result table, a new table with the result."
   - type: section
     id: erklaerung
     title:
@@ -75,7 +75,7 @@ blocks:
           de: |
             - **UPDATE … SET** ändert ein Datenfeld. **WHERE** sagt, in welchen Datensätzen.
             - **DELETE FROM** löscht ganze Datensätze. Auch hier sagt **WHERE**, welche.
-            - Mit dem **Primärschlüssel** im WHERE triffst du genau einen Datensatz.
+            - Mit dem **Primärschlüssel** im WHERE triffst du genau einen Datensatz: Sein Wert kommt nur einmal vor.
 
             **Ohne WHERE** trifft es alle Datensätze der Tabelle. In einem echten Datenbanksystem ist die Änderung dann
             gespeichert. Hier beginnt jede Ausführung wieder mit der Bibliothek vom Anfang, damit du nichts kaputt
@@ -83,7 +83,7 @@ blocks:
           en: |
             - **UPDATE … SET** changes a field. **WHERE** says in which records.
             - **DELETE FROM** deletes whole records. Here too, **WHERE** says which ones.
-            - With the **primary key** in WHERE you hit exactly one record.
+            - With the **primary key** in WHERE you hit exactly one record: its value appears only once.
 
             **Without WHERE** it hits every record of the table. In a real database management system the change is
             then stored. Here every run starts again from the library as it was at the beginning, so you cannot break
@@ -177,8 +177,8 @@ blocks:
           hidden: bibliothek-verdeckt
           tasks:
             - task:
-                de: "Lea (leser_id 7) wechselt in die 9c. Ändere ihre Klasse. Zeige danach vorname und klasse aller Leserinnen und Leser."
-                en: "Lea (leser_id 7) moves to 9c. Change her class (klasse). Then show vorname and klasse of all readers."
+                de: "Angenommen, Lea (leser_id 7) wechselt in die 9c. Ändere ihre Klasse. Zeige danach vorname und klasse aller Leserinnen und Leser."
+                en: "Suppose Lea (leser_id 7) moves to 9c. Change her class (klasse). Then show vorname and klasse of all readers."
               solution: "UPDATE leser SET klasse = '9c' WHERE leser_id = 7; SELECT vorname, klasse FROM leser;"
               mistakes:
                 - sql: "UPDATE leser SET klasse = '9c'; SELECT vorname, klasse FROM leser;"

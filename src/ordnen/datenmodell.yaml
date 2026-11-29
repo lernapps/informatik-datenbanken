@@ -58,8 +58,8 @@ blocks:
               en: Nothing, they are different books
             correct: false
             info:
-              de: "Es sind verschiedene Bücher, aber beide Karten haben dieselben Felder."
-              en: "They are different books, but both cards have the same fields."
+              de: "Es sind verschiedene Bücher, aber beide Karten haben dieselben Angaben."
+              en: "They are different books, but both cards have the same pieces of information."
         explanation:
           de: "Alle Bücher werden mit denselben Angaben beschrieben. Das ist die Idee hinter einem Datenmodell."
           en: "All books are described with the same information. That is the idea behind a data model."
@@ -89,7 +89,7 @@ blocks:
           de: Objekttyp
           en: entity
         explanation:
-          de: "Der Bauplan für gleichartige Objekte, zum Beispiel Buch. Man sagt auch Entitätstyp oder Klasse."
+          de: "Der Sammelbegriff für gleichartige Objekte, zum Beispiel Buch. Man sagt auch Entitätstyp oder Klasse."
           en:
             "The category of objects of the same kind, for example Book. In German schools it is also called Entitätstyp or
             Klasse."
@@ -217,9 +217,9 @@ blocks:
               en: value
         explanation:
           de:
-            "Buch ist der Bauplan, „Torjäger“ ein einzelnes Buch. seiten ist eine Eigenschaft jedes Buchs, 180 ihr Wert bei
+            "Buch ist der Objekttyp, „Torjäger“ ein einzelnes Buch. seiten ist eine Eigenschaft jedes Buchs, 180 ihr Wert bei
             „Torjäger“."
-          en: "Book is the category, “Torjäger” one single book. seiten is a property of every book, 180 its value for
+          en: "Book is the entity, “Torjäger” one single book. seiten is a property of every book, 180 its value for
             “Torjäger”."
       - type: matching
         id: wert-und-attribut
@@ -311,8 +311,8 @@ blocks:
               en: The name must be Books.
             correct: false
             info:
-              de: "Ein Objekttyp heißt im Singular: Buch. Der Kasten steht für jedes einzelne Buch."
-              en: "An entity has a singular name: Book. The box stands for each single book."
+              de: "Ein Objekttyp heißt im Singular: Buch. Der Kasten steht für alle Bücher."
+              en: "An entity has a singular name: Book. The box stands for all books."
           - text:
               de: seiten ist ein Wert, kein Attribut.
               en: seiten is a value, not an attribute.

@@ -27,7 +27,7 @@ description: Use for any content work in this app - researching, writing, extend
 | `ordnen` | `ordnen/datentypen.yaml` | recap: informatik/datentypen | (Recap) die Datentypen ganze Zahl, Kommazahl, Text und Wahrheitswert unterscheiden … |
 | `ordnen` | `ordnen/tabellenschema.yaml` | tabellenschema | ein Datenmodell in ein Tabellenschema mit Datenfeldern und Datentypen überführen und Datensatz und Datenfeld unterscheiden. |
 | `anlegen` | `anlegen/primaerschluessel.yaml` | primaerschluessel | erklären, wozu ein Primärschlüssel dient, und für eine Tabelle einen geeigneten Schlüssel wählen. |
-| `anlegen` | `anlegen/anlegen.yaml`, `anlegen/aendern.yaml` | datenbank-anlegen | eine Datenbanktabelle in einem Datenbanksystem anlegen und Datensätze eingeben, ändern und löschen. |
+| `anlegen` | `anlegen/anlegen.yaml` and, after `zaehlen`, `anlegen/aendern.yaml` | datenbank-anlegen | eine Datenbanktabelle in einem Datenbanksystem anlegen und Datensätze eingeben, ändern und löschen. |
 | `anlegen` | `anlegen/bedingungen.yaml` | recap: informatik/rechnen-und-vergleichen, informatik/logische-verknuepfungen | (Recap) |
 | `anlegen` | `anlegen/abfragen.yaml`, `anlegen/zaehlen.yaml` | sql-abfrage | mit SQL (SELECT, FROM, WHERE) gezielt Spalten und Datensätze aus einer Tabelle abfragen. |
 | `verknuepfen` | `verknuepfen/redundanz.yaml` (ahead: beziehungen-und-fremdschluessel) | redundanz-und-konsistenz | an einem Beispiel erklären, warum doppelt gespeicherte Daten (Redundanz) zu Widersprüchen führen und wie verknüpfte Tabellen das vermeiden. |
@@ -142,3 +142,10 @@ description: Use for any content work in this app - researching, writing, extend
   columns get their own message.
 - Database errors cannot carry a message of the app (a mistake must run): double quotes and `klasse = '9a' OR '9b'`
   are explained in a "Merke" box instead.
+- The characters never change class: Lea's change of class on `anlegen/aendern` is a thought experiment ("Angenommen …");
+  the old `ausleihliste` shows her with last year's class 8b (whole-app subject review found 9b/9c/8b contradicting).
+- A task that asks for a primary key or a data type ends with `DESCRIBE <table>;`, not `SELECT *`: only the schema
+  shows the key (`PRI`) and the type; values alone let a table without key pass.
+- One copy, one open loan: the generator allows at most one open loan per book (`zurueckgegeben = false`).
+- Every term of the term list has one `definition` block in the app (glossary); a page that uses a term again
+  explains it in a sentence.

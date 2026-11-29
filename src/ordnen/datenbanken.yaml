@@ -220,8 +220,8 @@ blocks:
               de: Bücher und Ausleihen
               en: books and loans
         explanation:
-          de: "Überall gibt es sehr viele Datensätze derselben Art, die viele Menschen schnell finden wollen."
-          en: "Everywhere there are very many records of the same kind that many people want to find quickly."
+          de: "Überall gibt es sehr viele Angaben derselben Art, die viele Menschen schnell finden wollen."
+          en: "Everywhere there is very much information of the same kind that many people want to find quickly."
       - type: multiple-choice
         id: wozu-datenbank
         text:

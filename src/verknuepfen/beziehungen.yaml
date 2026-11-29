@@ -100,8 +100,11 @@ blocks:
                 - { name: { de: buch_id, en: buch_id }, type: zahl, key: true }
                 - { name: { de: titel, en: titel }, type: text }
                 - { name: { de: autor, en: autor }, type: text }
+                - { name: { de: genre, en: genre }, type: text }
+                - { name: { de: jahr, en: jahr }, type: zahl }
+                - { name: { de: seiten, en: seiten }, type: zahl }
           links:
-            - { verb: { de: leiht aus, en: borrows }, left: "1", right: "n" }
+            - { verb: { de: hat, en: has }, left: "1", right: "n" }
             - { verb: { de: betrifft, en: is for }, left: "n", right: "1" }
           words:
             key: { de: Primärschlüssel, en: primary key }
@@ -114,21 +117,21 @@ blocks:
           de: |
             Das Datenbankschema der Bibliothek mit drei Tabellen. leser: leser_id (Primärschlüssel), vorname, klasse.
             ausleihe: ausleihe_id (Primärschlüssel), leser_id (Fremdschlüssel), buch_id (Fremdschlüssel),
-            zurueckgegeben. buch: buch_id (Primärschlüssel), titel, autor. Ein Leser leiht viele Ausleihen aus (1:n),
+            zurueckgegeben. buch: buch_id (Primärschlüssel), titel, autor, genre, jahr, seiten. Ein Leser hat viele Ausleihen (1:n),
             viele Ausleihen betreffen ein Buch (n:1).
           en: |
             The database schema of the library with three tables. leser: leser_id (primary key), vorname, klasse.
             ausleihe: ausleihe_id (primary key), leser_id (foreign key), buch_id (foreign key), zurueckgegeben. buch:
-            buch_id (primary key), titel, autor. One reader borrows many loans (1:n), many loans are for one book (n:1).
+            buch_id (primary key), titel, autor, genre, jahr, seiten. One reader has many loans (1:n), many loans are for one book (n:1).
       - type: text
         text:
           de: |
             Das Bild zeigt das **Datenbankschema**: alle Tabellen mit ihren Datenfeldern. Unterstrichen ist der
-            Primärschlüssel, ein Pfeil → markiert einen Fremdschlüssel. Die Linie ist eine **Beziehung**. Die 1 und das
+            Primärschlüssel, ein Pfeil → markiert einen Fremdschlüssel. Jede Linie ist eine **Beziehung**. Die 1 und das
             n sagen: Ein Leser kann viele Ausleihen haben, jede Ausleihe gehört zu genau einem Leser.
           en: |
             The picture shows the **database schema**: all tables with their fields. The primary key is underlined, an
-            arrow → marks a foreign key. The line is a **relationship**. The 1 and the n say: one reader can have many
+            arrow → marks a foreign key. Each line is a **relationship**. The 1 and the n say: one reader can have many
             loans, each loan belongs to exactly one reader.
       - type: definition
         term:
@@ -174,6 +177,20 @@ blocks:
             A field for SQL. It creates the tables leser2 and ausleihe2; REFERENCES makes leser_id in ausleihe2 a
             foreign key. The loan for reader 7 works. The database refuses a loan for reader 99, because that reader
             does not exist.
+      - type: definition
+        term:
+          de: Beziehung
+          en: relationship
+        explanation:
+          de: Eine Verbindung zwischen zwei Objekttypen, zum Beispiel zwischen Leser und Ausleihe.
+          en: A link between two entities, for example between reader and loan.
+      - type: definition
+        term:
+          de: Datenbankschema
+          en: database schema
+        explanation:
+          de: Alle Tabellenschemas einer Datenbank mit ihren Beziehungen.
+          en: All table schemas of a database with their relationships.
   - type: section
     id: beispiel
     title:

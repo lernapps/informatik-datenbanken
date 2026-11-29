@@ -244,9 +244,9 @@ const KLEIN_VERDECKT = {
     [39, 12, 30, true],
     [40, 14, 27, false],
     [41, 11, 30, false],
-    [42, 17, 26, false],
+    [42, 17, 22, false],
     [43, 17, 23, true],
-    [44, 17, 30, false],
+    [44, 17, 24, false],
   ],
   ausleihliste: [
     [1, "Hanna", "9c", "Das Tor im Turm", "Pia Riedel"],
@@ -296,6 +296,14 @@ function gross(seed, { buecher, leser, ausleihen, ersteId, klassen = KLASSEN }) 
     buch_id: aus(buch).buch_id,
     zurueckgegeben: r() < 0.8,
   }));
+  // Ein Exemplar kann nur einmal zugleich ausgeliehen sein: höchstens eine offene Ausleihe je Buch (die Zufallsfolge
+  // bleibt dieselbe, nur spätere offene Ausleihen desselben Buches gelten als zurückgegeben).
+  const offen = new Set();
+  for (const a of ausleihe) {
+    if (a.zurueckgegeben) continue;
+    if (offen.has(a.buch_id)) a.zurueckgegeben = true;
+    else offen.add(a.buch_id);
+  }
   const ausleihliste = ausleihe.slice(0, 40).map((a, i) => {
     const l = leserZeilen.find((x) => x.leser_id === a.leser_id);
     const b = buch.find((x) => x.buch_id === a.buch_id);

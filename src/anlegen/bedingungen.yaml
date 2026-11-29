@@ -63,6 +63,12 @@ blocks:
               en: greater than or equal to
             - de: ja
               en: "yes"
+          - - de: "seiten <= 300"
+              en: "seiten <= 300"
+            - de: kleiner oder gleich
+              en: less than or equal to
+            - de: ja
+              en: "yes"
           - - de: "seiten < 300"
               en: "seiten < 300"
             - de: kleiner als

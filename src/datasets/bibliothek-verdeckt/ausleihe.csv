@@ -10,6 +10,6 @@ ausleihe_id,leser_id,buch_id,zurueckgegeben
 39,12,30,true
 40,14,27,false
 41,11,30,false
-42,17,26,false
+42,17,22,false
 43,17,23,true
-44,17,30,false
+44,17,24,false

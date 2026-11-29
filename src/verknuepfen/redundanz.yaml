@@ -88,8 +88,8 @@ blocks:
               en: Lea is in 8b, because that row has the higher number.
             correct: false
             info:
-              de: "Die Nummer nr zählt nur die Ausleihen. Lea ist inzwischen in der 9b, aber das steht nirgends."
-              en: "The number nr only counts the loans. Lea is in 9b now, but that is stored nowhere."
+              de: "Die Nummer nr zählt nur die Ausleihen. Welche Klasse heute stimmt, kann die Datenbank daraus nicht ablesen."
+              en: "The number nr only counts the loans. The database cannot tell from it which class is right today."
           - text:
               de: Es gibt zwei verschiedene Leas.
               en: There are two different people called Lea.
@@ -118,8 +118,8 @@ blocks:
           de: Inkonsistenz
           en: data inconsistency
         explanation:
-          de: Gespeicherte Daten widersprechen sich, zum Beispiel zwei verschiedene Klassen für Lea. Man sagt auch Anomalie.
-          en: Stored data contradict each other, for example two different classes for Lea.
+          de: Gespeicherte Daten widersprechen sich, zum Beispiel zwei verschiedene Klassen für Lea. Entsteht das beim Ändern, spricht man von einer Änderungsanomalie.
+          en: Stored data contradict each other, for example two different classes for Lea. If it happens while changing data, it is called an update anomaly.
       - type: text
         text:
           de: |
@@ -173,8 +173,8 @@ blocks:
       - type: text
         text:
           de: |
-            Beim Aufteilen geht nichts verloren: Über die Nummern findet die Datenbank alles wieder zusammen. Zieht
-            Lea um, ändert man genau eine Zeile in leser. Wie die Nummern Tabellen verbinden, zeigt die nächste Seite.
+            Beim Aufteilen geht nichts verloren: Über die Nummern findet die Datenbank alles wieder zusammen. Wechselt
+            Lea die Klasse, ändert man genau eine Zeile in leser. Wie die Nummern Tabellen verbinden, zeigt die nächste Seite.
           en: |
             Nothing is lost when you split: with the numbers, the database finds everything again. If Lea moves to
             another class, you change exactly one row in leser. The next page shows how the numbers link the tables.

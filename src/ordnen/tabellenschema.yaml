@@ -129,9 +129,9 @@ blocks:
           en: table schema
         explanation:
           de:
-            Der Bauplan einer Tabelle, ohne die Werte. Er nennt den Namen der Tabelle, ihre Datenfelder mit Datentyp und den
-            Schlüssel.
-          en: The plan of a table, without the values. It names the table, its fields with their data types, and the key.
+            Der Bauplan einer Tabelle, ohne die Werte. Er nennt den Namen der Tabelle und ihre Datenfelder mit Datentyp.
+            Später kommt der Schlüssel dazu.
+          en: The plan of a table, without the values. It names the table and its fields with their data types. Later the key is added.
       - type: vue-component
         component: DatenModell
         props:
