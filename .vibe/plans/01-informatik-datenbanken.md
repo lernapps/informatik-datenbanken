@@ -236,7 +236,7 @@ da sind, wie Tabellen mit Schlüsseln aufgebaut sind und wie verknüpfte Tabelle
 - [x] Kapitel anlegen, Seiten anlegen (CREATE TABLE, INSERT) und aendern (UPDATE, DELETE) de+en
 - [x] Kapitel anlegen, Recap bedingungen und Seite zaehlen (ORDER BY, COUNT) de+en
 - [x] Kapitel verknuepfen, Seiten redundanz und beziehungen (Fremdschlüssel, JOIN) de+en
-- [ ] Prüferrunde: Lernende (9. Klasse) und Fachprüfer über die ganze App, Funde einarbeiten, Geschichte auf Widersprüche lesen
+- [x] Prüferrunde: Lernende (9. Klasse) und Fachprüfer über die ganze App, Funde einarbeiten, Geschichte auf Widersprüche lesen
 <!-- tasks: pages (8 added): the other pages or screens, after the pattern -->
 - [ ] Update the content guide so that it describes the app as built (`app-content-matches`).
 - [ ] Run `npx --no -- lernapps check` until it passes.

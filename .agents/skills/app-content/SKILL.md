@@ -90,15 +90,22 @@ description: Use for any content work in this app - researching, writing, extend
 
 ## Exercise patterns
 
-- **SQL schreiben** (sql-abfrage, datenbank-anlegen, primaerschluessel, beziehungen): `vue-component` `SqlUebung`
+- **SQL schreiben** (sql-abfrage, datenbank-anlegen, redundanz-und-konsistenz, beziehungen-und-fremdschluessel; not on
+  `primaerschluessel`, which comes before any SQL): `vue-component` `SqlUebung`
   with `database`, `hidden` and `tasks` (`task` de/en, `solution`, `order: exact` with ORDER BY, `mistakes` with
   `sql` and `message` de/en), `examples` accepted/rejected. Example: `anlegen/abfragen.yaml`, section `uebung`.
   Every task runs through `node scripts/sql-eigenschaften.mjs` (see Adding).
-- **Abfrage lesen** (sql-abfrage): `single-choice` with the query as `code` and the table as `material`; options are
-  result tables in words; mistakes: AND/OR, < and <=.
+- **Abfrage lesen** (sql-abfrage): `number` "how many rows" with the query as `code` and the table as `material`
+  (`anlegen/abfragen` `oder-zaehlen`, `anlegen/zaehlen` `count-zeilen`); `ordering` of a sorted result
+  (`zaehlen` `sortieren-vorhersagen`); mistakes: AND/OR, < and <=, COUNT gives one row.
+- **Schema zeigen** (datenbank-anlegen): a CREATE TABLE task ends with `DESCRIBE <table>;` when the key or a type is
+  what is asked (`anlegen/anlegen` task 1); with `SELECT *` when values are asked.
+- **Ausprobieren** (every SQL page): `vue-component` `SqlFeld` with a given `query` and a `hint` saying what to change;
+  `nojs` names the result. Never an exercise.
 - **Begriffe zuordnen** (datenmodell, tabellenschema, redundanz): `matching`, left items short, right items under
   24 characters (360 px).
-- **Teile ordnen** (datenbank-anlegen): `ordering` of the parts of a statement.
+- **Typ und Wert** (datentypen, anlegen, tabellenschema): `matching` of a type and a value or field.
+- Every true-false, matching and ordering question has its own `hint` (else the runtime only says "look again").
 - **Zählen** (tabellenschema): `generated` from `src/data/tabellen.yaml`: how many records/fields; mistake "rows and
   columns swapped", "header counted as a record".
 - Self-contained: no "oben", no "drück Prüfen"; a figure goes into the question as `material`.
@@ -110,7 +117,9 @@ description: Use for any content work in this app - researching, writing, extend
   #23704a; error marks red #b3261e (colours of informatik-tabellen). Lines with a verb, `1` and `n` at the ends.
   All texts as props. Stacked at 360 px.
 - `SqlFeld` (component, display only): the runtime's SqlQuery with a given query to run.
-- `src/images/klasse-9b.svg`: own drawing, CC BY 4.0, ~35 units free bottom right for the licence badge.
+- `src/images/klasse-9b.svg` ("Die Klasse 9b in der Schulbibliothek", on `ordnen/datenbanken` only): own drawing,
+  CC BY 4.0, a `labelled-figure` with markers 1 Frau Berg, 2 Jona, 3 Selin, 4 Mia, 5 Tom, 6 Ben, 7 Ali, 8 Lea, 9 card
+  index; ~35 units free bottom right for the licence badge.
 - Caption says what to look at; `alt` what it shows.
 
 ## Sources
