@@ -219,6 +219,9 @@ const KLEIN_VERDECKT = {
     [31, "Die Insel im Moor", "Nina Wendland", "Abenteuer", 2012, 300],
     [32, "Der Ruf der Füchse", "Pia Riedel", "Fantasy", 2022, 301],
     [33, "Das Tor aus Papier", "Nina Wendland", "Fantasy", 2018, 250],
+    [34, "Kalle und der Komet", "Lene Voss", "Comic", 2015, 56],
+    [35, "Wale verstehen", "Elif Dahlke", "Sachbuch", 2022, 140],
+    [36, "Spuren im Schnee", "Omar Thiele", "Abenteuer", 2013, 230],
   ],
   leser: [
     [11, "Hanna", "9c"],

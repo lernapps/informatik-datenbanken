@@ -151,6 +151,16 @@ for (const a of aufgaben) {
     } else gefangen++;
     if (!s && v) console.log(`  nur sichtbar gefangen (ok): ${sql}`);
   }
+  // je zwei typische Fehler müssen sich unterscheiden, sonst bekommt einer die Meldung des anderen
+  const ergebnisse = (a.mistakes ?? []).map((m) => [m.sql, ausfuehren(a.database, m.sql), ausfuehren(a.hidden, m.sql)]);
+  ergebnisse.forEach(([sql1, s1, v1], i) =>
+    ergebnisse.slice(i + 1).forEach(([sql2, s2, v2]) => {
+      if (gleich(s1, s2, a.order) && gleich(v1, v2, a.order)) {
+        console.log(`FEHLER zwei typische Fehler geben dasselbe Ergebnis:\n  ${sql1}\n  ${sql2}`);
+        fehler++;
+      }
+    }),
+  );
   for (const m of a.mistakes ?? []) {
     const r = ausfuehren(a.database, m.sql);
     if (gleich(r, loesung.sichtbar, a.order) && gleich(ausfuehren(a.hidden, m.sql), loesung.verdeckt, a.order)) {
