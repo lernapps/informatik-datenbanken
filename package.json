@@ -1,11 +1,22 @@
 {
   "name": "informatik-datenbanken",
-  "version": "0.0.0",
   "private": true,
-  "lernapps": {
-    "init": true
+  "type": "module",
+  "scripts": {
+    "dev": "vp dev",
+    "build": "vp build --outDir _site",
+    "check": "lernapps check",
+    "prepare": "lernapps hooks"
   },
   "devDependencies": {
-    "@lernapps/tooling": "^0.20.6"
+    "@duckdb/duckdb-wasm": "1.32.0",
+    "@lernapps/app-templates": "^0.30.2",
+    "@lernapps/tooling": "^0.20.6",
+    "typescript": "6.0.3",
+    "vite-plus": "1.4.0",
+    "vue-tsc": "3.3.11"
+  },
+  "overrides": {
+    "vite": "npm:@voidzero-dev/vite-plus-core@1.4.0"
   }
 }
