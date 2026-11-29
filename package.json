@@ -6,7 +6,9 @@
     "dev": "vp dev",
     "build": "vp build --outDir _site",
     "check": "lernapps check",
-    "prepare": "lernapps hooks"
+    "prepare": "lernapps hooks",
+    "datensaetze": "node scripts/datensaetze.mjs",
+    "sql-eigenschaften": "node scripts/sql-eigenschaften.mjs"
   },
   "devDependencies": {
     "@duckdb/duckdb-wasm": "1.32.0",
@@ -14,7 +16,8 @@
     "@lernapps/tooling": "^0.20.6",
     "typescript": "6.0.3",
     "vite-plus": "1.4.0",
-    "vue-tsc": "3.3.11"
+    "vue-tsc": "3.3.11",
+    "yaml": "2.9.1"
   },
   "overrides": {
     "vite": "npm:@voidzero-dev/vite-plus-core@1.4.0"

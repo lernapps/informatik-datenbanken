@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
+title:
+  de: Tabellen anlegen und abfragen
+  en: Creating and querying tables
+summary:
+  de: Die 9b legt Tabellen mit Schlüsseln an, ändert Datensätze und sucht mit SQL im Bestand der Bibliothek.
+  en: Class 9b creates tables with keys, changes records and searches the library's stock with SQL.
+pages: [bedingungen, abfragen]

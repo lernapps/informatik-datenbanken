@@ -1,0 +1,160 @@
+// Eigenschaftstest der SQL-Übungen: Für jede Aufgabe leitet das Skript viele falsche Abfragen aus der Musterlösung ab
+// (Vergleich verschoben, AND und OR getauscht, NOT weg, Klammern weg, Zeilen abgetippt …) und führt sie wie der Build
+// auf der sichtbaren und der verdeckten Datenbank aus. Eine falsche Abfrage, die auf der sichtbaren Datenbank stimmt,
+// muss auf der verdeckten scheitern. Stimmt eine auf beiden, ist sie gleichwertig – oder der verdeckte Datensatz ist
+// zu schwach; das Skript listet sie, und wir entscheiden.
+// Die Aufgaben liest es aus jedem Block `vue-component` mit `component: SqlUebung` der Seiten in src/.
+//   npm run sql-eigenschaften
+import { readFileSync, readdirSync } from "node:fs";
+import { createRequire } from "node:module";
+import { join } from "node:path";
+import { gunzipSync } from "node:zlib";
+import { parse } from "yaml";
+
+const ordner = "src/datasets";
+const require = createRequire(join(process.cwd(), "package.json"));
+const dist = join(process.cwd(), "node_modules", "@duckdb", "duckdb-wasm", "dist");
+const duckdb = require(join(dist, "duckdb-node-blocking.cjs"));
+const at = (f) => join(dist, f);
+const db = await duckdb.createDuckDB(
+  {
+    mvp: { mainModule: at("duckdb-mvp.wasm"), mainWorker: at("duckdb-node-mvp.worker.cjs") },
+    eh: { mainModule: at("duckdb-eh.wasm"), mainWorker: at("duckdb-node-eh.worker.cjs") },
+  },
+  new duckdb.VoidLogger(),
+  duckdb.NODE_RUNTIME,
+);
+await db.instantiate();
+const c = db.connect();
+for (const name of readdirSync(ordner)) {
+  c.query(`CREATE SCHEMA "${name}"`);
+  for (const datei of readdirSync(join(ordner, name)).filter((d) => /\.csv(\.gz)?$/.test(d))) {
+    const tabelle = datei.replace(/\.csv(\.gz)?$/, "");
+    const bytes = readFileSync(join(ordner, name, datei));
+    const text = datei.endsWith(".gz") ? gunzipSync(bytes) : bytes;
+    db.registerFileBuffer(`${name}/${tabelle}.csv`, new Uint8Array(text));
+    c.query(`CREATE TABLE "${name}"."${tabelle}" AS SELECT * FROM read_csv('${name}/${tabelle}.csv')`);
+  }
+}
+for (const s of ["SET enable_external_access = false", "SET lock_configuration = true"]) c.query(s);
+
+const wert = (v) => (typeof v === "bigint" ? Number(v) : v instanceof Object && "toString" in v ? String(v) : v);
+function ausfuehren(datenbank, sql) {
+  c.query(`SET search_path = '${datenbank}'`);
+  c.query("BEGIN TRANSACTION");
+  try {
+    const t = c.query(sql);
+    const spalten = t.schema.fields.length;
+    const zeilen = t.toArray().map((z) => JSON.stringify(Object.values(z.toJSON()).map(wert)));
+    return { spalten, zeilen };
+  } catch (e) {
+    return { fehler: String(e.message).split("\n")[0] };
+  } finally {
+    try {
+      c.query("ROLLBACK");
+    } catch {}
+  }
+}
+const gleich = (a, b, reihenfolge) => {
+  if (a.fehler || b.fehler || a.spalten !== b.spalten || a.zeilen.length !== b.zeilen.length) return false;
+  const x = reihenfolge === "exact" ? a.zeilen : [...a.zeilen].sort((p, q) => p.localeCompare(q));
+  const y = reihenfolge === "exact" ? b.zeilen : [...b.zeilen].sort((p, q) => p.localeCompare(q));
+  return x.every((z, i) => z === y[i]);
+};
+
+/** Falsche Abfragen, aus der Lösung abgeleitet: jede Ersetzung einzeln, an jeder Stelle. */
+function ableiten(sql, sichtbar) {
+  const regeln = [
+    [/>=/g, ">"],
+    [/<=/g, "<"],
+    [/(?<![<>])>(?!=)/g, ">="],
+    [/(?<![<>])<(?![=>])/g, "<="],
+    [/(?<![<>!])=/g, "<>"],
+    [/<>/g, "="],
+    [/\bAND\b/g, "OR"],
+    [/\bOR\b/g, "AND"],
+    [/\bNOT /g, ""],
+    [/[()]/g, ""],
+    [/\bDESC\b/g, "ASC"],
+    [/\bASC\b/g, "DESC"],
+    [/ ORDER BY [^;]*/g, ""],
+    [/'%([^%']*)%'/g, "'$1'"],
+    [/'%([^%']*)%'/g, "'$1%'"],
+    [/ WHERE [^;]*?(?= ORDER BY|;|$)/g, ""],
+  ];
+  const varianten = new Set();
+  for (const [muster, ersatz] of regeln) {
+    const treffer = [...sql.matchAll(new RegExp(muster.source, "g"))];
+    for (const t of treffer)
+      varianten.add(
+        sql.slice(0, t.index) + t[0].replace(new RegExp(muster.source), ersatz) + sql.slice(t.index + t[0].length),
+      );
+    if (treffer.length > 1) varianten.add(sql.replace(muster, ersatz));
+  }
+  // Zahlen um eins verschoben
+  for (const t of sql.matchAll(/\b\d+\b/g))
+    for (const d of [-1, 1])
+      varianten.add(sql.slice(0, t.index) + (Number(t[0]) + d) + sql.slice(t.index + t[0].length));
+  // die Zeilen der sichtbaren Lösung abgetippt
+  if (!sichtbar.fehler && sichtbar.zeilen.length > 0 && sichtbar.zeilen.length <= 30) {
+    const werte = sichtbar.zeilen.map(
+      (z) =>
+        "(" +
+        JSON.parse(z)
+          .map((v) => (typeof v === "number" || typeof v === "boolean" ? v : `'${String(v).replaceAll("'", "''")}'`))
+          .join(", ") +
+        ")",
+    );
+    varianten.add(`SELECT * FROM (VALUES ${werte.join(", ")});`);
+  }
+  varianten.delete(sql);
+  return [...varianten];
+}
+
+/** Alle Blöcke SqlUebung in `wert`, mit ihren Aufgaben. */
+function bloecke(wert, ort, liste = []) {
+  if (Array.isArray(wert)) wert.forEach((w) => bloecke(w, ort, liste));
+  else if (wert && typeof wert === "object") {
+    if (wert.type === "vue-component" && wert.component === "SqlUebung")
+      for (const t of wert.props.tasks)
+        liste.push({ ...t, database: wert.props.database, hidden: wert.props.hidden, ort });
+    else Object.values(wert).forEach((w) => bloecke(w, ort, liste));
+  }
+  return liste;
+}
+const seiten = readdirSync("src", { recursive: true }).filter((d) => d.endsWith(".yaml") && !d.startsWith("datasets"));
+const aufgaben = seiten.flatMap((d) => bloecke(parse(readFileSync(join("src", d), "utf8")), d));
+let schwach = 0;
+let fehler = 0;
+for (const a of aufgaben) {
+  const loesung = { sichtbar: ausfuehren(a.database, a.solution), verdeckt: ausfuehren(a.hidden, a.solution) };
+  if (loesung.sichtbar.fehler || loesung.verdeckt.fehler) {
+    console.log(`FEHLER Lösung „${a.solution}“: ${loesung.sichtbar.fehler ?? loesung.verdeckt.fehler}`);
+    fehler++;
+    continue;
+  }
+  if (loesung.verdeckt.zeilen.length === 0) console.log(`WARNUNG „${a.solution}“: leeres Ergebnis auf ${a.hidden}`);
+  const falsch = [...ableiten(a.solution, loesung.sichtbar), ...(a.mistakes ?? []).map((m) => m.sql)];
+  let gefangen = 0;
+  for (const sql of falsch) {
+    const s = gleich(ausfuehren(a.database, sql), loesung.sichtbar, a.order);
+    const v = gleich(ausfuehren(a.hidden, sql), loesung.verdeckt, a.order);
+    if (s && v) {
+      console.log(`  gleichwertig oder zu schwach: ${sql}`);
+      schwach++;
+    } else gefangen++;
+    if (!s && v) console.log(`  nur sichtbar gefangen (ok): ${sql}`);
+  }
+  for (const m of a.mistakes ?? []) {
+    const r = ausfuehren(a.database, m.sql);
+    if (gleich(r, loesung.sichtbar, a.order) && gleich(ausfuehren(a.hidden, m.sql), loesung.verdeckt, a.order)) {
+      console.log(`FEHLER typischer Fehler gilt als richtig: ${m.sql}`);
+      fehler++;
+    }
+  }
+  console.log(
+    `${a.ort}: ${a.solution}\n  ${loesung.sichtbar.zeilen.length}/${loesung.verdeckt.zeilen.length} Zeilen, ${gefangen}/${falsch.length} falsche Abfragen gefangen`,
+  );
+}
+console.log(`\n${aufgaben.length} Aufgaben, ${schwach} gleichwertig oder zu schwach, ${fehler} Fehler`);
+process.exit(fehler > 0 ? 1 : 0);

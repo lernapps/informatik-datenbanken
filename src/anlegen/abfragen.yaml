@@ -1,0 +1,496 @@
+# yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
+title:
+  de: Daten finden mit SELECT und WHERE
+  en: Finding data with SELECT and WHERE
+description:
+  de: "Mit einer SQL-Abfrage genau die Spalten und Datensätze holen, die du brauchst: SELECT, FROM, WHERE, AND, OR, NOT
+    und LIKE."
+  en: "Getting exactly the columns and records you need with an SQL query: SELECT, FROM, WHERE, AND, OR, NOT and LIKE."
+competencies: [sql-abfrage]
+blocks:
+  - type: section
+    id: einstieg
+    title:
+      de: Lea sucht einen Krimi
+      en: Lea is looking for a crime novel
+    blocks:
+      - type: text
+        text:
+          de: |
+            **Lea:** Ich will einen Krimi lesen. Welche haben wir?
+
+            **Jona:** In der Tabelle buch stehen alle Bücher. Ich frage die Datenbank.
+
+            **Mia:** Aber bitte nur die Krimis. Und nur die Titel, sonst wird es zu viel.
+          en: |
+            **Lea:** I want to read a crime novel. Which ones do we have?
+
+            **Jona:** All the books are in the table buch. I'll ask the database.
+
+            **Mia:** But only the crime novels, please. And only the titles, or it gets too much.
+      - type: text
+        text:
+          de: |
+            Die Bibliothek hat ihre Bücher jetzt in einer **Datenbank**: in Tabellen, die ein Datenbanksystem
+            verwaltet. Jede Zeile ist ein **Datensatz**, also ein Buch. Jede Spalte ist ein **Datenfeld**. Auf dieser
+            Seite holst du mit einer **Abfrage** genau die Datensätze und Datenfelder heraus, die du brauchst.
+          en: |
+            The library now keeps its books in a **database**: in tables that a database management system looks
+            after. Each row is a **record**, here one book. Each column is a **field**. On this page you use a
+            **query** to get exactly the records and fields you need.
+      - type: table
+        caption:
+          de: "Ein Teil der Tabelle buch: 6 von 12 Datensätzen, 4 von 6 Datenfeldern."
+          en:
+            "Part of the table buch: 6 of 12 records, 4 of 6 fields. The names are German: titel = title, jahr = year, seiten =
+            pages."
+        header: [{ de: titel, en: titel }, { de: genre, en: genre }, { de: jahr, en: jahr }, { de: seiten, en: seiten }]
+        rows:
+          - [
+              { de: Die Spur im Nebel, en: Die Spur im Nebel },
+              { de: Krimi, en: Krimi },
+              { de: "2019", en: "2019" },
+              { de: "212", en: "212" },
+            ]
+          - [
+              { de: Das Lied der Drachen, en: Das Lied der Drachen },
+              { de: Fantasy, en: Fantasy },
+              { de: "2015", en: "2015" },
+              { de: "480", en: "480" },
+            ]
+          - [
+              { de: Wie Vulkane entstehen, en: Wie Vulkane entstehen },
+              { de: Sachbuch, en: Sachbuch },
+              { de: "2021", en: "2021" },
+              { de: "96", en: "96" },
+            ]
+          - [
+              { de: Der Schatten am Kanal, en: Der Schatten am Kanal },
+              { de: Krimi, en: Krimi },
+              { de: "2022", en: "2022" },
+              { de: "254", en: "254" },
+            ]
+          - [
+              { de: Die Insel aus Glas, en: Die Insel aus Glas },
+              { de: Abenteuer, en: Abenteuer },
+              { de: "2010", en: "2010" },
+              { de: "310", en: "310" },
+            ]
+          - [
+              { de: Robo und Rita, en: Robo und Rita },
+              { de: Comic, en: Comic },
+              { de: "2023", en: "2023" },
+              { de: "64", en: "64" },
+            ]
+      - type: single-choice
+        id: was-braucht-lea
+        text:
+          de: "Mia will nur die Titel der Krimis. Welcher Teil der Tabelle buch ist das?"
+          en: "Mia only wants the titles of the crime novels (genre Krimi). Which part of the table buch is that?"
+        options:
+          - text:
+              de: "Die Spalte titel, aber nur in den Zeilen mit dem genre Krimi"
+              en: "The column titel, but only in the rows with the genre Krimi"
+            correct: true
+            info:
+              de: "Genau: Mia will ein Datenfeld (titel) und nur bestimmte Datensätze (die Krimis)."
+              en: "Exactly: Mia wants one field (titel) and only some records (the crime novels)."
+          - text:
+              de: "Die ganze Spalte genre, in allen Zeilen"
+              en: "The whole column genre, in all rows"
+            correct: false
+            info:
+              de: "In der Spalte genre steht nur, welche Art von Buch es ist. Die Titel stehen in der Spalte titel."
+              en: "The column genre only says what kind of book it is. The titles are in the column titel."
+          - text:
+              de: "Alle Spalten, aber nur in den Zeilen mit dem genre Krimi"
+              en: "All columns, but only in the rows with the genre Krimi"
+            correct: false
+            info:
+              de: "Das sind die richtigen Zeilen. Mia will aber nur den Titel, nicht Jahr und Seiten."
+              en: "Those are the right rows. But Mia only wants the title, not the year and the pages."
+          - text:
+              de: "Die Spalte titel, in allen Zeilen"
+              en: "The column titel, in all rows"
+            correct: false
+            info:
+              de: "Das sind die Titel aller Bücher, auch der Fantasy-Bücher und Comics."
+              en: "Those are the titles of all books, also the fantasy books and comics."
+        explanation:
+          de: "Eine Abfrage wählt beides aus: welche Spalten du siehst und welche Zeilen."
+          en: "A query chooses both: which columns you see and which rows."
+  - type: section
+    id: erklaerung
+    title:
+      de: So liest du eine Abfrage
+      en: How to read a query
+    blocks:
+      - type: code
+        language: sql
+        code: |
+          SELECT titel
+          FROM buch
+          WHERE genre = 'Krimi';
+        caption:
+          de: Jonas Abfrage für Lea
+          en: Jona's query for Lea
+      - type: text
+        text:
+          de: |
+            - **SELECT** nennt die Spalten, die du sehen willst. Ein Stern statt der Namen zeigt alle Spalten.
+            - **FROM** nennt die Tabelle.
+            - **WHERE** nennt eine Bedingung. Die Datenbank prüft sie für jede Zeile und behält nur die Zeilen, für die
+              sie wahr ist.
+
+            Text steht in einfachen Anführungszeichen: **'Krimi'**. Am Ende steht ein Semikolon.
+          en: |
+            - **SELECT** names the columns you want to see. A star instead of the names shows all columns.
+            - **FROM** names the table.
+            - **WHERE** names a condition. The database checks it for every row and keeps only the rows for which it
+              is true.
+
+            Text goes in single quotes: **'Krimi'**. A semicolon ends the query.
+      - type: definition
+        term:
+          de: Ergebnistabelle
+          en: result table
+        explanation:
+          de: Die Tabelle, die eine Abfrage zurückgibt. Sie ändert die Tabellen der Datenbank nicht.
+          en: The table that a query gives back. It does not change the tables of the database.
+      - type: vue-component
+        component: SqlFeld
+        props:
+          database: bibliothek
+          query: "SELECT titel
+
+            FROM buch
+
+            WHERE genre = 'Krimi';"
+          hint:
+            de: "Führe Jonas Abfrage aus. Ändere dann 'Krimi' in 'Fantasy' und führe sie noch einmal aus."
+            en: "Run Jona's query. Then change 'Krimi' to 'Fantasy' and run it again."
+        nojs:
+          de: |
+            Ein Feld für SQL-Abfragen auf der Bibliothek, mit der Abfrage **SELECT titel FROM buch WHERE genre = 'Krimi';**.
+            Ihre Ergebnistabelle hat 3 Zeilen: Die Spur im Nebel, Der Schatten am Kanal, Das Rätsel des Uhrmachers.
+          en: |
+            A field for SQL queries on the library, with the query **SELECT titel FROM buch WHERE genre = 'Krimi';**.
+            Its result table has 3 rows: Die Spur im Nebel, Der Schatten am Kanal, Das Rätsel des Uhrmachers.
+  - type: section
+    id: beispiel
+    title:
+      de: Mehrere Bedingungen
+      en: Several conditions
+    blocks:
+      - type: text
+        text:
+          de: |
+            **Tom:** Ich will was Dickes. Fantasy oder Abenteuer, aber über 300 Seiten.
+
+            **Jona:** Dann brauche ich AND und OR. Und Klammern!
+          en: |
+            **Tom:** I want something thick. Fantasy or adventure, but over 300 pages.
+
+            **Jona:** Then I need AND and OR. And brackets!
+      - type: code
+        language: sql
+        code: |
+          SELECT titel, seiten
+          FROM buch
+          WHERE seiten > 300
+            AND (genre = 'Fantasy' OR genre = 'Abenteuer');
+        caption:
+          de: Jonas Abfrage für Tom, mit Klammern um den Teil mit OR
+          en: Jona's query for Tom, with brackets round the part with OR
+      - type: text
+        text:
+          de: |
+            Die Klammern sagen: Erst wird OR geprüft, dann AND. Ohne Klammern prüft die Datenbank zuerst AND. Dann
+            kämen auch dünne Abenteuer-Bücher ins Ergebnis. **NOT** dreht eine Bedingung um: **NOT genre = 'Krimi'**.
+
+            Mit **LIKE** suchst du einen Teil eines Textes. Das Zeichen % steht für beliebig viele Zeichen:
+            **titel LIKE '%Spur%'** findet jeden Titel, in dem „Spur“ vorkommt.
+          en: |
+            The brackets say: check OR first, then AND. Without brackets the database checks AND first. Then thin
+            adventure books would be in the result too. **NOT** turns a condition round: **NOT genre = 'Krimi'**.
+
+            With **LIKE** you search for part of a text. The sign % stands for any number of characters:
+            **titel LIKE '%Spur%'** finds every title that contains "Spur".
+      - type: note
+        title:
+          de: Merke
+          en: Remember
+        blocks:
+          - type: text
+            text:
+              de: |
+                Jede Bedingung braucht ihren eigenen Vergleich: **genre = 'Krimi' OR genre = 'Comic'**, nicht
+                **genre = 'Krimi' OR 'Comic'**. Text in doppelten Anführungszeichen hält die Datenbank für den Namen
+                einer Spalte.
+              en: |
+                Each condition needs its own comparison: **genre = 'Krimi' OR genre = 'Comic'**, not
+                **genre = 'Krimi' OR 'Comic'**. The database reads text in double quotes as the name of a column.
+      - type: number
+        id: oder-zaehlen
+        text:
+          de: "Wie viele Zeilen hat die Ergebnistabelle dieser Abfrage auf den 6 Büchern der Tabelle?"
+          en: "How many rows does the result table of this query have for the 6 books in the table?"
+        material:
+          - type: code
+            language: sql
+            code: |
+              SELECT titel
+              FROM buch
+              WHERE genre = 'Krimi'
+                 OR seiten > 300;
+            caption:
+              de: Die Abfrage
+              en: The query
+          - type: table
+            caption:
+              de: "Die 6 Bücher, hier nur mit genre und seiten"
+              en: "The 6 books, shown here only with genre and seiten (pages)"
+            header: [{ de: genre, en: genre }, { de: seiten, en: seiten }]
+            rows:
+              - [{ de: Krimi, en: Krimi }, { de: "212", en: "212" }]
+              - [{ de: Fantasy, en: Fantasy }, { de: "480", en: "480" }]
+              - [{ de: Sachbuch, en: Sachbuch }, { de: "96", en: "96" }]
+              - [{ de: Krimi, en: Krimi }, { de: "254", en: "254" }]
+              - [{ de: Abenteuer, en: Abenteuer }, { de: "310", en: "310" }]
+              - [{ de: Comic, en: Comic }, { de: "64", en: "64" }]
+        answer: 4
+        tolerance: 0
+        mistakes:
+          - answer: 0
+            message:
+              de: "Kein Buch ist ein Krimi mit über 300 Seiten. Aber hier steht OR: Ein wahrer Teil reicht schon."
+              en: "No book is a crime novel with over 300 pages. But this is OR: one true part is enough."
+          - answer: 2
+            message:
+              de: "Das sind nur die Krimis. Bei OR kommen auch die Bücher mit über 300 Seiten dazu."
+              en: "Those are only the crime novels. With OR the books with over 300 pages come in too."
+          - answer: 5
+            message:
+              de:
+                "Prüfe jede Zeile einzeln: Ist es ein Krimi? Hat es über 300 Seiten? Zähle die Zeilen, für die mindestens eins
+                stimmt."
+              en: "Check each row on its own: is it a crime novel? Has it over 300 pages? Count the rows where at least one is true."
+        hint:
+          de: Gehe die 6 Zeilen durch und mach bei jeder einen Haken, wenn mindestens eine Bedingung stimmt.
+          en: Go through the 6 rows and tick each one where at least one condition is true.
+        explanation:
+          de: "Zwei Krimis und zwei Bücher mit über 300 Seiten (480 und 310): zusammen 4 Zeilen."
+          en: "Two crime novels and two books with over 300 pages (480 and 310): 4 rows together."
+  - type: section
+    id: uebung
+    title:
+      de: Übung
+      en: Exercise
+    blocks:
+      - type: matching
+        id: teile-der-abfrage
+        text:
+          de: Was legt jeder Teil einer Abfrage fest?
+          en: What does each part of a query decide?
+        pairs:
+          - left:
+              de: SELECT
+              en: SELECT
+            right:
+              de: welche Spalten
+              en: which columns
+          - left:
+              de: FROM
+              en: FROM
+            right:
+              de: welche Tabelle
+              en: which table
+          - left:
+              de: WHERE
+              en: WHERE
+            right:
+              de: welche Zeilen
+              en: which rows
+        explanation:
+          de: "SELECT wählt die Spalten, FROM die Tabelle, WHERE die Zeilen: mit einer Bedingung für jede Zeile."
+          en: "SELECT chooses the columns, FROM the table, WHERE the rows: with a condition for each row."
+      - type: text
+        text:
+          de: |
+            Jetzt schreibst du selbst. Du siehst die kleine Bibliothek mit 12 Büchern. Zum Prüfen läuft deine Abfrage
+            auch auf anderen Büchern, die du nicht siehst. Sie muss also für alle Bücher stimmen.
+          en: |
+            Now you write the queries. You see the small library with 12 books. To check it, your query also runs on
+            other books that you do not see. So it must work for all books.
+      - type: vue-component
+        component: SqlUebung
+        props:
+          database: bibliothek
+          hidden: bibliothek-verdeckt
+          tasks:
+            - task:
+                de: Lea will alle Krimis. Gib die Titel aller Bücher mit dem genre Krimi aus.
+                en: Lea wants all crime novels. Give the titles of all books with the genre Krimi.
+              solution: SELECT titel FROM buch WHERE genre = 'Krimi';
+              mistakes:
+                - sql: SELECT * FROM buch WHERE genre = 'Krimi';
+                  message:
+                    de: "Die Zeilen stimmen, aber du zeigst alle Spalten. Schreibe hinter SELECT nur titel."
+                    en: "The rows are right, but you show all columns. Write only titel after SELECT."
+                - sql: SELECT titel FROM buch WHERE genre = 'krimi';
+                  message:
+                    de: "Bei Text zählt die Groß- und Kleinschreibung: In der Tabelle steht Krimi mit großem K."
+                    en: "In text, capital letters count: the table says Krimi with a capital K."
+            - task:
+                de: Mia sucht neue Bücher. Gib Titel und Jahr aller Bücher aus, die nach 2019 erschienen sind.
+                en: Mia is looking for new books. Give the title and year (jahr) of all books that came out after 2019.
+              solution: SELECT titel, jahr FROM buch WHERE jahr > 2019;
+              mistakes:
+                - sql: SELECT titel, jahr FROM buch WHERE jahr >= 2019;
+                  message:
+                    de: "Mit >= kommen auch die Bücher von 2019 dazu. „Nach 2019“ heißt: größer als 2019."
+                    en: "With >= the books from 2019 come in too. “After 2019” means: greater than 2019."
+                - sql: SELECT titel FROM buch WHERE jahr > 2019;
+                  message:
+                    de: "Die Zeilen stimmen. Gesucht sind aber zwei Spalten: titel und jahr, durch ein Komma getrennt."
+                    en: "The rows are right. But two columns are asked for: titel and jahr, separated by a comma."
+            - task:
+                de: Tom will Fantasy oder Abenteuer mit mehr als 300 Seiten. Gib die Titel dieser Bücher aus.
+                en: Tom wants fantasy or adventure (Abenteuer) with more than 300 pages (seiten). Give the titles of these books.
+              solution: SELECT titel FROM buch WHERE seiten > 300 AND (genre = 'Fantasy' OR genre = 'Abenteuer');
+              mistakes:
+                - sql: SELECT titel FROM buch WHERE seiten > 300 AND genre = 'Fantasy' OR genre = 'Abenteuer';
+                  message:
+                    de:
+                      "Ohne Klammern prüft die Datenbank zuerst AND. Dann kommen auch dünne Abenteuer-Bücher dazu. Setze Klammern um den
+                      Teil mit OR."
+                    en:
+                      "Without brackets the database checks AND first. Then thin adventure books come in too. Put brackets round the part
+                      with OR."
+                - sql: SELECT titel FROM buch WHERE seiten > 300 AND genre = 'Fantasy' AND genre = 'Abenteuer';
+                  message:
+                    de: "Kein Buch ist zugleich Fantasy und Abenteuer. Für „das eine oder das andere“ brauchst du OR."
+                    en: "No book is fantasy and adventure at the same time. For “one or the other” you need OR."
+            - task:
+                de:
+                  Selin erinnert sich nur an das Wort „Spur“ im Titel. Gib Titel und Autor (autor) aller Bücher aus, in deren Titel
+                  „Spur“ vorkommt.
+                en:
+                  Selin only remembers the word “Spur” in the title. Give the title and author (autor) of all books whose title
+                  contains “Spur”.
+              solution: SELECT titel, autor FROM buch WHERE titel LIKE '%Spur%';
+              mistakes:
+                - sql: SELECT titel, autor FROM buch WHERE titel = 'Spur';
+                  message:
+                    de: "Mit = muss der ganze Titel genau Spur sein. Für einen Teil des Textes brauchst du LIKE und %."
+                    en: "With = the whole title must be exactly Spur. For part of the text you need LIKE and %."
+                - sql: SELECT titel, autor FROM buch WHERE titel LIKE 'Spur%';
+                  message:
+                    de: "'Spur%' findet nur Titel, die mit Spur anfangen. Das Wort kann auch in der Mitte stehen: Setze % auch davor."
+                    en: "'Spur%' only finds titles that start with Spur. The word can be in the middle too: put % in front as well."
+            - task:
+                de:
+                  Ali will etwas Kurzes, aber keinen Krimi. Gib die Titel aller Bücher mit weniger als 200 Seiten aus, die keine
+                  Krimis sind.
+                en:
+                  Ali wants something short, but no crime novel. Give the titles of all books with fewer than 200 pages that are not
+                  crime novels (Krimi).
+              solution: SELECT titel FROM buch WHERE NOT genre = 'Krimi' AND seiten < 200;
+              mistakes:
+                - sql: SELECT titel FROM buch WHERE genre = 'Krimi' AND seiten < 200;
+                  message:
+                    de: "Das sind die kurzen Krimis. Ali will gerade keine Krimis: Setze NOT vor die Bedingung."
+                    en: "Those are the short crime novels. Ali wants no crime novels: put NOT in front of the condition."
+                - sql: SELECT titel FROM buch WHERE NOT genre = 'Krimi' AND seiten <= 200;
+                  message:
+                    de: "„Weniger als 200“ heißt < 200. Mit <= zählt ein Buch mit genau 200 Seiten mit."
+                    en: "“Fewer than 200” means < 200. With <= a book with exactly 200 pages counts too."
+        examples:
+          accepted:
+            - seed: 1
+              answer: "select titel from buch where genre = 'Krimi'"
+            - seed: 2
+              answer: SELECT titel, jahr FROM buch WHERE jahr >= 2020;
+            - seed: 3
+              answer: SELECT titel FROM buch WHERE (genre = 'Fantasy' OR genre = 'Abenteuer') AND seiten > 300;
+            - seed: 5
+              answer: SELECT titel FROM buch WHERE genre <> 'Krimi' AND seiten < 200;
+          rejected:
+            - seed: 1
+              answer: SELECT titel FROM buch WHERE buch_id IN (1, 4, 9);
+            - seed: 3
+              answer: SELECT titel FROM buch WHERE seiten > 300 AND genre = 'Fantasy' OR genre = 'Abenteuer';
+            - seed: 4
+              answer: SELECT titel, autor FROM buch WHERE titel LIKE 'Spur%';
+      - type: text
+        text:
+          de: |
+            **Frau Berg:** Gut gemacht! Jetzt der ganze Bestand: 3000 Bücher und 600 Leserinnen und Leser. Von Hand
+            wärt ihr Tage beschäftigt.
+          en: |
+            **Frau Berg:** Well done! Now the whole stock: 3000 books and 600 readers. By hand this would take you
+            days.
+      - type: vue-component
+        component: SqlUebung
+        props:
+          database: bibliothek-gross
+          hidden: bibliothek-gross-verdeckt
+          tasks:
+            - task:
+                de:
+                  Frau Berg will neue Sachbücher bestellen. Gib Titel und Autor aller Sachbücher (genre Sachbuch) aus dem Jahr 2025
+                  aus.
+                en:
+                  Frau Berg wants to order new non-fiction books. Give the title and author of all books with the genre Sachbuch from
+                  the year 2025.
+              solution: SELECT titel, autor FROM buch WHERE genre = 'Sachbuch' AND jahr = 2025;
+              mistakes:
+                - sql: SELECT titel, autor FROM buch WHERE genre = 'Sachbuch' OR jahr = 2025;
+                  message:
+                    de: "Mit OR kommen alle Sachbücher und alle Bücher von 2025. Gesucht ist beides zugleich: AND."
+                    en: "With OR you get all non-fiction books and all books from 2025. Both at once are asked for: AND."
+            - task:
+                de:
+                  "Die Klassen 9a, 9b und 9c machen einen Lesewettbewerb. Gib Vorname und Klasse aller Leserinnen und Leser dieser
+                  drei Klassen aus (Tabelle leser)."
+                en:
+                  "Classes 9a, 9b and 9c have a reading contest. Give the first name (vorname) and class (klasse) of all readers in
+                  these three classes (table leser)."
+              solution: SELECT vorname, klasse FROM leser WHERE klasse = '9a' OR klasse = '9b' OR klasse = '9c';
+              mistakes:
+                - sql: SELECT vorname, klasse FROM leser WHERE klasse = '9a' AND klasse = '9b' AND klasse = '9c';
+                  message:
+                    de: "Niemand ist in drei Klassen zugleich. Für „die eine oder die andere Klasse“ brauchst du OR."
+                    en: "Nobody is in three classes at once. For “one class or another” you need OR."
+                - sql: SELECT vorname, klasse FROM leser WHERE klasse LIKE '9%';
+                  message:
+                    de: "LIKE '9%' findet alle 9. Klassen, auch eine 9d. Gesucht sind nur 9a, 9b und 9c."
+                    en: "LIKE '9%' finds all year-9 classes, a 9d too. Only 9a, 9b and 9c are asked for."
+        examples:
+          accepted:
+            - seed: 1
+              answer: SELECT titel, autor FROM buch WHERE jahr = 2025 AND genre = 'Sachbuch';
+            - seed: 2
+              answer: SELECT vorname, klasse FROM leser WHERE klasse = '9c' OR klasse = '9a' OR klasse = '9b';
+          rejected:
+            - seed: 1
+              answer: SELECT titel FROM buch WHERE genre = 'Sachbuch' AND jahr = 2025;
+            - seed: 2
+              answer: SELECT vorname, klasse FROM leser WHERE klasse LIKE '9%';
+      - type: true-false
+        id: where-und-select
+        text:
+          de: WHERE wählt die Zeilen aus, SELECT wählt die Spalten aus.
+          en: WHERE chooses the rows, SELECT chooses the columns.
+        answer: true
+        explanation:
+          de: "WHERE prüft für jede Zeile eine Bedingung. SELECT nennt die Spalten der Ergebnistabelle."
+          en: "WHERE checks a condition for each row. SELECT names the columns of the result table."
+      - type: text
+        text:
+          de: |
+            **Selin:** Jetzt finden wir alles. Frau Berg will aber wissen, *wie viele* Krimis wir haben, und zwar
+            sortiert. Das ist der nächste Schritt.
+          en: |
+            **Selin:** Now we can find everything. But Frau Berg wants to know *how many* crime novels we have, and
+            sorted. That's the next step.

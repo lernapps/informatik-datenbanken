@@ -8,7 +8,7 @@ phase: code
 # prePushFailures: failed pre-push runs, written by the hook.
 prePushFailures: 0
 # failedChecks: failed rules and runs, written by lernapps check and the hooks.
-failedChecks: {}
+failedChecks: { checks-pass: 4, explainer-readable-without-js: 1 }
 ---
 
 # Plan: informatik-datenbanken, first version
@@ -42,6 +42,7 @@ da sind, wie Tabellen mit Schlüsseln aufgebaut sind und wie verknüpfte Tabelle
 - Fehlermeldungen der Datenbank sind englisch: typische Fehler bekommen eigene Hinweise in de und en.
 - Datensätze selbst erzeugt (scripts/datensaetze.mjs, festes Seed), klein für die ersten Seiten, groß (3000 Bücher) für Abfragen und Zählen; verdeckte Datenbanken mit Grenzwerten, geprüft mit scripts/sql-eigenschaften.mjs.
 - Musterseite: `abfragen` (Kapitel 2). (Orchestrator)
+- Kein `scope`: keine `open-task`, kein eigenes Material des Auftraggebers; der Tutor folgt den Seiten.
 
 ## Notes
 
@@ -204,16 +205,16 @@ da sind, wie Tabellen mit Schlüsseln aufgebaut sind und wie verknüpfte Tabelle
 
 - [x] Load skill `lernapps-cli`. Create the app as its section "Create" says:
       `npx --no -- lernapps create --archetype explainer`.
-- [ ] Fill the content guide `.agents/skills/app-content/SKILL.md` from "Notes" and "Content method": every heading,
+- [x] Fill the content guide `.agents/skills/app-content/SKILL.md` from "Notes" and "Content method": every heading,
       no "FILL IN" left. Commit it before any content.
-- [ ] Load skill `lernapps-explainer`.
-- [ ] Load skill `lernapps-content-questions`. Read whole, with your file tool:
+- [x] Load skill `lernapps-explainer`.
+- [x] Load skill `lernapps-content-questions`. Read whole, with your file tool:
       `.agents/skills/lernapps-explainer/references/blocks.md` and
       `.agents/skills/lernapps-explainer/references/exercises.md`. A foreign language: also
       `references/language-tasks.md` in the same folder. A component in the plan: also `references/components.md`.
-- [ ] Decide whether the app needs `scope`, as "`scope`" in
+- [x] Decide whether the app needs `scope`, as "`scope`" in
       `.agents/skills/lernapps-explainer/references/structure.md` says. Write the choice under "Key decisions".
-- [ ] Grundlagen: engines: [sql], duckdb-wasm 1.32.0, scripts/datensaetze.mjs und scripts/sql-eigenschaften.mjs, die vier Datenbanken, Komponenten SqlUebung, SqlFeld, DatenModell mit Tests; zeigt: Build läuft, Eigenschaftstest grün
+- [x] Grundlagen: engines: [sql], duckdb-wasm 1.32.0, scripts/datensaetze.mjs und scripts/sql-eigenschaften.mjs, die vier Datenbanken, Komponenten SqlUebung, SqlFeld, DatenModell mit Tests; zeigt: Build läuft, Eigenschaftstest grün
 - [ ] Musterseite anlegen/abfragen (de+en): SELECT/FROM/WHERE, AND/OR/NOT, LIKE, Abfragen lesen und schreiben auf kleinem und großem Bestand; zeigt: alle Übungen, Text ohne JS, ohne WebAssembly, 360/1280 px
 <!-- tasks: pattern (2 added): the one page or screen that is the pattern for the others -->
 - [ ] **Checkpoint:** the pattern page. Load skill `lernapps-learner-check` and do its learner check on the page. Fix

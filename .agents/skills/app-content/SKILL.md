@@ -117,8 +117,8 @@ description: Use for any content work in this app - researching, writing, extend
 
 - Map, GI standards, Lehrpläne HE/BY/NRW as above, each opened and quoted in the plan
   (`.vibe/plans/01-informatik-datenbanken.md`, Notes).
-- SQL facts only from DuckDB documentation (https://duckdb.org/docs/1.3/sql/constraints.html,
-  https://duckdb.org/docs/1.3/sql/data_types/numeric.html) or ISO/IEC 9075.
+- SQL facts only from DuckDB documentation (https://duckdb.org/docs/1.4/sql/constraints,
+  https://duckdb.org/docs/1.4/sql/data_types/numeric (DuckDB 1.4.3 is the engine inside duckdb-wasm 1.32.0)) or ISO/IEC 9075.
 - Data: invented, `scripts/datensaetze.mjs` (seed fixed), CC0; no real persons.
 
 ## Adding a chapter or round

@@ -1,0 +1,9 @@
+# Erzeugt von scripts/datensaetze.mjs (festes Seed); nicht von Hand ändern.
+# Zeilen: buch 3000, leser 600, ausleihe 6000, ausleihliste 40
+title:
+  de: Der ganze Bestand der Schulbibliothek
+  en: The whole stock of the school library
+source:
+  de: Erfundene Daten, mit scripts/datensaetze.mjs für diese App erzeugt
+  en: Made-up data, generated for this app with scripts/datensaetze.mjs
+licence: CC0-1.0
