@@ -47,9 +47,9 @@
 </ul>
 <h2>Context: the page “Changing and deleting records”</h2>
 <p>Changing records with UPDATE and deleting them with DELETE, always with WHERE: without WHERE it hits every record.</p>
-<h3>Lea changes class</h3>
-<p><strong>Lea:</strong> I&#39;m in 9c now. Is that in the database yet?</p>
-<p><strong>Jona:</strong> Not yet. I&#39;ll change your class.</p>
+<h3>What if somebody changes class?</h3>
+<p><strong>Lea:</strong> Suppose I move to 9c. How do you change that in the database?</p>
+<p><strong>Jona:</strong> Let&#39;s try it with you. I&#39;ll change your class.</p>
 <p><strong>Ben:</strong> But be careful not to put everybody in 9c!</p>
 <p>You can already create tables, enter <strong>records</strong> and search them with queries. On this page you change and
 delete records. For that you need WHERE, as in queries.</p>
@@ -68,7 +68,7 @@ WHERE buch_id = 8;
 <ul>
 <li><strong>UPDATE … SET</strong> changes a field. <strong>WHERE</strong> says in which records.</li>
 <li><strong>DELETE FROM</strong> deletes whole records. Here too, <strong>WHERE</strong> says which ones.</li>
-<li>With the <strong>primary key</strong> in WHERE you hit exactly one record.</li>
+<li>With the <strong>primary key</strong> in WHERE you hit exactly one record: its value appears only once.</li>
 </ul>
 <p><strong>Without WHERE</strong> it hits every record of the table. In a real database management system the change is
 then stored. Here every run starts again from the library as it was at the beginning, so you cannot break
@@ -95,12 +95,12 @@ now?</p>
 <li>Task: What does each statement do with the records of a table?</li>
 <li>Answer format: match each item on the left with one on the right</li>
 <li>Solution: INSERT – enters new ones; UPDATE – changes values; DELETE – deletes them; SELECT – only reads</li>
-<li>Explanation: INSERT, UPDATE and DELETE change the table. SELECT only reads and gives back a result table.</li>
+<li>Explanation: INSERT, UPDATE and DELETE change the table. SELECT only reads and gives back a result table, a new table with the result.</li>
 <li>Link: <a href="../?via=tutor#anweisungen">../?via=tutor#anweisungen</a></li>
 </ul>
 <h3>Exercise update-ohne-where</h3>
 <ul>
-<li>Task: The table leser has 8 records. What does UPDATE leser SET klasse = &#39;9c&#39;; do without WHERE?</li>
+<li>Task: In the small library, the table leser has 8 records. What does UPDATE leser SET klasse = &#39;9c&#39;; do without WHERE?</li>
 <li>Answer format: choose one answer</li>
 <li>Choices (✓ right, ✗ wrong, with the app&#39;s message):<ul>
 <li>✓ All 8 readers are in 9c afterwards. – Without WHERE, SET applies to every record of the table.</li>
@@ -134,7 +134,7 @@ now?</p>
 </li>
 <li>Link to number n: <code>../?sql-uebung=n&amp;via=tutor#sql-uebung</code></li>
 <li>Tasks by number, with solution:<ul>
-<li>No. 1: Lea (leser_id 7) moves to 9c. Change her class (klasse). Then show vorname and klasse of all readers. The tables: ausleihe (ausleihe_id, leser_id, buch_id, zurueckgegeben); ausleihliste (nr, vorname, klasse, titel, autor); buch (buch_id, titel, autor, genre, jahr, seiten); leser (leser_id, vorname, klasse). → Solution: UPDATE leser SET klasse = &#39;9c&#39; WHERE leser_id = 7; SELECT vorname, klasse FROM leser;</li>
+<li>No. 1: Suppose Lea (leser_id 7) moves to 9c. Change her class (klasse). Then show vorname and klasse of all readers. The tables: ausleihe (ausleihe_id, leser_id, buch_id, zurueckgegeben); ausleihliste (nr, vorname, klasse, titel, autor); buch (buch_id, titel, autor, genre, jahr, seiten); leser (leser_id, vorname, klasse). → Solution: UPDATE leser SET klasse = &#39;9c&#39; WHERE leser_id = 7; SELECT vorname, klasse FROM leser;</li>
 <li>No. 2: From now on the library calls the genre Science-Fiction SciFi. Change it for all books. Then show the title and genre of all books with the genre SciFi. The tables: ausleihe (ausleihe_id, leser_id, buch_id, zurueckgegeben); ausleihliste (nr, vorname, klasse, titel, autor); buch (buch_id, titel, autor, genre, jahr, seiten); leser (leser_id, vorname, klasse). → Solution: UPDATE buch SET genre = &#39;SciFi&#39; WHERE genre = &#39;Science-Fiction&#39;; SELECT titel, genre FROM buch WHERE genre = &#39;SciFi&#39;;</li>
 <li>No. 3: All comics (Comic) are taken out. Delete all books with the genre Comic. Then show how many books are left. The tables: ausleihe (ausleihe_id, leser_id, buch_id, zurueckgegeben); ausleihliste (nr, vorname, klasse, titel, autor); buch (buch_id, titel, autor, genre, jahr, seiten); leser (leser_id, vorname, klasse). → Solution: DELETE FROM buch WHERE genre = &#39;Comic&#39;; SELECT COUNT(*) FROM buch;</li>
 </ul>

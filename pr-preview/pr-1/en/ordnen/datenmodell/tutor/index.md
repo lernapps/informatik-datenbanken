@@ -93,7 +93,7 @@ each object. So “Krimi” is not an attribute but a value of the attribute gen
 
 - Exercise `fehler-im-modell` (below)
 
-**Frau Berg:** Your model is ready. Now we turn it into tables that a database can store.
+**Frau Berg:** Your model is ready. Soon we turn it into tables. For that, each attribute first needs a data type.
 
 ### Exercise was-ist-gleich
 
@@ -102,7 +102,7 @@ each object. So “Krimi” is not an attribute but a value of the attribute gen
 - Choices (✓ right, ✗ wrong, with the app's message):
   - ✓ The kind of information, but not the contents – Exactly: both have a title, an author, a genre, a year and a number of pages. What they say is different.
   - ✗ The contents, but not the kind of information – The contents are different: another title, another year. What is the same is which information there is.
-  - ✗ Nothing, they are different books – They are different books, but both cards have the same fields.
+  - ✗ Nothing, they are different books – They are different books, but both cards have the same pieces of information.
 - Solution: The kind of information, but not the contents
 - Explanation: All books are described with the same information. That is the idea behind a data model.
 - Link: [../?via=tutor#was-ist-gleich](../?via=tutor#was-ist-gleich)
@@ -112,7 +112,7 @@ each object. So “Krimi” is not an attribute but a value of the attribute gen
 - Task: Match each example from the library with the right term.
 - Answer format: match each item on the left with one on the right
 - Solution: Book – entity; the book “Torjäger” on the shelf – object; seiten (pages) – attribute; 180 – value
-- Explanation: Book is the category, “Torjäger” one single book. seiten is a property of every book, 180 its value for “Torjäger”.
+- Explanation: Book is the entity, “Torjäger” one single book. seiten is a property of every book, 180 its value for “Torjäger”.
 - Link: [../?via=tutor#begriffe-zuordnen](../?via=tutor#begriffe-zuordnen)
 
 ### Exercise wert-und-attribut
@@ -142,7 +142,7 @@ each object. So “Krimi” is not an attribute but a value of the attribute gen
 - Answer format: choose one answer
 - Choices (✓ right, ✗ wrong, with the app's message):
   - ✓ Krimi is a value, not an attribute. – Exactly: Krimi is a value of the attribute genre. The attribute genre would be right.
-  - ✗ The name must be Books. – An entity has a singular name: Book. The box stands for each single book.
+  - ✗ The name must be Books. – An entity has a singular name: Book. The box stands for all books.
   - ✗ seiten is a value, not an attribute. – seiten is a property of every book, so it is an attribute. A value would be, for example, 212.
 - Solution: Krimi is a value, not an attribute.
 - Explanation: Only attributes go into a box. Values like Krimi go into the table later.

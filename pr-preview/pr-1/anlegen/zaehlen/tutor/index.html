@@ -90,17 +90,17 @@ der Tabelle ausleihe.</p>
 <ul>
 <li>Aufgabe <code>sql-uebung-2</code> (unten)</li>
 </ul>
-<p><strong>Lea:</strong> Super, jetzt finden und zählen wir alles. Aber was, wenn sich etwas ändert? Ich bin nämlich in eine
-andere Klasse gewechselt.</p>
+<p><strong>Lea:</strong> Super, jetzt finden und zählen wir alles. Aber was, wenn sich etwas ändert? Wenn zum Beispiel jemand
+die Klasse wechselt?</p>
 <h3>Aufgabe count-zeilen</h3>
 <ul>
 <li>Aufgabe: Die Tabelle buch hat 3000 Datensätze. Die Abfrage SELECT COUNT(*) FROM buch; zählt sie. Wie viele Zeilen hat ihre Ergebnistabelle?</li>
 <li>Antwortformat: eine Zahl eintippen</li>
 <li>Lösung: 1</li>
-<li>Erklärung: COUNT(*) fasst alle Zeilen zu einer Zahl zusammen: Die Ergebnistabelle hat eine Zeile, darin steht 3000.</li>
+<li>Erklärung: COUNT(*) zählt die Zeilen und gibt eine einzige Zahl aus: Die Ergebnistabelle hat eine Zeile, darin steht 3000.</li>
 <li>Tipp der App: COUNT(*) gibt keine Bücher aus, sondern eine einzige Zahl.</li>
 <li>Typische Fehler und was die App sagt:<ul>
-<li>3000: 3000 ist der Wert, der in der Ergebnistabelle steht. Die Tabelle selbst hat nur eine Zeile mit dieser Zahl.</li>
+<li>3000: 3000 ist der Wert, der in der Ergebnistabelle steht. Die Ergebnistabelle hat nur eine Zeile mit dieser Zahl.</li>
 </ul>
 </li>
 <li>Link: <a href="../?via=tutor#count-zeilen">../?via=tutor#count-zeilen</a></li>
@@ -115,10 +115,10 @@ andere Klasse gewechselt.</p>
 </ul>
 <h3>Aufgabe ohne-order-by</h3>
 <ul>
-<li>Aufgabe: Ohne ORDER BY kommen die Zeilen einer Abfrage immer in derselben Reihenfolge.</li>
+<li>Aufgabe: Ohne ORDER BY ist garantiert, dass die Zeilen einer Abfrage immer in derselben Reihenfolge kommen.</li>
 <li>Antwortformat: „Stimmt“ oder „Stimmt nicht“ wählen</li>
 <li>Lösung: Die Aussage stimmt nicht.</li>
-<li>Erklärung: Ohne ORDER BY legt die Datenbank die Reihenfolge nicht fest; sie kann sich ändern. Wer eine Reihenfolge braucht, schreibt ORDER BY.</li>
+<li>Erklärung: Ohne ORDER BY ist keine Reihenfolge garantiert. Oft bleibt sie gleich, sie kann sich aber ändern, zum Beispiel bei großen Tabellen. Wer eine Reihenfolge braucht, schreibt ORDER BY.</li>
 <li>Link: <a href="../?via=tutor#ohne-order-by">../?via=tutor#ohne-order-by</a></li>
 </ul>
 <h3>Aufgabe sql-uebung</h3>
@@ -153,7 +153,7 @@ andere Klasse gewechselt.</p>
 <li>Link zu Nummer n: <code>../?sql-uebung-2=n&amp;via=tutor#sql-uebung-2</code></li>
 <li>Aufgaben nach Nummer, mit Lösung:<ul>
 <li>Nr. 1: Wie viele Krimis hat die Bibliothek? Gib die Anzahl der Bücher mit dem genre Krimi aus. Die Tabellen: ausleihe (ausleihe_id, leser_id, buch_id, zurueckgegeben); ausleihliste (nr, vorname, klasse, titel, autor); buch (buch_id, titel, autor, genre, jahr, seiten); leser (leser_id, vorname, klasse). → Lösung: SELECT COUNT(*) FROM buch WHERE genre = &#39;Krimi&#39;;</li>
-<li>Nr. 2: Wie viele Bücher sind gerade ausgeliehen? Zähle in der Tabelle ausleihe (Datenfelder ausleihe_id, leser_id, buch_id, zurueckgegeben) alle Ausleihen, die noch nicht zurückgegeben sind. Die Tabellen: ausleihe (ausleihe_id, leser_id, buch_id, zurueckgegeben); ausleihliste (nr, vorname, klasse, titel, autor); buch (buch_id, titel, autor, genre, jahr, seiten); leser (leser_id, vorname, klasse). → Lösung: SELECT COUNT(*) FROM ausleihe WHERE zurueckgegeben = false;</li>
+<li>Nr. 2: Wie viele Ausleihen sind noch offen? Zähle in der Tabelle ausleihe (Datenfelder ausleihe_id, leser_id, buch_id, zurueckgegeben) alle Ausleihen, die noch nicht zurückgegeben sind. Die Tabellen: ausleihe (ausleihe_id, leser_id, buch_id, zurueckgegeben); ausleihliste (nr, vorname, klasse, titel, autor); buch (buch_id, titel, autor, genre, jahr, seiten); leser (leser_id, vorname, klasse). → Lösung: SELECT COUNT(*) FROM ausleihe WHERE zurueckgegeben = false;</li>
 <li>Nr. 3: Tom sucht kurze Comics für die Pause. Wie viele Comics haben weniger als 50 Seiten? Die Tabellen: ausleihe (ausleihe_id, leser_id, buch_id, zurueckgegeben); ausleihliste (nr, vorname, klasse, titel, autor); buch (buch_id, titel, autor, genre, jahr, seiten); leser (leser_id, vorname, klasse). → Lösung: SELECT COUNT(*) FROM buch WHERE genre = &#39;Comic&#39; AND seiten &amp;lt; 50;</li>
 </ul>
 </li>

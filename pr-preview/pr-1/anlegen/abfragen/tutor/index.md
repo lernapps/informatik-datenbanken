@@ -49,7 +49,7 @@ Mit einer SQL-Abfrage genau die Spalten und Datensätze holen, die du brauchst: 
 
 **Mia:** Aber bitte nur die Krimis. Und nur die Titel, sonst wird es zu viel.
 
-Die Bibliothek hat ihre Bücher jetzt in einer **Datenbank**: in Tabellen, die ein Datenbanksystem
+Inzwischen stehen alle Bücher der Bibliothek in einer **Datenbank**: in Tabellen, die ein Datenbanksystem
 verwaltet. Jede Zeile ist ein **Datensatz**, also ein Buch. Jede Spalte ist ein **Datenfeld**. Auf dieser
 Seite holst du mit einer **Abfrage** genau die Datensätze und Datenfelder heraus, die du brauchst.
 
@@ -80,6 +80,8 @@ WHERE genre = 'Krimi';
   sie wahr ist.
 
 Text steht in einfachen Anführungszeichen: **'Krimi'**. Am Ende steht ein Semikolon. Es schließt die Abfrage ab.
+
+- **Abfrage**: Eine Anweisung an die Datenbank, die bestimmte Daten heraussucht, zum Beispiel mit SELECT.
 
 - **Ergebnistabelle**: Die Tabelle, die eine Abfrage zurückgibt. Sie ändert die Tabellen der Datenbank nicht.
 
@@ -130,7 +132,7 @@ wärt ihr Tage beschäftigt.
 
 - Aufgabe `abfrage-aendert-nichts` (unten)
 
-**Selin:** Frau Berg will noch wissen, *wie viele* Krimis wir haben, sortiert. Das kommt als Nächstes.
+**Selin:** Frau Berg will noch wissen, *wie viele* Krimis wir haben, und eine sortierte Liste. Das kommt als Nächstes.
 
 ### Aufgabe was-braucht-lea
 
@@ -180,7 +182,7 @@ wärt ihr Tage beschäftigt.
   - Nr. 1: Lea will alle Krimis. Gib die Titel aller Bücher mit dem genre Krimi aus. Die Tabellen: ausleihe (ausleihe\_id, leser\_id, buch\_id, zurueckgegeben); ausleihliste (nr, vorname, klasse, titel, autor); buch (buch\_id, titel, autor, genre, jahr, seiten); leser (leser\_id, vorname, klasse). → Lösung: SELECT titel FROM buch WHERE genre = 'Krimi';
   - Nr. 2: Mia sucht neue Bücher. Gib Titel und Jahr aller Bücher aus, die nach 2019 erschienen sind. Die Tabellen: ausleihe (ausleihe\_id, leser\_id, buch\_id, zurueckgegeben); ausleihliste (nr, vorname, klasse, titel, autor); buch (buch\_id, titel, autor, genre, jahr, seiten); leser (leser\_id, vorname, klasse). → Lösung: SELECT titel, jahr FROM buch WHERE jahr \> 2019;
   - Nr. 3: Selin sucht neue Sachbücher und Comics. Gib die Titel aller Bücher mit dem genre Sachbuch oder Comic aus, die 2020 oder später erschienen sind. Die Tabellen: ausleihe (ausleihe\_id, leser\_id, buch\_id, zurueckgegeben); ausleihliste (nr, vorname, klasse, titel, autor); buch (buch\_id, titel, autor, genre, jahr, seiten); leser (leser\_id, vorname, klasse). → Lösung: SELECT titel FROM buch WHERE jahr \>= 2020 AND (genre = 'Sachbuch' OR genre = 'Comic');
-  - Nr. 4: Selin erinnert sich nur an das Wort „Spur“ im Titel. Gib Titel und Autor (autor) aller Bücher aus, in deren Titel „Spur“ vorkommt. Die Tabellen: ausleihe (ausleihe\_id, leser\_id, buch\_id, zurueckgegeben); ausleihliste (nr, vorname, klasse, titel, autor); buch (buch\_id, titel, autor, genre, jahr, seiten); leser (leser\_id, vorname, klasse). → Lösung: SELECT titel, autor FROM buch WHERE titel LIKE '%Spur%';
+  - Nr. 4: Selin erinnert sich nur an „Spur“ im Titel. Gib Titel und Autor (autor) aller Bücher aus, in deren Titel die Buchstaben „Spur“ vorkommen, auch in einem längeren Wort wie „Spuren“. Die Tabellen: ausleihe (ausleihe\_id, leser\_id, buch\_id, zurueckgegeben); ausleihliste (nr, vorname, klasse, titel, autor); buch (buch\_id, titel, autor, genre, jahr, seiten); leser (leser\_id, vorname, klasse). → Lösung: SELECT titel, autor FROM buch WHERE titel LIKE '%Spur%';
   - Nr. 5: Ali will etwas Kurzes, aber keinen Krimi. Gib die Titel aller Bücher mit weniger als 200 Seiten aus, die keine Krimis sind. Die Tabellen: ausleihe (ausleihe\_id, leser\_id, buch\_id, zurueckgegeben); ausleihliste (nr, vorname, klasse, titel, autor); buch (buch\_id, titel, autor, genre, jahr, seiten); leser (leser\_id, vorname, klasse). → Lösung: SELECT titel FROM buch WHERE NOT genre = 'Krimi' AND seiten \&lt; 200;
 
 ### Aufgabe sql-uebung-2

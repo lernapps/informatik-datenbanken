@@ -51,7 +51,7 @@
 <p><strong>Lea:</strong> Ich will einen Krimi lesen. Welche haben wir?</p>
 <p><strong>Jona:</strong> In der Tabelle buch stehen alle Bücher. Ich frage die Datenbank.</p>
 <p><strong>Mia:</strong> Aber bitte nur die Krimis. Und nur die Titel, sonst wird es zu viel.</p>
-<p>Die Bibliothek hat ihre Bücher jetzt in einer <strong>Datenbank</strong>: in Tabellen, die ein Datenbanksystem
+<p>Inzwischen stehen alle Bücher der Bibliothek in einer <strong>Datenbank</strong>: in Tabellen, die ein Datenbanksystem
 verwaltet. Jede Zeile ist ein <strong>Datensatz</strong>, also ein Buch. Jede Spalte ist ein <strong>Datenfeld</strong>. Auf dieser
 Seite holst du mit einer <strong>Abfrage</strong> genau die Datensätze und Datenfelder heraus, die du brauchst.</p>
 <p>Ein Teil der Tabelle buch: 6 von 12 Datensätzen, 4 von 6 Datenfeldern.:</p>
@@ -87,7 +87,10 @@ sie wahr ist.</li>
 </ul>
 <p>Text steht in einfachen Anführungszeichen: <strong>&#39;Krimi&#39;</strong>. Am Ende steht ein Semikolon. Es schließt die Abfrage ab.</p>
 <ul>
-<li><strong>Ergebnistabelle</strong>: Die Tabelle, die eine Abfrage zurückgibt. Sie ändert die Tabellen der Datenbank nicht.</li>
+<li><p><strong>Abfrage</strong>: Eine Anweisung an die Datenbank, die bestimmte Daten heraussucht, zum Beispiel mit SELECT.</p>
+</li>
+<li><p><strong>Ergebnistabelle</strong>: Die Tabelle, die eine Abfrage zurückgibt. Sie ändert die Tabellen der Datenbank nicht.</p>
+</li>
 </ul>
 <p>Interaktiv: Ein Feld für SQL-Abfragen auf der Bibliothek, mit der Abfrage <strong>SELECT titel FROM buch WHERE genre = &#39;Krimi&#39;;</strong>. Ihre Ergebnistabelle hat 3 Zeilen: Die Spur im Nebel, Der Schatten am Kanal, Das Rätsel des Uhrmachers.</p>
 <h3>Mehrere Bedingungen</h3>
@@ -127,7 +130,7 @@ wärt ihr Tage beschäftigt.</p>
 <li><p>Aufgabe <code>abfrage-aendert-nichts</code> (unten)</p>
 </li>
 </ul>
-<p><strong>Selin:</strong> Frau Berg will noch wissen, <em>wie viele</em> Krimis wir haben, sortiert. Das kommt als Nächstes.</p>
+<p><strong>Selin:</strong> Frau Berg will noch wissen, <em>wie viele</em> Krimis wir haben, und eine sortierte Liste. Das kommt als Nächstes.</p>
 <h3>Aufgabe was-braucht-lea</h3>
 <ul>
 <li>Aufgabe: Mia will nur die Titel der Krimis. Welcher Teil der Tabelle buch ist das?</li>
@@ -182,7 +185,7 @@ wärt ihr Tage beschäftigt.</p>
 <li>Nr. 1: Lea will alle Krimis. Gib die Titel aller Bücher mit dem genre Krimi aus. Die Tabellen: ausleihe (ausleihe_id, leser_id, buch_id, zurueckgegeben); ausleihliste (nr, vorname, klasse, titel, autor); buch (buch_id, titel, autor, genre, jahr, seiten); leser (leser_id, vorname, klasse). → Lösung: SELECT titel FROM buch WHERE genre = &#39;Krimi&#39;;</li>
 <li>Nr. 2: Mia sucht neue Bücher. Gib Titel und Jahr aller Bücher aus, die nach 2019 erschienen sind. Die Tabellen: ausleihe (ausleihe_id, leser_id, buch_id, zurueckgegeben); ausleihliste (nr, vorname, klasse, titel, autor); buch (buch_id, titel, autor, genre, jahr, seiten); leser (leser_id, vorname, klasse). → Lösung: SELECT titel, jahr FROM buch WHERE jahr &gt; 2019;</li>
 <li>Nr. 3: Selin sucht neue Sachbücher und Comics. Gib die Titel aller Bücher mit dem genre Sachbuch oder Comic aus, die 2020 oder später erschienen sind. Die Tabellen: ausleihe (ausleihe_id, leser_id, buch_id, zurueckgegeben); ausleihliste (nr, vorname, klasse, titel, autor); buch (buch_id, titel, autor, genre, jahr, seiten); leser (leser_id, vorname, klasse). → Lösung: SELECT titel FROM buch WHERE jahr &gt;= 2020 AND (genre = &#39;Sachbuch&#39; OR genre = &#39;Comic&#39;);</li>
-<li>Nr. 4: Selin erinnert sich nur an das Wort „Spur“ im Titel. Gib Titel und Autor (autor) aller Bücher aus, in deren Titel „Spur“ vorkommt. Die Tabellen: ausleihe (ausleihe_id, leser_id, buch_id, zurueckgegeben); ausleihliste (nr, vorname, klasse, titel, autor); buch (buch_id, titel, autor, genre, jahr, seiten); leser (leser_id, vorname, klasse). → Lösung: SELECT titel, autor FROM buch WHERE titel LIKE &#39;%Spur%&#39;;</li>
+<li>Nr. 4: Selin erinnert sich nur an „Spur“ im Titel. Gib Titel und Autor (autor) aller Bücher aus, in deren Titel die Buchstaben „Spur“ vorkommen, auch in einem längeren Wort wie „Spuren“. Die Tabellen: ausleihe (ausleihe_id, leser_id, buch_id, zurueckgegeben); ausleihliste (nr, vorname, klasse, titel, autor); buch (buch_id, titel, autor, genre, jahr, seiten); leser (leser_id, vorname, klasse). → Lösung: SELECT titel, autor FROM buch WHERE titel LIKE &#39;%Spur%&#39;;</li>
 <li>Nr. 5: Ali will etwas Kurzes, aber keinen Krimi. Gib die Titel aller Bücher mit weniger als 200 Seiten aus, die keine Krimis sind. Die Tabellen: ausleihe (ausleihe_id, leser_id, buch_id, zurueckgegeben); ausleihliste (nr, vorname, klasse, titel, autor); buch (buch_id, titel, autor, genre, jahr, seiten); leser (leser_id, vorname, klasse). → Lösung: SELECT titel FROM buch WHERE NOT genre = &#39;Krimi&#39; AND seiten &amp;lt; 200;</li>
 </ul>
 </li>

@@ -41,11 +41,11 @@ If the address of this page names `bedarf=`, each section it names holds, severa
 
 Changing records with UPDATE and deleting them with DELETE, always with WHERE: without WHERE it hits every record.
 
-### Lea changes class
+### What if somebody changes class?
 
-**Lea:** I'm in 9c now. Is that in the database yet?
+**Lea:** Suppose I move to 9c. How do you change that in the database?
 
-**Jona:** Not yet. I'll change your class.
+**Jona:** Let's try it with you. I'll change your class.
 
 **Ben:** But be careful not to put everybody in 9c!
 
@@ -69,7 +69,7 @@ WHERE buch_id = 8;
 
 - **UPDATE … SET** changes a field. **WHERE** says in which records.
 - **DELETE FROM** deletes whole records. Here too, **WHERE** says which ones.
-- With the **primary key** in WHERE you hit exactly one record.
+- With the **primary key** in WHERE you hit exactly one record: its value appears only once.
 
 **Without WHERE** it hits every record of the table. In a real database management system the change is
 then stored. Here every run starts again from the library as it was at the beginning, so you cannot break
@@ -100,12 +100,12 @@ now?
 - Task: What does each statement do with the records of a table?
 - Answer format: match each item on the left with one on the right
 - Solution: INSERT – enters new ones; UPDATE – changes values; DELETE – deletes them; SELECT – only reads
-- Explanation: INSERT, UPDATE and DELETE change the table. SELECT only reads and gives back a result table.
+- Explanation: INSERT, UPDATE and DELETE change the table. SELECT only reads and gives back a result table, a new table with the result.
 - Link: [../?via=tutor#anweisungen](../?via=tutor#anweisungen)
 
 ### Exercise update-ohne-where
 
-- Task: The table leser has 8 records. What does UPDATE leser SET klasse = '9c'; do without WHERE?
+- Task: In the small library, the table leser has 8 records. What does UPDATE leser SET klasse = '9c'; do without WHERE?
 - Answer format: choose one answer
 - Choices (✓ right, ✗ wrong, with the app's message):
   - ✓ All 8 readers are in 9c afterwards. – Without WHERE, SET applies to every record of the table.
@@ -135,6 +135,6 @@ now?
   - F3: The result has too many or too few columns or rows.
 - Link to number n: `../?sql-uebung=n&via=tutor#sql-uebung`
 - Tasks by number, with solution:
-  - No. 1: Lea (leser\_id 7) moves to 9c. Change her class (klasse). Then show vorname and klasse of all readers. The tables: ausleihe (ausleihe\_id, leser\_id, buch\_id, zurueckgegeben); ausleihliste (nr, vorname, klasse, titel, autor); buch (buch\_id, titel, autor, genre, jahr, seiten); leser (leser\_id, vorname, klasse). → Solution: UPDATE leser SET klasse = '9c' WHERE leser\_id = 7; SELECT vorname, klasse FROM leser;
+  - No. 1: Suppose Lea (leser\_id 7) moves to 9c. Change her class (klasse). Then show vorname and klasse of all readers. The tables: ausleihe (ausleihe\_id, leser\_id, buch\_id, zurueckgegeben); ausleihliste (nr, vorname, klasse, titel, autor); buch (buch\_id, titel, autor, genre, jahr, seiten); leser (leser\_id, vorname, klasse). → Solution: UPDATE leser SET klasse = '9c' WHERE leser\_id = 7; SELECT vorname, klasse FROM leser;
   - No. 2: From now on the library calls the genre Science-Fiction SciFi. Change it for all books. Then show the title and genre of all books with the genre SciFi. The tables: ausleihe (ausleihe\_id, leser\_id, buch\_id, zurueckgegeben); ausleihliste (nr, vorname, klasse, titel, autor); buch (buch\_id, titel, autor, genre, jahr, seiten); leser (leser\_id, vorname, klasse). → Solution: UPDATE buch SET genre = 'SciFi' WHERE genre = 'Science-Fiction'; SELECT titel, genre FROM buch WHERE genre = 'SciFi';
   - No. 3: All comics (Comic) are taken out. Delete all books with the genre Comic. Then show how many books are left. The tables: ausleihe (ausleihe\_id, leser\_id, buch\_id, zurueckgegeben); ausleihliste (nr, vorname, klasse, titel, autor); buch (buch\_id, titel, autor, genre, jahr, seiten); leser (leser\_id, vorname, klasse). → Solution: DELETE FROM buch WHERE genre = 'Comic'; SELECT COUNT(\*) FROM buch;

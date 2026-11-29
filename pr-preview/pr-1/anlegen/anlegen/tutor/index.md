@@ -49,9 +49,10 @@ Mit CREATE TABLE eine Tabelle mit Datentypen und Primärschlüssel anlegen und m
 
 **Jona:** Die Nummer ist der Primärschlüssel. Und der Preis hat Cent, also eine Kommazahl.
 
-Eine **Tabelle** hat Spalten, die **Datenfelder**, und Zeilen, die **Datensätze**. Jedes Datenfeld hat einen
-**Datentyp**. Auf dieser Seite legst du in einem **Datenbanksystem** eine Tabelle an und gibst Datensätze
-ein.
+Ein **Datenbanksystem** ist das Programm, das die Tabellen einer Datenbank speichert. Jedes Datenfeld einer
+Tabelle hat einen **Datentyp**. Auf dieser Seite legst du eine Tabelle an und gibst Datensätze ein.
+
+- **Tabelle**: Datensätze gleichen Aufbaus in Zeilen und Spalten: Jede Zeile ist ein Datensatz, jede Spalte ein Datenfeld.
 
 - Aufgabe `typ-und-wert` (unten)
 
@@ -92,8 +93,8 @@ Datensatz an, dessen Schlüssel es schon gibt.
 
 ### Übung
 
-Schreibe jedes Mal alles in ein Feld: CREATE TABLE, INSERT und am Ende SELECT * FROM mit dem Namen der
-Tabelle.
+Schreibe jedes Mal alles in ein Feld. Am Ende zeigt DESCRIBE mit dem Namen der Tabelle ihr Tabellenschema,
+SELECT * FROM mit dem Namen ihre Datensätze.
 
 - Aufgabe `sql-uebung` (unten)
 
@@ -132,6 +133,6 @@ brauchen wir Bedingungen.
   - F3: Das Ergebnis hat zu viele oder zu wenige Spalten oder Zeilen.
 - Link zu Nummer n: `../?sql-uebung=n&via=tutor#sql-uebung`
 - Aufgaben nach Nummer, mit Lösung:
-  - Nr. 1: Lege die Tabelle wunsch an: wunsch\_id (ganze Zahl, Primärschlüssel), titel (Text), preis (Kommazahl mit 2 Stellen nach dem Punkt). Trage den Wunsch 1 ein: „Die Nacht der Füchse“ für 12,95 €. Zeige dann die Tabelle. Die Tabellen: ausleihe (ausleihe\_id, leser\_id, buch\_id, zurueckgegeben); ausleihliste (nr, vorname, klasse, titel, autor); buch (buch\_id, titel, autor, genre, jahr, seiten); leser (leser\_id, vorname, klasse). → Lösung: CREATE TABLE wunsch (wunsch\_id INTEGER PRIMARY KEY, titel VARCHAR, preis DECIMAL(5,2)); INSERT INTO wunsch VALUES (1, 'Die Nacht der Füchse', 12.95); SELECT \* FROM wunsch;
-  - Nr. 2: Lege die Tabelle wunsch an wie eben. Trage zwei Wünsche ein: Nummer 1 „Kalle Komet“ für 8,50 € und Nummer 2 „Die Reise unter dem Eis“ für 14,90 €. Zeige dann die Tabelle. Die Tabellen: ausleihe (ausleihe\_id, leser\_id, buch\_id, zurueckgegeben); ausleihliste (nr, vorname, klasse, titel, autor); buch (buch\_id, titel, autor, genre, jahr, seiten); leser (leser\_id, vorname, klasse). → Lösung: CREATE TABLE wunsch (wunsch\_id INTEGER PRIMARY KEY, titel VARCHAR, preis DECIMAL(5,2)); INSERT INTO wunsch VALUES (1, 'Kalle Komet', 8.50), (2, 'Die Reise unter dem Eis', 14.90); SELECT \* FROM wunsch;
+  - Nr. 1: Lege die Tabelle wunsch an: wunsch\_id (ganze Zahl, Primärschlüssel), titel (Text), preis (Kommazahl mit 2 Stellen nach dem Punkt). Zeige dann mit DESCRIBE wunsch; ihr Tabellenschema. Die Tabellen: ausleihe (ausleihe\_id, leser\_id, buch\_id, zurueckgegeben); ausleihliste (nr, vorname, klasse, titel, autor); buch (buch\_id, titel, autor, genre, jahr, seiten); leser (leser\_id, vorname, klasse). → Lösung: CREATE TABLE wunsch (wunsch\_id INTEGER PRIMARY KEY, titel VARCHAR, preis DECIMAL(5,2)); DESCRIBE wunsch;
+  - Nr. 2: Lege die Tabelle wunsch an wie eben. Trage zwei Wünsche ein: Nummer 1 „Kalle Komet“ für 8,95 € und Nummer 2 „Die Reise unter dem Eis“ für 14,95 €. Zeige dann die Tabelle. Die Tabellen: ausleihe (ausleihe\_id, leser\_id, buch\_id, zurueckgegeben); ausleihliste (nr, vorname, klasse, titel, autor); buch (buch\_id, titel, autor, genre, jahr, seiten); leser (leser\_id, vorname, klasse). → Lösung: CREATE TABLE wunsch (wunsch\_id INTEGER PRIMARY KEY, titel VARCHAR, preis DECIMAL(5,2)); INSERT INTO wunsch VALUES (1, 'Kalle Komet', 8.95), (2, 'Die Reise unter dem Eis', 14.95); SELECT \* FROM wunsch;
   - Nr. 3: Die Bibliothek gibt Ausweise aus. Lege die Tabelle ausweis an: ausweis\_id (ganze Zahl, Primärschlüssel), vorname (Text), bezahlt (Wahrheitswert). Trage ein: 1, Lea, hat bezahlt; 2, Tom, hat nicht bezahlt. Zeige dann die Tabelle. Die Tabellen: ausleihe (ausleihe\_id, leser\_id, buch\_id, zurueckgegeben); ausleihliste (nr, vorname, klasse, titel, autor); buch (buch\_id, titel, autor, genre, jahr, seiten); leser (leser\_id, vorname, klasse). → Lösung: CREATE TABLE ausweis (ausweis\_id INTEGER PRIMARY KEY, vorname VARCHAR, bezahlt BOOLEAN); INSERT INTO ausweis VALUES (1, 'Lea', true), (2, 'Tom', false); SELECT \* FROM ausweis;

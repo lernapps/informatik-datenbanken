@@ -93,18 +93,18 @@ der Tabelle ausleihe.
 
 - Aufgabe `sql-uebung-2` (unten)
 
-**Lea:** Super, jetzt finden und zählen wir alles. Aber was, wenn sich etwas ändert? Ich bin nämlich in eine
-andere Klasse gewechselt.
+**Lea:** Super, jetzt finden und zählen wir alles. Aber was, wenn sich etwas ändert? Wenn zum Beispiel jemand
+die Klasse wechselt?
 
 ### Aufgabe count-zeilen
 
 - Aufgabe: Die Tabelle buch hat 3000 Datensätze. Die Abfrage SELECT COUNT(*) FROM buch; zählt sie. Wie viele Zeilen hat ihre Ergebnistabelle?
 - Antwortformat: eine Zahl eintippen
 - Lösung: 1
-- Erklärung: COUNT(*) fasst alle Zeilen zu einer Zahl zusammen: Die Ergebnistabelle hat eine Zeile, darin steht 3000.
+- Erklärung: COUNT(*) zählt die Zeilen und gibt eine einzige Zahl aus: Die Ergebnistabelle hat eine Zeile, darin steht 3000.
 - Tipp der App: COUNT(*) gibt keine Bücher aus, sondern eine einzige Zahl.
 - Typische Fehler und was die App sagt:
-  - 3000: 3000 ist der Wert, der in der Ergebnistabelle steht. Die Tabelle selbst hat nur eine Zeile mit dieser Zahl.
+  - 3000: 3000 ist der Wert, der in der Ergebnistabelle steht. Die Ergebnistabelle hat nur eine Zeile mit dieser Zahl.
 - Link: [../?via=tutor#count-zeilen](../?via=tutor#count-zeilen)
 
 ### Aufgabe sortieren-vorhersagen
@@ -117,10 +117,10 @@ andere Klasse gewechselt.
 
 ### Aufgabe ohne-order-by
 
-- Aufgabe: Ohne ORDER BY kommen die Zeilen einer Abfrage immer in derselben Reihenfolge.
+- Aufgabe: Ohne ORDER BY ist garantiert, dass die Zeilen einer Abfrage immer in derselben Reihenfolge kommen.
 - Antwortformat: „Stimmt“ oder „Stimmt nicht“ wählen
 - Lösung: Die Aussage stimmt nicht.
-- Erklärung: Ohne ORDER BY legt die Datenbank die Reihenfolge nicht fest; sie kann sich ändern. Wer eine Reihenfolge braucht, schreibt ORDER BY.
+- Erklärung: Ohne ORDER BY ist keine Reihenfolge garantiert. Oft bleibt sie gleich, sie kann sich aber ändern, zum Beispiel bei großen Tabellen. Wer eine Reihenfolge braucht, schreibt ORDER BY.
 - Link: [../?via=tutor#ohne-order-by](../?via=tutor#ohne-order-by)
 
 ### Aufgabe sql-uebung
@@ -149,5 +149,5 @@ andere Klasse gewechselt.
 - Link zu Nummer n: `../?sql-uebung-2=n&via=tutor#sql-uebung-2`
 - Aufgaben nach Nummer, mit Lösung:
   - Nr. 1: Wie viele Krimis hat die Bibliothek? Gib die Anzahl der Bücher mit dem genre Krimi aus. Die Tabellen: ausleihe (ausleihe\_id, leser\_id, buch\_id, zurueckgegeben); ausleihliste (nr, vorname, klasse, titel, autor); buch (buch\_id, titel, autor, genre, jahr, seiten); leser (leser\_id, vorname, klasse). → Lösung: SELECT COUNT(\*) FROM buch WHERE genre = 'Krimi';
-  - Nr. 2: Wie viele Bücher sind gerade ausgeliehen? Zähle in der Tabelle ausleihe (Datenfelder ausleihe\_id, leser\_id, buch\_id, zurueckgegeben) alle Ausleihen, die noch nicht zurückgegeben sind. Die Tabellen: ausleihe (ausleihe\_id, leser\_id, buch\_id, zurueckgegeben); ausleihliste (nr, vorname, klasse, titel, autor); buch (buch\_id, titel, autor, genre, jahr, seiten); leser (leser\_id, vorname, klasse). → Lösung: SELECT COUNT(\*) FROM ausleihe WHERE zurueckgegeben = false;
+  - Nr. 2: Wie viele Ausleihen sind noch offen? Zähle in der Tabelle ausleihe (Datenfelder ausleihe\_id, leser\_id, buch\_id, zurueckgegeben) alle Ausleihen, die noch nicht zurückgegeben sind. Die Tabellen: ausleihe (ausleihe\_id, leser\_id, buch\_id, zurueckgegeben); ausleihliste (nr, vorname, klasse, titel, autor); buch (buch\_id, titel, autor, genre, jahr, seiten); leser (leser\_id, vorname, klasse). → Lösung: SELECT COUNT(\*) FROM ausleihe WHERE zurueckgegeben = false;
   - Nr. 3: Tom sucht kurze Comics für die Pause. Wie viele Comics haben weniger als 50 Seiten? Die Tabellen: ausleihe (ausleihe\_id, leser\_id, buch\_id, zurueckgegeben); ausleihliste (nr, vorname, klasse, titel, autor); buch (buch\_id, titel, autor, genre, jahr, seiten); leser (leser\_id, vorname, klasse). → Lösung: SELECT COUNT(\*) FROM buch WHERE genre = 'Comic' AND seiten \&lt; 50;

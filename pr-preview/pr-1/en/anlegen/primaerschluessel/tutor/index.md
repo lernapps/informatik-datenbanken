@@ -43,9 +43,9 @@ What a primary key is for and how you choose a suitable one for a table.
 
 ### Which Paula?
 
-**Ben:** The card says: “Paula borrowed ‘Die Insel aus Glas’.” But which Paula?
+**Ben:** A note at the desk only says: “Paula, 8b, ‘Die Insel aus Glas’.” But which Paula?
 
-**Selin:** With 600 readers there's surely more than one Paula.
+**Selin:** With 600 readers from the whole school there's surely more than one Paula.
 
 **Frau Berg:** Exactly. Each row needs something that only it has.
 
@@ -86,17 +86,17 @@ buch_id.
 
 - Exercise `schluessel-eignung` (below)
 
-**Jona:** Then let's create the tables now, each with its key. That's on the next page.
+**Jona:** Then let's create a table ourselves now, with a key. That's on the next page.
 
 ### Exercise welche-paula
 
-- Task: Paula from 9b borrowed the book. In the table with the records 17, 42, 108 and 231: how can the library tell exactly which Paula it is?
+- Task: Paula from 8b borrowed a book. What must the note say so that the library finds exactly one Paula in this table?
 - Answer format: choose one answer
 - Choices (✓ right, ✗ wrong, with the app's message):
-  - ✓ by the leser_id – Each leser_id appears only once. If the card shows the number, it is clear which Paula it was.
+  - ✓ by the leser_id – Each leser_id appears only once. If the note shows the number, it is clear which Paula it was.
   - ✗ by the first name – Paula appears three times in the table. The first name alone is not enough.
-  - ✗ by the class – There are many readers in 9b; here there are already three.
-  - ✗ by first name and class together – There are two Paulas in 9b here: 42 and 231. Even together this is not unique.
+  - ✗ by the class – There are many readers in 8b; here there are already two.
+  - ✗ by first name and class together – There are two Paulas in 8b here: 42 and 231. Even together this is not unique.
 - Solution: by the leser_id
 - Explanation: Only the leser_id is different in every record. By it the library can tell every person apart for sure.
 - Link: [../?via=tutor#welche-paula](../?via=tutor#welche-paula)

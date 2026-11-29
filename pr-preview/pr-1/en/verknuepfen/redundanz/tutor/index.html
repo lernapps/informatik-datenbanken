@@ -72,7 +72,7 @@ harm when the same fact is in many records, and how class 9b splits the list.</p
 <ul>
 <li><p><strong>data redundancy</strong>: The same fact is stored more than once, for example Lea&#39;s class in every row where she borrows a book.</p>
 </li>
-<li><p><strong>data inconsistency</strong>: Stored data contradict each other, for example two different classes for Lea.</p>
+<li><p><strong>data inconsistency</strong>: Stored data contradict each other, for example two different classes for Lea. If it happens while changing data, it is called an update anomaly.</p>
 </li>
 </ul>
 <p>Redundancy does not mean that a whole row is there twice. Each row of the list is a different loan. What
@@ -116,7 +116,7 @@ that out next.</p>
 <li>Choices (✓ right, ✗ wrong, with the app&#39;s message):<ul>
 <li>✓ Nothing for sure. Both facts are there with the same right. – Exactly: the database does not know which row is newer. The data contradict each other.</li>
 <li>✗ Lea is in 9b, because 9b comes first. – The order of the rows says nothing about which fact is right.</li>
-<li>✗ Lea is in 8b, because that row has the higher number. – The number nr only counts the loans. Lea is in 9b now, but that is stored nowhere.</li>
+<li>✗ Lea is in 8b, because that row has the higher number. – The number nr only counts the loans. The database cannot tell from it which class is right today.</li>
 <li>✗ There are two different people called Lea. – The database cannot rule it out, but it does not know it either. That is exactly the problem.</li>
 </ul>
 </li>

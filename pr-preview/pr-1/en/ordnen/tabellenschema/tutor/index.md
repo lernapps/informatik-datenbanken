@@ -69,7 +69,7 @@ The table buch with 3 records. Each column is a field.:
 
 - **data type**: Fixes what kind of value a field may hold.
 
-- **table schema**: The plan of a table, without the values. It names the table, its fields with their data types, and the key.
+- **table schema**: The plan of a table, without the values. It names the table and its fields with their data types. Later the key is added.
 
 Interactive: The library's table schema. Table buch: titel, autor and genre are text, jahr and seiten integers. Table leser: vorname and klasse are text.
 
@@ -132,9 +132,9 @@ to calculate with it.
 
 ```
 No. | t.text | t.anzahl | t.felder | Solution | F1 | F2
-1 | The school canteen stores name, price, whether it is vegetarian, allergens and calories for each of its 35 dishes. | 35 | 5 | 35 | 5 | 36
+1 | The school canteen stores name, price, whether it is vegetarian, price for guests and calories for each of its 35 dishes. | 35 | 5 | 35 | 5 | 36
 2 | An animal shelter stores name, kind of animal, age, colour, weight and room for each of its 19 animals. | 19 | 6 | 19 | 6 | 20
-3 | The timetable app stores name, town, line, latitude and longitude for each of its 1260 stops. | 1,260 | 5 | 1,260 | 5 | 1,261
+3 | The timetable app stores name, town, platform, latitude and longitude for each of its 1260 stops. | 1,260 | 5 | 1,260 | 5 | 1,261
 4 | An online shop stores name, price, colour, size, weight and whether it is in stock for each of its 530 items. | 530 | 6 | 530 | 6 | 531
 5 | A cinema stores title, length, age rating and screen for each of its 26 films. | 26 | 4 | 26 | 4 | 27
 6 | A sports club stores name, sport and fee for each of its 87 members. | 87 | 3 | 87 | 3 | 88

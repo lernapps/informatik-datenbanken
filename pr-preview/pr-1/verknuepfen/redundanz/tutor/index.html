@@ -73,7 +73,7 @@ aufteilt.</p>
 <ul>
 <li><p><strong>Redundanz</strong>: Dieselbe Angabe ist mehrfach gespeichert, zum Beispiel Leas Klasse in jeder Zeile, in der sie ein Buch ausleiht.</p>
 </li>
-<li><p><strong>Inkonsistenz</strong>: Gespeicherte Daten widersprechen sich, zum Beispiel zwei verschiedene Klassen für Lea. Man sagt auch Anomalie.</p>
+<li><p><strong>Inkonsistenz</strong>: Gespeicherte Daten widersprechen sich, zum Beispiel zwei verschiedene Klassen für Lea. Entsteht das beim Ändern, spricht man von einer Änderungsanomalie.</p>
 </li>
 </ul>
 <p>Redundanz heißt nicht, dass eine ganze Zeile doppelt da ist. Jede Zeile der Liste ist eine andere
@@ -94,8 +94,8 @@ Nummer des Buchs.</p>
 <li>buch | buch_id, titel, autor, …</li>
 <li>ausleihe | ausleihe_id, leser_id, buch_id</li>
 </ul>
-<p>Beim Aufteilen geht nichts verloren: Über die Nummern findet die Datenbank alles wieder zusammen. Zieht
-Lea um, ändert man genau eine Zeile in leser. Wie die Nummern Tabellen verbinden, zeigt die nächste Seite.</p>
+<p>Beim Aufteilen geht nichts verloren: Über die Nummern findet die Datenbank alles wieder zusammen. Wechselt
+Lea die Klasse, ändert man genau eine Zeile in leser. Wie die Nummern Tabellen verbinden, zeigt die nächste Seite.</p>
 <h3>Übung</h3>
 <ul>
 <li>Aufgabe <code>begriffe-redundanz</code> (unten)</li>
@@ -119,7 +119,7 @@ klären wir als Nächstes.</p>
 <li>Antworten zur Wahl (✓ richtig, ✗ falsch, mit der Meldung der App):<ul>
 <li>✓ Nichts Sicheres. Beide Angaben stehen gleichberechtigt da. – Genau: Die Datenbank weiß nicht, welche Zeile neuer ist. Die Daten widersprechen sich.</li>
 <li>✗ Lea ist in der 9b, weil die 9b zuerst steht. – Die Reihenfolge der Zeilen sagt nichts darüber, welche Angabe stimmt.</li>
-<li>✗ Lea ist in der 8b, weil das die Zeile mit der größeren Nummer ist. – Die Nummer nr zählt nur die Ausleihen. Lea ist inzwischen in der 9b, aber das steht nirgends.</li>
+<li>✗ Lea ist in der 8b, weil das die Zeile mit der größeren Nummer ist. – Die Nummer nr zählt nur die Ausleihen. Welche Klasse heute stimmt, kann die Datenbank daraus nicht ablesen.</li>
 <li>✗ Es gibt zwei verschiedene Leas. – Das kann die Datenbank nicht ausschließen, sie weiß es aber auch nicht. Genau das ist das Problem.</li>
 </ul>
 </li>

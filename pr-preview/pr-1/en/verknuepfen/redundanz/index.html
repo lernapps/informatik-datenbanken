@@ -11,7 +11,7 @@
     <meta name="lernapps-archetype" content="explainer" />
     <link rel="alternate" hreflang="de" href="../../../verknuepfen/redundanz/" />
     <link rel="alternate" hreflang="en" href="../../../en/verknuepfen/redundanz/" />
-    <script type="module" crossorigin src="../../../assets/islands-C4dc0AXx.js"></script>
+    <script type="module" crossorigin src="../../../assets/islands-CrYn6OtJ.js"></script>
     <meta name="robots" content="noindex" />
   </head>
   <body>
@@ -63,7 +63,7 @@ harm when the same fact is in many records, and how class 9b splits the list.</p
 <div class="explainer-block" data-block="einstieg/3" data-block-id="bc39355c" data-block-type="table" data-block-order="3">
 <div class="block-table" role="region" aria-label="Part of the old table ausleihliste (loan list): nr, vorname = first name, klasse = class, titel = title" tabindex="0"><table><caption>Part of the old table ausleihliste (loan list): nr, vorname = first name, klasse = class, titel = title</caption><thead><tr><th scope="col">nr</th><th scope="col">vorname</th><th scope="col">klasse</th><th scope="col">titel</th></tr></thead><tbody><tr><td>1</td><td>Jona</td><td>9b</td><td>Die Spur im Nebel</td></tr><tr><td>3</td><td>Lea</td><td>9b</td><td>Das Rätsel des Uhrmachers</td></tr><tr><td>4</td><td>Jona</td><td>9b</td><td>Die Stadt der Kometen</td></tr><tr><td>6</td><td>Lea</td><td>8b</td><td>Die Spur im Nebel</td></tr></tbody></table></div>
 </div>
-<div class="explainer-block" data-block="einstieg/4" data-block-id="23029ebd" data-block-type="single-choice" data-block-order="4">
+<div class="explainer-block" data-block="einstieg/4" data-block-id="604255a8" data-block-type="single-choice" data-block-order="4">
 <div class="explainer-exercise explainer-question" id="welche-klasse-stimmt">
 <p class="explainer-exercise-label">Exercise</p>
 <div class="question" id="frage-welche-klasse-stimmt" data-id="welche-klasse-stimmt" data-type="single-choice">
@@ -80,7 +80,7 @@ harm when the same fact is in many records, and how class 9b splits the list.</p
 <ul class="question-infos">
 <li class="question-info question-info-right" data-option="0"><p class="question-info-head"><strong>Nothing for sure. Both facts are there with the same right.</strong> <span class="question-badge question-badge-right">right answer</span></p><p>Exactly: the database does not know which row is newer. The data contradict each other.</p></li>
 <li class="question-info" data-option="1"><p class="question-info-head"><strong>Lea is in 9b, because 9b comes first.</strong></p><p>The order of the rows says nothing about which fact is right.</p></li>
-<li class="question-info" data-option="2"><p class="question-info-head"><strong>Lea is in 8b, because that row has the higher number.</strong></p><p>The number nr only counts the loans. Lea is in 9b now, but that is stored nowhere.</p></li>
+<li class="question-info" data-option="2"><p class="question-info-head"><strong>Lea is in 8b, because that row has the higher number.</strong></p><p>The number nr only counts the loans. The database cannot tell from it which class is right today.</p></li>
 <li class="question-info" data-option="3"><p class="question-info-head"><strong>There are two different people called Lea.</strong></p><p>The database cannot rule it out, but it does not know it either. That is exactly the problem.</p></li>
 </ul>
 <p class="question-explanation">When a fact is stored several times and the copies differ, nobody knows any more which one is right.</p>
@@ -92,12 +92,12 @@ harm when the same fact is in many records, and how class 9b splits the list.</p
 <ul class="question-infos">
 <li class="question-info question-info-right" data-option="0"><p class="question-info-head"><strong>Nothing for sure. Both facts are there with the same right.</strong> <span class="question-badge question-badge-right">right answer</span></p><p>Exactly: the database does not know which row is newer. The data contradict each other.</p></li>
 <li class="question-info" data-option="1"><p class="question-info-head"><strong>Lea is in 9b, because 9b comes first.</strong></p><p>The order of the rows says nothing about which fact is right.</p></li>
-<li class="question-info" data-option="2"><p class="question-info-head"><strong>Lea is in 8b, because that row has the higher number.</strong></p><p>The number nr only counts the loans. Lea is in 9b now, but that is stored nowhere.</p></li>
+<li class="question-info" data-option="2"><p class="question-info-head"><strong>Lea is in 8b, because that row has the higher number.</strong></p><p>The number nr only counts the loans. The database cannot tell from it which class is right today.</p></li>
 <li class="question-info" data-option="3"><p class="question-info-head"><strong>There are two different people called Lea.</strong></p><p>The database cannot rule it out, but it does not know it either. That is exactly the problem.</p></li>
 </ul>
 <p class="question-explanation">When a fact is stored several times and the copies differ, nobody knows any more which one is right.</p>
 </details>
-<script type="application/json" class="explainer-exercise-data">{"kind":"question","lang":"en","question":{"id":"welche-klasse-stimmt","text":"In the table, Lea is there twice, once with 9b, once with 8b. What can the database tell from that alone?","explanation":"When a fact is stored several times and the copies differ, nobody knows any more which one is right.","links":[],"type":"single-choice","options":[{"text":"Nothing for sure. Both facts are there with the same right.","correct":true,"info":"Exactly: the database does not know which row is newer. The data contradict each other."},{"text":"Lea is in 9b, because 9b comes first.","correct":false,"info":"The order of the rows says nothing about which fact is right."},{"text":"Lea is in 8b, because that row has the higher number.","correct":false,"info":"The number nr only counts the loans. Lea is in 9b now, but that is stored nowhere."},{"text":"There are two different people called Lea.","correct":false,"info":"The database cannot rule it out, but it does not know it either. That is exactly the problem."}]},"rendered":{}}</script>
+<script type="application/json" class="explainer-exercise-data">{"kind":"question","lang":"en","question":{"id":"welche-klasse-stimmt","text":"In the table, Lea is there twice, once with 9b, once with 8b. What can the database tell from that alone?","explanation":"When a fact is stored several times and the copies differ, nobody knows any more which one is right.","links":[],"type":"single-choice","options":[{"text":"Nothing for sure. Both facts are there with the same right.","correct":true,"info":"Exactly: the database does not know which row is newer. The data contradict each other."},{"text":"Lea is in 9b, because 9b comes first.","correct":false,"info":"The order of the rows says nothing about which fact is right."},{"text":"Lea is in 8b, because that row has the higher number.","correct":false,"info":"The number nr only counts the loans. The database cannot tell from it which class is right today."},{"text":"There are two different people called Lea.","correct":false,"info":"The database cannot rule it out, but it does not know it either. That is exactly the problem."}]},"rendered":{}}</script>
 </div>
 </div>
 </section>
@@ -106,8 +106,8 @@ harm when the same fact is in many records, and how class 9b splits the list.</p
 <div class="explainer-block" data-block="erklaerung/1" data-block-id="12beb8f4" data-block-type="definition" data-block-order="5">
 <dl class="explainer-definition"><dt><dfn id="begriff-redundanz"><a href="../../../en/glossar/#redundanz">data redundancy</a></dfn></dt><dd><p>The same fact is stored more than once, for example Lea&#39;s class in every row where she borrows a book.</p></dd></dl>
 </div>
-<div class="explainer-block" data-block="erklaerung/2" data-block-id="e2beca05" data-block-type="definition" data-block-order="6">
-<dl class="explainer-definition"><dt><dfn id="begriff-inkonsistenz"><a href="../../../en/glossar/#inkonsistenz">data inconsistency</a></dfn></dt><dd><p>Stored data contradict each other, for example two different classes for Lea.</p></dd></dl>
+<div class="explainer-block" data-block="erklaerung/2" data-block-id="16be1fdf" data-block-type="definition" data-block-order="6">
+<dl class="explainer-definition"><dt><dfn id="begriff-inkonsistenz"><a href="../../../en/glossar/#inkonsistenz">data inconsistency</a></dfn></dt><dd><p>Stored data contradict each other, for example two different classes for Lea. If it happens while changing data, it is called an update anomaly.</p></dd></dl>
 </div>
 <div class="explainer-block" data-block="erklaerung/3" data-block-id="97bd0969" data-block-type="text" data-block-order="7">
 <div class="block-text"><p>Redundancy does not mean that a whole row is there twice. Each row of the list is a different loan. What
@@ -127,7 +127,7 @@ book&#39;s number.</p></div>
 <div class="explainer-block" data-block="beispiel/2" data-block-id="99bbfbe8" data-block-type="table" data-block-order="9">
 <div class="block-table" role="region" aria-label="Split: Lea's class is now stored only once, in the table leser." tabindex="0"><table><caption>Split: Lea's class is now stored only once, in the table leser.</caption><thead><tr><th scope="col">Table</th><th scope="col">stores once</th></tr></thead><tbody><tr><td>leser</td><td>leser_id, vorname, klasse</td></tr><tr><td>buch</td><td>buch_id, titel, autor, …</td></tr><tr><td>ausleihe</td><td>ausleihe_id, leser_id, buch_id</td></tr></tbody></table></div>
 </div>
-<div class="explainer-block" data-block="beispiel/3" data-block-id="c5098cec" data-block-type="text" data-block-order="10">
+<div class="explainer-block" data-block="beispiel/3" data-block-id="39bbe284" data-block-type="text" data-block-order="10">
 <div class="block-text"><p>Nothing is lost when you split: with the numbers, the database finds everything again. If Lea moves to
 another class, you change exactly one row in leser. The next page shows how the numbers link the tables.</p></div>
 </div>
@@ -284,7 +284,7 @@ that out next.</p></div>
 <span class="explainer-feedback-local">Kept in this browser only</span>
 <button type="button" class="explainer-feedback-off">End</button>
 </div>
-<script type="application/json" class="explainer-feedback-data">{"storage":"informatik-datenbanken","app":"Storing and finding data: databases","root":"../../../en/","repository":"lernapps/informatik-datenbanken","revision":"cdb1669","page":{"title":"Stored twice, soon contradictory","order":10}}</script>
+<script type="application/json" class="explainer-feedback-data">{"storage":"informatik-datenbanken","app":"Storing and finding data: databases","root":"../../../en/","repository":"lernapps/informatik-datenbanken","revision":"77a4850","page":{"title":"Stored twice, soon contradictory","order":10}}</script>
 </aside>
 </template>
 <footer class="page-footer"><p>An explainer on lernapps.net · <a href="https://lernapps.net/imprint/">Imprint</a> · <a href="https://lernapps.net/privacy/">Privacy</a></p></footer>

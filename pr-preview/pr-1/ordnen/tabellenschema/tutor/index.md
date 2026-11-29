@@ -69,7 +69,7 @@ Die Tabelle buch mit 3 Datensätzen. Jede Spalte ist ein Datenfeld.:
 
 - **Datentyp**: Legt fest, welche Art von Wert in einem Datenfeld stehen darf.
 
-- **Tabellenschema**: Der Bauplan einer Tabelle, ohne die Werte. Er nennt den Namen der Tabelle, ihre Datenfelder mit Datentyp und den Schlüssel.
+- **Tabellenschema**: Der Bauplan einer Tabelle, ohne die Werte. Er nennt den Namen der Tabelle und ihre Datenfelder mit Datentyp. Später kommt der Schlüssel dazu.
 
 Interaktiv: Das Tabellenschema der Bibliothek. Tabelle buch: titel, autor und genre sind Text, jahr und seiten ganze Zahlen. Tabelle leser: vorname und klasse sind Text.
 
@@ -132,9 +132,9 @@ man damit nie.
 
 ```
 Nr. | t.text | t.anzahl | t.felder | Lösung | F1 | F2
-1 | Die Schulmensa speichert für jedes ihrer 35 Gerichte Name, Preis, ob es vegetarisch ist, Allergene und Kalorien. | 35 | 5 | 35 | 5 | 36
+1 | Die Schulmensa speichert für jedes ihrer 35 Gerichte Name, Preis, ob es vegetarisch ist, Preis für Gäste und Kalorien. | 35 | 5 | 35 | 5 | 36
 2 | Ein Tierheim speichert für jedes seiner 19 Tiere Name, Tierart, Alter, Farbe, Gewicht und Zimmer. | 19 | 6 | 19 | 6 | 20
-3 | Die Fahrplan-App speichert für jede der 1260 Haltestellen Name, Ort, Linie, Breite und Länge. | 1260 | 5 | 1260 | 5 | 1261
+3 | Die Fahrplan-App speichert für jede der 1260 Haltestellen Name, Ort, Gleis, Breite und Länge. | 1260 | 5 | 1260 | 5 | 1261
 4 | Ein Online-Shop speichert für jeden seiner 530 Artikel Name, Preis, Farbe, Größe, Gewicht und ob er lieferbar ist. | 530 | 6 | 530 | 6 | 531
 5 | Ein Kino speichert für jeden seiner 26 Filme Titel, Länge, Altersfreigabe und Saal. | 26 | 4 | 26 | 4 | 27
 6 | Ein Sportverein speichert für jedes seiner 87 Mitglieder Name, Sportart und Beitrag. | 87 | 3 | 87 | 3 | 88

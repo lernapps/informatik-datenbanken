@@ -65,7 +65,7 @@ Part of the old table ausleihliste (loan list): nr, vorname = first name, klasse
 
 - **data redundancy**: The same fact is stored more than once, for example Lea's class in every row where she borrows a book.
 
-- **data inconsistency**: Stored data contradict each other, for example two different classes for Lea.
+- **data inconsistency**: Stored data contradict each other, for example two different classes for Lea. If it happens while changing data, it is called an update anomaly.
 
 Redundancy does not mean that a whole row is there twice. Each row of the list is a different loan. What
 is there twice is a single fact: Lea's class. When the fact changes, you have to change every copy. If you
@@ -113,7 +113,7 @@ that out next.
 - Choices (✓ right, ✗ wrong, with the app's message):
   - ✓ Nothing for sure. Both facts are there with the same right. – Exactly: the database does not know which row is newer. The data contradict each other.
   - ✗ Lea is in 9b, because 9b comes first. – The order of the rows says nothing about which fact is right.
-  - ✗ Lea is in 8b, because that row has the higher number. – The number nr only counts the loans. Lea is in 9b now, but that is stored nowhere.
+  - ✗ Lea is in 8b, because that row has the higher number. – The number nr only counts the loans. The database cannot tell from it which class is right today.
   - ✗ There are two different people called Lea. – The database cannot rule it out, but it does not know it either. That is exactly the problem.
 - Solution: Nothing for sure. Both facts are there with the same right.
 - Explanation: When a fact is stored several times and the copies differ, nobody knows any more which one is right.

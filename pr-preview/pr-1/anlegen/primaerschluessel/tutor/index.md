@@ -43,9 +43,9 @@ Wozu ein Primärschlüssel dient und wie du für eine Tabelle einen geeigneten w
 
 ### Welche Paula?
 
-**Ben:** Auf der Karte steht: „Paula hat ‚Die Insel aus Glas‘ ausgeliehen.“ Aber welche Paula?
+**Ben:** Auf einem Zettel am Schalter steht nur: „Paula, 8b, ‚Die Insel aus Glas‘.“ Aber welche Paula?
 
-**Selin:** Bei 600 Leserinnen und Lesern gibt es Paula sicher öfter.
+**Selin:** Bei 600 Leserinnen und Lesern aus der ganzen Schule gibt es Paula sicher öfter.
 
 **Frau Berg:** Genau. Jede Zeile braucht etwas, das nur sie hat.
 
@@ -86,17 +86,17 @@ Exemplar eine eigene buch_id.
 
 - Aufgabe `schluessel-eignung` (unten)
 
-**Jona:** Dann legen wir jetzt die Tabellen an, jede mit ihrem Schlüssel. Das kommt auf der nächsten Seite.
+**Jona:** Dann legen wir jetzt selbst eine Tabelle an, mit Schlüssel. Das kommt auf der nächsten Seite.
 
 ### Aufgabe welche-paula
 
-- Aufgabe: Paula aus der 9b hat das Buch ausgeliehen. In der Tabelle mit den Datensätzen 17, 42, 108 und 231: Woran erkennt die Bibliothek genau diese eine Paula?
+- Aufgabe: Paula aus der 8b hat ein Buch ausgeliehen. Was muss auf dem Zettel stehen, damit die Bibliothek in dieser Tabelle genau eine Paula findet?
 - Antwortformat: eine Antwort wählen
 - Antworten zur Wahl (✓ richtig, ✗ falsch, mit der Meldung der App):
-  - ✓ an der leser_id – Jede leser_id kommt nur einmal vor. Steht auf der Karte die Nummer, ist klar, welche Paula es war.
+  - ✓ an der leser_id – Jede leser_id kommt nur einmal vor. Steht die Nummer auf dem Zettel, ist klar, welche Paula es war.
   - ✗ am Vornamen – Paula steht dreimal in der Tabelle. Der Vorname allein reicht nicht.
-  - ✗ an der Klasse – In der 9b sind viele Leserinnen und Leser, hier schon drei.
-  - ✗ an Vorname und Klasse zusammen – Hier gibt es zwei Paulas in der 9b: 42 und 231. Auch zusammen ist das nicht eindeutig.
+  - ✗ an der Klasse – In der 8b sind viele Leserinnen und Leser, hier schon zwei.
+  - ✗ an Vorname und Klasse zusammen – Hier gibt es zwei Paulas in der 8b: 42 und 231. Auch zusammen ist das nicht eindeutig.
 - Lösung: an der leser_id
 - Erklärung: Nur die leser_id ist in jedem Datensatz anders. Daran erkennt die Bibliothek jede Person sicher.
 - Link: [../?via=tutor#welche-paula](../?via=tutor#welche-paula)

@@ -11,7 +11,7 @@
     <meta name="lernapps-archetype" content="explainer" />
     <link rel="alternate" hreflang="de" href="../../anlegen/anlegen/" />
     <link rel="alternate" hreflang="en" href="../../en/anlegen/anlegen/" />
-    <script type="module" crossorigin src="../../assets/islands-C4dc0AXx.js"></script>
+    <script type="module" crossorigin src="../../assets/islands-CrYn6OtJ.js"></script>
     <meta name="robots" content="noindex" />
   </head>
   <body>
@@ -56,12 +56,14 @@
 <p><strong>Frau Berg:</strong> Gern. Legt dafür eine eigene Tabelle wunsch an: eine Nummer, den Titel und den Preis.</p>
 <p><strong>Jona:</strong> Die Nummer ist der Primärschlüssel. Und der Preis hat Cent, also eine Kommazahl.</p></div>
 </div>
-<div class="explainer-block" data-block="einstieg/2" data-block-id="c363539d" data-block-type="text" data-block-order="2">
-<div class="block-text"><p>Eine <strong>Tabelle</strong> hat Spalten, die <strong>Datenfelder</strong>, und Zeilen, die <strong>Datensätze</strong>. Jedes Datenfeld hat einen
-<strong>Datentyp</strong>. Auf dieser Seite legst du in einem <strong>Datenbanksystem</strong> eine Tabelle an und gibst Datensätze
-ein.</p></div>
+<div class="explainer-block" data-block="einstieg/2" data-block-id="26cb29fa" data-block-type="text" data-block-order="2">
+<div class="block-text"><p>Ein <strong>Datenbanksystem</strong> ist das Programm, das die Tabellen einer Datenbank speichert. Jedes Datenfeld einer
+Tabelle hat einen <strong>Datentyp</strong>. Auf dieser Seite legst du eine Tabelle an und gibst Datensätze ein.</p></div>
 </div>
-<div class="explainer-block" data-block="einstieg/3" data-block-id="cbba26ce" data-block-type="matching" data-block-order="3">
+<div class="explainer-block" data-block="einstieg/3" data-block-id="d6f5b5f9" data-block-type="definition" data-block-order="3">
+<dl class="explainer-definition"><dt><dfn id="begriff-tabelle"><a href="../../glossar/#tabelle">Tabelle</a></dfn></dt><dd><p>Datensätze gleichen Aufbaus in Zeilen und Spalten: Jede Zeile ist ein Datensatz, jede Spalte ein Datenfeld.</p></dd></dl>
+</div>
+<div class="explainer-block" data-block="einstieg/4" data-block-id="cbba26ce" data-block-type="matching" data-block-order="4">
 <div class="explainer-exercise explainer-question" id="typ-und-wert">
 <p class="explainer-exercise-label">Aufgabe</p>
 <div class="question" id="frage-typ-und-wert" data-id="typ-und-wert" data-type="matching">
@@ -94,7 +96,7 @@ ein.</p></div>
 </section>
 <section class="explainer-section">
 <h2 id="erklaerung">CREATE TABLE und INSERT</h2>
-<div class="explainer-block" data-block="erklaerung/1" data-block-id="d0966e96" data-block-type="code" data-block-order="4">
+<div class="explainer-block" data-block="erklaerung/1" data-block-id="d0966e96" data-block-type="code" data-block-order="5">
 <figure class="block-code"><pre role="region" aria-label="Code in sql" tabindex="0"><code class="hljs language-sql"><span class="hljs-keyword">CREATE TABLE</span> wunsch (
   wunsch_id <span class="hljs-type">INTEGER</span> <span class="hljs-keyword">PRIMARY KEY</span>,
   titel <span class="hljs-type">VARCHAR</span>,
@@ -104,7 +106,7 @@ ein.</p></div>
 <span class="hljs-keyword">SELECT</span> <span class="hljs-operator">*</span> <span class="hljs-keyword">FROM</span> wunsch;
 </code></pre><figcaption>Die Tabelle wunsch anlegen, einen Wunsch eintragen und die Tabelle zeigen</figcaption></figure>
 </div>
-<div class="explainer-block" data-block="erklaerung/2" data-block-id="69bde805" data-block-type="text" data-block-order="5">
+<div class="explainer-block" data-block="erklaerung/2" data-block-id="69bde805" data-block-type="text" data-block-order="6">
 <div class="block-text"><ul>
 <li><strong>CREATE TABLE</strong> legt die Tabelle an. In Klammern stehen die Datenfelder, jedes mit seinem Datentyp.
 <strong>PRIMARY KEY</strong> macht wunsch_id zum Primärschlüssel.</li>
@@ -116,26 +118,26 @@ Datenfelder.</li>
 <p>Hier beginnt jede Ausführung wieder mit der Bibliothek, wie sie am Anfang war. Darum stehen alle drei
 Anweisungen zusammen in einem Feld.</p></div>
 </div>
-<div class="explainer-block" data-block="erklaerung/3" data-block-id="6957caf5" data-block-type="vue-component" data-block-order="6">
+<div class="explainer-block" data-block="erklaerung/3" data-block-id="e4648a93" data-block-type="vue-component" data-block-order="7">
 <div class="explainer-component" data-component="SqlFeld" data-lang>
-<div class="explainer-island" hidden><div class="sql-feld" data-v-978f13e4><p class="sql-feld-hinweis" data-v-978f13e4>Führe die Anweisungen aus. Die Datenbank meldet einen Fehler: Zwei Wünsche haben die Nummer 1. Ändere die zweite 1 in eine 2 und führe sie noch einmal aus.</p><div class="explainer-sql" data-runs="0" data-v-978f13e4><details class="explainer-sql-tables"><summary>Tabellen</summary><ul><li><code>ausleihe</code> (ausleihe_id, leser_id, buch_id, zurueckgegeben)</li><li><code>ausleihliste</code> (nr, vorname, klasse, titel, autor)</li><li><code>buch</code> (buch_id, titel, autor, genre, jahr, seiten)</li><li><code>leser</code> (leser_id, vorname, klasse)</li></ul></details><label for="sql-iz95zm-0-sql">Deine SQL-Abfrage</label><textarea id="sql-iz95zm-0-sql" class="explainer-sql-input" rows="4" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="sql-iz95zm-0-note">CREATE TABLE wunsch (
+<div class="explainer-island" hidden><div class="sql-feld" data-v-978f13e4><p class="sql-feld-hinweis" data-v-978f13e4>Führe die Anweisungen aus. Die Datenbank meldet einen Fehler: Zwei Wünsche haben die Nummer 1. Ändere die zweite 1 in eine 2 und führe sie noch einmal aus.</p><div class="explainer-sql" data-runs="0" data-v-978f13e4><details class="explainer-sql-tables"><summary>Tabellen</summary><ul><li><code>ausleihe</code> (ausleihe_id, leser_id, buch_id, zurueckgegeben)</li><li><code>ausleihliste</code> (nr, vorname, klasse, titel, autor)</li><li><code>buch</code> (buch_id, titel, autor, genre, jahr, seiten)</li><li><code>leser</code> (leser_id, vorname, klasse)</li></ul></details><label for="sql-1xbqlzt-0-sql">Deine SQL-Abfrage</label><textarea id="sql-1xbqlzt-0-sql" class="explainer-sql-input" rows="4" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="sql-1xbqlzt-0-note">CREATE TABLE wunsch (
   wunsch_id INTEGER PRIMARY KEY,
   titel VARCHAR,
   preis DECIMAL(5,2)
 );
 INSERT INTO wunsch VALUES (1, &#39;Die Nacht der Füchse&#39;, 12.95);
-INSERT INTO wunsch VALUES (1, &#39;Robo und Rita&#39;, 8.50);
-SELECT * FROM wunsch;</textarea><p id="sql-iz95zm-0-note" class="explainer-sql-note">Strg+Enter führt die Abfrage auch aus. Beim ersten Ausführen lädt die Seite die Datenbank, etwa 8 MB.</p><button type="button" class="explainer-sql-run">Ausführen</button><p class="explainer-sql-status" role="status"></p></div></div></div>
+INSERT INTO wunsch VALUES (1, &#39;Robo und Rita&#39;, 8.95);
+SELECT * FROM wunsch;</textarea><p id="sql-1xbqlzt-0-note" class="explainer-sql-note">Strg+Enter führt die Abfrage auch aus. Beim ersten Ausführen lädt die Seite die Datenbank, etwa 8 MB.</p><button type="button" class="explainer-sql-run">Ausführen</button><p class="explainer-sql-status" role="status"></p></div></div></div>
 <div class="explainer-nojs"><p>Ein Feld mit Anweisungen, die die Tabelle wunsch anlegen und zwei Wünsche mit derselben Nummer 1 eintragen.
 Die Datenbank meldet einen Fehler, weil der Primärschlüssel doppelt wäre. Mit der Nummer 2 beim zweiten
 Wunsch zeigt die Tabelle beide Wünsche.</p></div>
-<script type="application/json" class="explainer-component-props">{"database":"bibliothek","query":"CREATE TABLE wunsch (\n  wunsch_id INTEGER PRIMARY KEY,\n  titel VARCHAR,\n  preis DECIMAL(5,2)\n);\nINSERT INTO wunsch VALUES (1, 'Die Nacht der Füchse', 12.95);\nINSERT INTO wunsch VALUES (1, 'Robo und Rita', 8.50);\nSELECT * FROM wunsch;","hint":"Führe die Anweisungen aus. Die Datenbank meldet einen Fehler: Zwei Wünsche haben die Nummer 1. Ändere die zweite 1 in eine 2 und führe sie noch einmal aus."}</script>
+<script type="application/json" class="explainer-component-props">{"database":"bibliothek","query":"CREATE TABLE wunsch (\n  wunsch_id INTEGER PRIMARY KEY,\n  titel VARCHAR,\n  preis DECIMAL(5,2)\n);\nINSERT INTO wunsch VALUES (1, 'Die Nacht der Füchse', 12.95);\nINSERT INTO wunsch VALUES (1, 'Robo und Rita', 8.95);\nSELECT * FROM wunsch;","hint":"Führe die Anweisungen aus. Die Datenbank meldet einen Fehler: Zwei Wünsche haben die Nummer 1. Ändere die zweite 1 in eine 2 und führe sie noch einmal aus."}</script>
 </div>
 </div>
-<div class="explainer-block" data-block="erklaerung/4" data-block-id="4532fc3a" data-block-type="note" data-block-order="7">
+<div class="explainer-block" data-block="erklaerung/4" data-block-id="4532fc3a" data-block-type="note" data-block-order="8">
 <div class="explainer-box explainer-note">
 <h3 class="explainer-box-title">Merke</h3>
-<div class="explainer-block" data-block="erklaerung/4/1" data-block-id="4af2b5ef" data-block-type="text" data-block-order="8">
+<div class="explainer-block" data-block="erklaerung/4/1" data-block-id="4af2b5ef" data-block-type="text" data-block-order="9">
 <div class="block-text"><p>Der Fehler ist kein Absturz. Der Primärschlüssel schützt die Tabelle: Die Datenbank nimmt keinen
 Datensatz an, dessen Schlüssel es schon gibt.</p></div>
 </div>
@@ -144,7 +146,7 @@ Datensatz an, dessen Schlüssel es schon gibt.</p></div>
 </section>
 <section class="explainer-section">
 <h2 id="beispiel">Werte richtig eintragen</h2>
-<div class="explainer-block" data-block="beispiel/1" data-block-id="2f17d190" data-block-type="single-choice" data-block-order="9">
+<div class="explainer-block" data-block="beispiel/1" data-block-id="2f17d190" data-block-type="single-choice" data-block-order="10">
 <div class="explainer-exercise explainer-question" id="insert-richtig">
 <p class="explainer-exercise-label">Aufgabe</p>
 <div class="question" id="frage-insert-richtig" data-id="insert-richtig" data-type="single-choice">
@@ -184,23 +186,23 @@ Datensatz an, dessen Schlüssel es schon gibt.</p></div>
 </section>
 <section class="explainer-section">
 <h2 id="uebung">Übung</h2>
-<div class="explainer-block" data-block="uebung/1" data-block-id="2d6c44fd" data-block-type="text" data-block-order="10">
-<div class="block-text"><p>Schreibe jedes Mal alles in ein Feld: CREATE TABLE, INSERT und am Ende SELECT * FROM mit dem Namen der
-Tabelle.</p></div>
+<div class="explainer-block" data-block="uebung/1" data-block-id="e64e940d" data-block-type="text" data-block-order="11">
+<div class="block-text"><p>Schreibe jedes Mal alles in ein Feld. Am Ende zeigt DESCRIBE mit dem Namen der Tabelle ihr Tabellenschema,
+SELECT * FROM mit dem Namen ihre Datensätze.</p></div>
 </div>
-<div class="explainer-block" data-block="uebung/2" data-block-id="4028e7bd" data-block-type="vue-component" data-block-order="11">
+<div class="explainer-block" data-block="uebung/2" data-block-id="4819202e" data-block-type="vue-component" data-block-order="12">
 <div class="explainer-component" id="sql-uebung" data-component="SqlUebung" data-exercise data-seeds="[1,2,3]" data-checked data-lang>
 <p class="explainer-exercise-label">Aufgabe</p>
 <p class="explainer-task-controls" hidden><span class="explainer-task-number" tabindex="-1" data-template="Aufgabe Nr. {n}">Aufgabe Nr. 1</span> <button type="button" class="explainer-new-task" title="Neue Aufgabe"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg><span class="explainer-new-task-text">Neue Aufgabe</span></button></p>
-<form class="explainer-component-form" novalidate><div class="explainer-island" hidden><div class="sql-uebung"><p>Lege die Tabelle wunsch an: wunsch_id (ganze Zahl, Primärschlüssel), titel (Text), preis (Kommazahl mit 2 Stellen nach dem Punkt). Trage den Wunsch 1 ein: „Die Nacht der Füchse“ für 12,95 €. Zeige dann die Tabelle.</p><div class="explainer-sql" data-runs="0"><details class="explainer-sql-tables"><summary>Tabellen</summary><ul><li><code>ausleihe</code> (ausleihe_id, leser_id, buch_id, zurueckgegeben)</li><li><code>ausleihliste</code> (nr, vorname, klasse, titel, autor)</li><li><code>buch</code> (buch_id, titel, autor, genre, jahr, seiten)</li><li><code>leser</code> (leser_id, vorname, klasse)</li></ul></details><label for="sql-zri5v0-0-sql">Deine SQL-Abfrage</label><textarea id="sql-zri5v0-0-sql" class="explainer-sql-input" rows="4" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="sql-zri5v0-0-note"></textarea><p id="sql-zri5v0-0-note" class="explainer-sql-note">Strg+Enter führt die Abfrage auch aus. Beim ersten Ausführen lädt die Seite die Datenbank, etwa 8 MB.</p><button type="button" class="explainer-sql-run">Ausführen</button><p class="explainer-sql-status" role="status"></p></div></div></div><p class="question-actions" hidden><button type="submit" class="question-check">Prüfen</button> <button type="button" class="question-solve" hidden>Lösung</button></p></form>
-<div class="explainer-nojs"><div class="explainer-described"><p class="explainer-task-number">Aufgabe Nr. 1</p><div class="explainer-task"><p>Lege die Tabelle wunsch an: wunsch_id (ganze Zahl, Primärschlüssel), titel (Text), preis (Kommazahl mit 2 Stellen nach dem Punkt). Trage den Wunsch 1 ein: „Die Nacht der Füchse“ für 12,95 €. Zeige dann die Tabelle. Die Tabellen: ausleihe (ausleihe_id, leser_id, buch_id, zurueckgegeben); ausleihliste (nr, vorname, klasse, titel, autor); buch (buch_id, titel, autor, genre, jahr, seiten); leser (leser_id, vorname, klasse).</p></div><details class="explainer-solution"><summary>Lösung</summary><p>CREATE TABLE wunsch (wunsch_id INTEGER PRIMARY KEY, titel VARCHAR, preis DECIMAL(5,2)); INSERT INTO wunsch VALUES (1, &#39;Die Nacht der Füchse&#39;, 12.95); SELECT * FROM wunsch;</p></details></div></div>
+<form class="explainer-component-form" novalidate><div class="explainer-island" hidden><div class="sql-uebung"><p>Lege die Tabelle wunsch an: wunsch_id (ganze Zahl, Primärschlüssel), titel (Text), preis (Kommazahl mit 2 Stellen nach dem Punkt). Zeige dann mit DESCRIBE wunsch; ihr Tabellenschema.</p><div class="explainer-sql" data-runs="0"><details class="explainer-sql-tables"><summary>Tabellen</summary><ul><li><code>ausleihe</code> (ausleihe_id, leser_id, buch_id, zurueckgegeben)</li><li><code>ausleihliste</code> (nr, vorname, klasse, titel, autor)</li><li><code>buch</code> (buch_id, titel, autor, genre, jahr, seiten)</li><li><code>leser</code> (leser_id, vorname, klasse)</li></ul></details><label for="sql-1h5m1ug-0-sql">Deine SQL-Abfrage</label><textarea id="sql-1h5m1ug-0-sql" class="explainer-sql-input" rows="4" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="sql-1h5m1ug-0-note"></textarea><p id="sql-1h5m1ug-0-note" class="explainer-sql-note">Strg+Enter führt die Abfrage auch aus. Beim ersten Ausführen lädt die Seite die Datenbank, etwa 8 MB.</p><button type="button" class="explainer-sql-run">Ausführen</button><p class="explainer-sql-status" role="status"></p></div></div></div><p class="question-actions" hidden><button type="submit" class="question-check">Prüfen</button> <button type="button" class="question-solve" hidden>Lösung</button></p></form>
+<div class="explainer-nojs"><div class="explainer-described"><p class="explainer-task-number">Aufgabe Nr. 1</p><div class="explainer-task"><p>Lege die Tabelle wunsch an: wunsch_id (ganze Zahl, Primärschlüssel), titel (Text), preis (Kommazahl mit 2 Stellen nach dem Punkt). Zeige dann mit DESCRIBE wunsch; ihr Tabellenschema. Die Tabellen: ausleihe (ausleihe_id, leser_id, buch_id, zurueckgegeben); ausleihliste (nr, vorname, klasse, titel, autor); buch (buch_id, titel, autor, genre, jahr, seiten); leser (leser_id, vorname, klasse).</p></div><details class="explainer-solution"><summary>Lösung</summary><p>CREATE TABLE wunsch (wunsch_id INTEGER PRIMARY KEY, titel VARCHAR, preis DECIMAL(5,2)); DESCRIBE wunsch;</p></details></div></div>
 <p class="question-feedback" data-right="Richtig!" data-wrong="Leider nicht richtig." data-incomplete="Schreibe zuerst eine Abfrage und führe sie mit „Ausführen“ aus."></p>
 <div class="explainer-component-solution" hidden tabindex="-1"><p class="explainer-component-solution-label">Lösung</p><div class="explainer-component-solution-text"></div></div>
-<template class="explainer-component-solutions"><div data-number="1"><p>CREATE TABLE wunsch (wunsch_id INTEGER PRIMARY KEY, titel VARCHAR, preis DECIMAL(5,2)); INSERT INTO wunsch VALUES (1, &#39;Die Nacht der Füchse&#39;, 12.95); SELECT * FROM wunsch;</p></div><div data-number="2"><p>CREATE TABLE wunsch (wunsch_id INTEGER PRIMARY KEY, titel VARCHAR, preis DECIMAL(5,2)); INSERT INTO wunsch VALUES (1, &#39;Kalle Komet&#39;, 8.50), (2, &#39;Die Reise unter dem Eis&#39;, 14.90); SELECT * FROM wunsch;</p></div><div data-number="3"><p>CREATE TABLE ausweis (ausweis_id INTEGER PRIMARY KEY, vorname VARCHAR, bezahlt BOOLEAN); INSERT INTO ausweis VALUES (1, &#39;Lea&#39;, true), (2, &#39;Tom&#39;, false); SELECT * FROM ausweis;</p></div></template>
-<script type="application/json" class="explainer-component-props">{"database":"bibliothek","hidden":"bibliothek-verdeckt","tasks":[{"task":"Lege die Tabelle wunsch an: wunsch_id (ganze Zahl, Primärschlüssel), titel (Text), preis (Kommazahl mit 2 Stellen nach dem Punkt). Trage den Wunsch 1 ein: „Die Nacht der Füchse“ für 12,95 €. Zeige dann die Tabelle.","solution":"CREATE TABLE wunsch (wunsch_id INTEGER PRIMARY KEY, titel VARCHAR, preis DECIMAL(5,2)); INSERT INTO wunsch VALUES (1, 'Die Nacht der Füchse', 12.95); SELECT * FROM wunsch;","mistakes":[{"sql":"CREATE TABLE wunsch (wunsch_id INTEGER PRIMARY KEY, titel VARCHAR, preis INTEGER); INSERT INTO wunsch VALUES (1, 'Die Nacht der Füchse', 12.95); SELECT * FROM wunsch;","message":"Der Preis steht als 13 in der Tabelle: INTEGER speichert nur ganze Zahlen. Für Cent brauchst du DECIMAL(5,2)."},{"sql":"CREATE TABLE wunsch (wunsch_id INTEGER PRIMARY KEY, titel VARCHAR, preis DECIMAL(5,2)); INSERT INTO wunsch VALUES (1, 'Die Nacht der Füchse', 12.95);","message":"Die Datenbank zeigt nur, wie viele Zeilen sie eingetragen hat. Hänge SELECT * FROM wunsch; an, dann siehst du die Tabelle."}]},{"task":"Lege die Tabelle wunsch an wie eben. Trage zwei Wünsche ein: Nummer 1 „Kalle Komet“ für 8,50 € und Nummer 2 „Die Reise unter dem Eis“ für 14,90 €. Zeige dann die Tabelle.","solution":"CREATE TABLE wunsch (wunsch_id INTEGER PRIMARY KEY, titel VARCHAR, preis DECIMAL(5,2)); INSERT INTO wunsch VALUES (1, 'Kalle Komet', 8.50), (2, 'Die Reise unter dem Eis', 14.90); SELECT * FROM wunsch;","mistakes":[{"sql":"CREATE TABLE wunsch (wunsch_id INTEGER PRIMARY KEY, titel VARCHAR, preis INTEGER); INSERT INTO wunsch VALUES (1, 'Kalle Komet', 8.50), (2, 'Die Reise unter dem Eis', 14.90); SELECT * FROM wunsch;","message":"Die Preise stehen als ganze Zahlen in der Tabelle: INTEGER rundet. Für Cent brauchst du DECIMAL(5,2)."},{"sql":"CREATE TABLE wunsch (wunsch_id INTEGER PRIMARY KEY, titel VARCHAR, preis DECIMAL(5,2)); INSERT INTO wunsch VALUES (1, 'Kalle Komet', 8.50); SELECT * FROM wunsch;","message":"Es fehlt ein Wunsch. Trage beide ein: mit zwei INSERT oder mit zwei Klammern nach VALUES, durch ein Komma getrennt."}]},{"task":"Die Bibliothek gibt Ausweise aus. Lege die Tabelle ausweis an: ausweis_id (ganze Zahl, Primärschlüssel), vorname (Text), bezahlt (Wahrheitswert). Trage ein: 1, Lea, hat bezahlt; 2, Tom, hat nicht bezahlt. Zeige dann die Tabelle.","solution":"CREATE TABLE ausweis (ausweis_id INTEGER PRIMARY KEY, vorname VARCHAR, bezahlt BOOLEAN); INSERT INTO ausweis VALUES (1, 'Lea', true), (2, 'Tom', false); SELECT * FROM ausweis;","mistakes":[{"sql":"CREATE TABLE ausweis (ausweis_id INTEGER PRIMARY KEY, vorname VARCHAR, bezahlt VARCHAR); INSERT INTO ausweis VALUES (1, 'Lea', 'ja'), (2, 'Tom', 'nein'); SELECT * FROM ausweis;","message":"„Bezahlt oder nicht“ ist ein Wahrheitswert: Typ BOOLEAN, Werte true und false, ohne Anführungszeichen."},{"sql":"CREATE TABLE ausweis (ausweis_id INTEGER PRIMARY KEY, vorname VARCHAR, bezahlt BOOLEAN); INSERT INTO ausweis VALUES (1, 'Lea', false), (2, 'Tom', true); SELECT * FROM ausweis;","message":"Die Werte sind vertauscht: Lea hat bezahlt (true), Tom nicht (false)."}]}]}</script>
+<template class="explainer-component-solutions"><div data-number="1"><p>CREATE TABLE wunsch (wunsch_id INTEGER PRIMARY KEY, titel VARCHAR, preis DECIMAL(5,2)); DESCRIBE wunsch;</p></div><div data-number="2"><p>CREATE TABLE wunsch (wunsch_id INTEGER PRIMARY KEY, titel VARCHAR, preis DECIMAL(5,2)); INSERT INTO wunsch VALUES (1, &#39;Kalle Komet&#39;, 8.95), (2, &#39;Die Reise unter dem Eis&#39;, 14.95); SELECT * FROM wunsch;</p></div><div data-number="3"><p>CREATE TABLE ausweis (ausweis_id INTEGER PRIMARY KEY, vorname VARCHAR, bezahlt BOOLEAN); INSERT INTO ausweis VALUES (1, &#39;Lea&#39;, true), (2, &#39;Tom&#39;, false); SELECT * FROM ausweis;</p></div></template>
+<script type="application/json" class="explainer-component-props">{"database":"bibliothek","hidden":"bibliothek-verdeckt","tasks":[{"task":"Lege die Tabelle wunsch an: wunsch_id (ganze Zahl, Primärschlüssel), titel (Text), preis (Kommazahl mit 2 Stellen nach dem Punkt). Zeige dann mit DESCRIBE wunsch; ihr Tabellenschema.","solution":"CREATE TABLE wunsch (wunsch_id INTEGER PRIMARY KEY, titel VARCHAR, preis DECIMAL(5,2)); DESCRIBE wunsch;","mistakes":[{"sql":"CREATE TABLE wunsch (wunsch_id INTEGER, titel VARCHAR, preis DECIMAL(5,2)); DESCRIBE wunsch;","message":"In der Spalte key fehlt PRI: Die Tabelle hat keinen Primärschlüssel. Schreibe PRIMARY KEY hinter das Datenfeld, das der Schlüssel ist."},{"sql":"CREATE TABLE wunsch (wunsch_id INTEGER PRIMARY KEY, titel VARCHAR, preis INTEGER); DESCRIBE wunsch;","message":"preis hat den Typ INTEGER: Der speichert nur ganze Zahlen, die Cent gingen verloren. Für eine Kommazahl mit 2 Stellen nach dem Punkt brauchst du DECIMAL(5,2)."},{"sql":"CREATE TABLE wunsch (wunsch_id INTEGER PRIMARY KEY, titel VARCHAR, preis DECIMAL); DESCRIBE wunsch;","message":"DECIMAL ohne Angabe hat 3 Stellen nach dem Punkt. Für Cent schreibst du DECIMAL(5,2)."}]},{"task":"Lege die Tabelle wunsch an wie eben. Trage zwei Wünsche ein: Nummer 1 „Kalle Komet“ für 8,95 € und Nummer 2 „Die Reise unter dem Eis“ für 14,95 €. Zeige dann die Tabelle.","solution":"CREATE TABLE wunsch (wunsch_id INTEGER PRIMARY KEY, titel VARCHAR, preis DECIMAL(5,2)); INSERT INTO wunsch VALUES (1, 'Kalle Komet', 8.95), (2, 'Die Reise unter dem Eis', 14.95); SELECT * FROM wunsch;","mistakes":[{"sql":"CREATE TABLE wunsch (wunsch_id INTEGER PRIMARY KEY, titel VARCHAR, preis INTEGER); INSERT INTO wunsch VALUES (1, 'Kalle Komet', 8.95), (2, 'Die Reise unter dem Eis', 14.95); SELECT * FROM wunsch;","message":"Die Preise stehen als ganze Zahlen in der Tabelle: INTEGER rundet. Für Cent brauchst du DECIMAL(5,2)."},{"sql":"CREATE TABLE wunsch (wunsch_id INTEGER PRIMARY KEY, titel VARCHAR, preis DECIMAL(5,2)); INSERT INTO wunsch VALUES (1, 'Kalle Komet', 8.95); SELECT * FROM wunsch;","message":"Es fehlt ein Wunsch. Trage beide ein, zum Beispiel mit einer zweiten INSERT-Anweisung."}]},{"task":"Die Bibliothek gibt Ausweise aus. Lege die Tabelle ausweis an: ausweis_id (ganze Zahl, Primärschlüssel), vorname (Text), bezahlt (Wahrheitswert). Trage ein: 1, Lea, hat bezahlt; 2, Tom, hat nicht bezahlt. Zeige dann die Tabelle.","solution":"CREATE TABLE ausweis (ausweis_id INTEGER PRIMARY KEY, vorname VARCHAR, bezahlt BOOLEAN); INSERT INTO ausweis VALUES (1, 'Lea', true), (2, 'Tom', false); SELECT * FROM ausweis;","mistakes":[{"sql":"CREATE TABLE ausweis (ausweis_id INTEGER PRIMARY KEY, vorname VARCHAR, bezahlt VARCHAR); INSERT INTO ausweis VALUES (1, 'Lea', 'ja'), (2, 'Tom', 'nein'); SELECT * FROM ausweis;","message":"„Bezahlt oder nicht“ ist ein Wahrheitswert: Typ BOOLEAN, Werte true und false, ohne Anführungszeichen."},{"sql":"CREATE TABLE ausweis (ausweis_id INTEGER PRIMARY KEY, vorname VARCHAR, bezahlt BOOLEAN); INSERT INTO ausweis VALUES (1, 'Lea', false), (2, 'Tom', true); SELECT * FROM ausweis;","message":"Die Werte sind vertauscht: Lea hat bezahlt (true), Tom nicht (false)."}]}]}</script>
 </div>
 </div>
-<div class="explainer-block" data-block="uebung/3" data-block-id="51596acd" data-block-type="text" data-block-order="12">
+<div class="explainer-block" data-block="uebung/3" data-block-id="51596acd" data-block-type="text" data-block-order="13">
 <div class="block-text"><p><strong>Selin:</strong> Die Tabellen stehen. Jetzt will ich darin suchen: nur die Krimis, nur die dicken Bücher. Dafür
 brauchen wir Bedingungen.</p></div>
 </div>
@@ -246,7 +248,7 @@ brauchen wir Bedingungen.</p></div>
 <span class="explainer-feedback-local">Nur in diesem Browser gespeichert</span>
 <button type="button" class="explainer-feedback-off">Beenden</button>
 </div>
-<script type="application/json" class="explainer-feedback-data">{"storage":"informatik-datenbanken","app":"Daten speichern und finden: Datenbanken","root":"../../","repository":"lernapps/informatik-datenbanken","revision":"cdb1669","page":{"title":"Eine Tabelle anlegen","order":5}}</script>
+<script type="application/json" class="explainer-feedback-data">{"storage":"informatik-datenbanken","app":"Daten speichern und finden: Datenbanken","root":"../../","repository":"lernapps/informatik-datenbanken","revision":"77a4850","page":{"title":"Eine Tabelle anlegen","order":5}}</script>
 </aside>
 </template>
 <footer class="page-footer"><p>Eine Erklär-App auf lernapps.net · <a href="https://lernapps.net/imprint/">Impressum</a> · <a href="https://lernapps.net/privacy/">Datenschutz</a></p></footer>

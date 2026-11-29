@@ -55,10 +55,10 @@ on the page before.
 
 ### Relationship and foreign key
 
-Interactive: The database schema of the library with three tables. leser: leser_id (primary key), vorname, klasse. ausleihe: ausleihe_id (primary key), leser_id (foreign key), buch_id (foreign key), zurueckgegeben. buch: buch_id (primary key), titel, autor. One reader borrows many loans (1:n), many loans are for one book (n:1).
+Interactive: The database schema of the library with three tables. leser: leser_id (primary key), vorname, klasse. ausleihe: ausleihe_id (primary key), leser_id (foreign key), buch_id (foreign key), zurueckgegeben. buch: buch_id (primary key), titel, autor, genre, jahr, seiten. One reader has many loans (1:n), many loans are for one book (n:1).
 
 The picture shows the **database schema**: all tables with their fields. The primary key is underlined, an
-arrow → marks a foreign key. The line is a **relationship**. The 1 and the n say: one reader can have many
+arrow → marks a foreign key. Each line is a **relationship**. The 1 and the n say: one reader can have many
 loans, each loan belongs to exactly one reader.
 
 - **foreign key**: A field that refers to the primary key of another table, for example leser_id in ausleihe.
@@ -70,7 +70,28 @@ loans, each loan belongs to exactly one reader.
 The foreign key is on the many side: in ausleihe, not in leser. It holds the number, not the name,
 because only the number is unique.
 
-Interactive: A field for SQL. It creates the tables leser2 and ausleihe2; REFERENCES makes leser_id in ausleihe2 a foreign key. The loan for reader 7 works. The database refuses a loan for reader 99, because that reader does not exist.
+REFERENCES makes leser_id in ausleihe2 a foreign key. The loan is for reader 99, who does not exist.:
+
+```sql
+CREATE TABLE leser2 (leser_id INTEGER PRIMARY KEY, vorname VARCHAR);
+CREATE TABLE ausleihe2 (
+  ausleihe_id INTEGER PRIMARY KEY,
+  leser_id INTEGER REFERENCES leser2 (leser_id)
+);
+INSERT INTO leser2 VALUES (7, 'Lea');
+INSERT INTO ausleihe2 VALUES (1, 99);
+```
+
+This is what the database management system reports: it does not accept the loan. With 7 instead of 99 it works.:
+
+```plaintext
+Constraint Error: Violates foreign key constraint because key "leser_id: 99"
+does not exist in the referenced table
+```
+
+- **relationship**: A link between two entities, for example between reader and loan.
+
+- **database schema**: All table schemas of a database with their relationships.
 
 ### Going further: linking tables in one query
 
@@ -100,7 +121,7 @@ JOIN leser
 **Frau Berg:** You have moved the library: from the card index to the data model, then tables with keys,
 queries over 3000 books and finally linked tables without contradictions. Thank you, 9b!
 
-**Tom:** And now I finally know which books are still missing.
+**Tom:** And now, with a JOIN, I can see who has not brought which book back yet.
 
 ### Exercise ausleihen-selin
 

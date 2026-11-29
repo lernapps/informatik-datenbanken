@@ -57,6 +57,7 @@ Die Vergleiche in SQL. Jeder Vergleich ist für eine Zeile wahr oder falsch.:
 - seiten &lt;> 300 | ungleich | nein
 - seiten > 300 | größer als | nein
 - seiten >= 300 | größer oder gleich | ja
+- seiten &lt;= 300 | kleiner oder gleich | ja
 - seiten &lt; 300 | kleiner als | nein
 
 In SQL heißen die Verknüpfungen **AND** (und), **OR** (oder) und **NOT** (nicht). **AND** ist wahr, wenn

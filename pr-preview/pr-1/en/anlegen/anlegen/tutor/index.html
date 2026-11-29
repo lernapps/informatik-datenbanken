@@ -52,10 +52,13 @@
 <p><strong>Frau Berg:</strong> Sure. Create a table of your own for that, called wunsch (wish): a number, the title and the
 price.</p>
 <p><strong>Jona:</strong> The number is the primary key. And the price has cents, so it&#39;s a decimal number.</p>
-<p>A <strong>table</strong> has columns, the <strong>fields</strong>, and rows, the <strong>records</strong>. Each field has a <strong>data type</strong>. On this
-page you create a table in a <strong>database management system</strong> and enter records.</p>
+<p>A <strong>database management system</strong> is the software that stores the tables of a database. Each field of a table
+has a <strong>data type</strong>. On this page you create a table and enter records.</p>
 <ul>
-<li>Exercise <code>typ-und-wert</code> (below)</li>
+<li><p><strong>table</strong>: Records with the same structure in rows and columns: each row is a record, each column a field.</p>
+</li>
+<li><p>Exercise <code>typ-und-wert</code> (below)</p>
+</li>
 </ul>
 <h3>CREATE TABLE and INSERT</h3>
 <p>Creating the table wunsch, entering one wish and showing the table:</p>
@@ -85,8 +88,8 @@ whose key already exists.</p>
 <li>Exercise <code>insert-richtig</code> (below)</li>
 </ul>
 <h3>Exercise</h3>
-<p>Each time, write everything in one field: CREATE TABLE, INSERT and at the end SELECT * FROM with the name of
-the table.</p>
+<p>Each time, write everything in one field. At the end, DESCRIBE with the name of the table shows its table
+schema, SELECT * FROM with the name shows its records.</p>
 <ul>
 <li>Exercise <code>sql-uebung</code> (below)</li>
 </ul>
@@ -128,8 +131,8 @@ that we need conditions.</p>
 </li>
 <li>Link to number n: <code>../?sql-uebung=n&amp;via=tutor#sql-uebung</code></li>
 <li>Tasks by number, with solution:<ul>
-<li>No. 1: Create the table wunsch: wunsch_id (integer, primary key), titel (text), preis (decimal number with 2 digits after the point). Enter wish 1: “Die Nacht der Füchse” for €12.95. Then show the table. The tables: ausleihe (ausleihe_id, leser_id, buch_id, zurueckgegeben); ausleihliste (nr, vorname, klasse, titel, autor); buch (buch_id, titel, autor, genre, jahr, seiten); leser (leser_id, vorname, klasse). → Solution: CREATE TABLE wunsch (wunsch_id INTEGER PRIMARY KEY, titel VARCHAR, preis DECIMAL(5,2)); INSERT INTO wunsch VALUES (1, &#39;Die Nacht der Füchse&#39;, 12.95); SELECT * FROM wunsch;</li>
-<li>No. 2: Create the table wunsch as before. Enter two wishes: number 1 “Kalle Komet” for €8.50 and number 2 “Die Reise unter dem Eis” for €14.90. Then show the table. The tables: ausleihe (ausleihe_id, leser_id, buch_id, zurueckgegeben); ausleihliste (nr, vorname, klasse, titel, autor); buch (buch_id, titel, autor, genre, jahr, seiten); leser (leser_id, vorname, klasse). → Solution: CREATE TABLE wunsch (wunsch_id INTEGER PRIMARY KEY, titel VARCHAR, preis DECIMAL(5,2)); INSERT INTO wunsch VALUES (1, &#39;Kalle Komet&#39;, 8.50), (2, &#39;Die Reise unter dem Eis&#39;, 14.90); SELECT * FROM wunsch;</li>
+<li>No. 1: Create the table wunsch: wunsch_id (integer, primary key), titel (text), preis (decimal number with 2 digits after the point). Then show its table schema with DESCRIBE wunsch;. The tables: ausleihe (ausleihe_id, leser_id, buch_id, zurueckgegeben); ausleihliste (nr, vorname, klasse, titel, autor); buch (buch_id, titel, autor, genre, jahr, seiten); leser (leser_id, vorname, klasse). → Solution: CREATE TABLE wunsch (wunsch_id INTEGER PRIMARY KEY, titel VARCHAR, preis DECIMAL(5,2)); DESCRIBE wunsch;</li>
+<li>No. 2: Create the table wunsch as before. Enter two wishes: number 1 “Kalle Komet” for €8.95 and number 2 “Die Reise unter dem Eis” for €14.95. Then show the table. The tables: ausleihe (ausleihe_id, leser_id, buch_id, zurueckgegeben); ausleihliste (nr, vorname, klasse, titel, autor); buch (buch_id, titel, autor, genre, jahr, seiten); leser (leser_id, vorname, klasse). → Solution: CREATE TABLE wunsch (wunsch_id INTEGER PRIMARY KEY, titel VARCHAR, preis DECIMAL(5,2)); INSERT INTO wunsch VALUES (1, &#39;Kalle Komet&#39;, 8.95), (2, &#39;Die Reise unter dem Eis&#39;, 14.95); SELECT * FROM wunsch;</li>
 <li>No. 3: The library gives out cards. Create the table ausweis (card): ausweis_id (integer, primary key), vorname (text), bezahlt (Boolean: has paid). Enter: 1, Lea, has paid; 2, Tom, has not paid. Then show the table. The tables: ausleihe (ausleihe_id, leser_id, buch_id, zurueckgegeben); ausleihliste (nr, vorname, klasse, titel, autor); buch (buch_id, titel, autor, genre, jahr, seiten); leser (leser_id, vorname, klasse). → Solution: CREATE TABLE ausweis (ausweis_id INTEGER PRIMARY KEY, vorname VARCHAR, bezahlt BOOLEAN); INSERT INTO ausweis VALUES (1, &#39;Lea&#39;, true), (2, &#39;Tom&#39;, false); SELECT * FROM ausweis;</li>
 </ul>
 </li>

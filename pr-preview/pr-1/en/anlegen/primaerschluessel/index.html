@@ -11,7 +11,7 @@
     <meta name="lernapps-archetype" content="explainer" />
     <link rel="alternate" hreflang="de" href="../../../anlegen/primaerschluessel/" />
     <link rel="alternate" hreflang="en" href="../../../en/anlegen/primaerschluessel/" />
-    <script type="module" crossorigin src="../../../assets/islands-C4dc0AXx.js"></script>
+    <script type="module" crossorigin src="../../../assets/islands-CrYn6OtJ.js"></script>
     <meta name="robots" content="noindex" />
   </head>
   <body>
@@ -51,23 +51,23 @@
 <nav class="explainer-toc" aria-label="On this page"><p class="explainer-toc-title">On this page</p><ol><li><a href="#einstieg">Which Paula?</a></li><li><a href="#erklaerung">What a primary key is</a></li><li><a href="#beispiel">Choosing a key</a></li><li><a href="#uebung">Exercise</a></li></ol></nav>
 <section class="explainer-section">
 <h2 id="einstieg">Which Paula?</h2>
-<div class="explainer-block" data-block="einstieg/1" data-block-id="57c35859" data-block-type="text" data-block-order="1">
-<div class="block-text"><p><strong>Ben:</strong> The card says: “Paula borrowed ‘Die Insel aus Glas’.” But which Paula?</p>
-<p><strong>Selin:</strong> With 600 readers there&#39;s surely more than one Paula.</p>
+<div class="explainer-block" data-block="einstieg/1" data-block-id="abbf4231" data-block-type="text" data-block-order="1">
+<div class="block-text"><p><strong>Ben:</strong> A note at the desk only says: “Paula, 8b, ‘Die Insel aus Glas’.” But which Paula?</p>
+<p><strong>Selin:</strong> With 600 readers from the whole school there&#39;s surely more than one Paula.</p>
 <p><strong>Frau Berg:</strong> Exactly. Each row needs something that only it has.</p></div>
 </div>
 <div class="explainer-block" data-block="einstieg/2" data-block-id="7666ab99" data-block-type="text" data-block-order="2">
 <div class="block-text"><p>In a table, each row is a <strong>record</strong> and each column is a <strong>field</strong>. On this page you learn how to find each
 record again for sure: with a primary key.</p></div>
 </div>
-<div class="explainer-block" data-block="einstieg/3" data-block-id="f2033892" data-block-type="single-choice" data-block-order="3">
+<div class="explainer-block" data-block="einstieg/3" data-block-id="b0d9567d" data-block-type="single-choice" data-block-order="3">
 <div class="explainer-exercise explainer-question" id="welche-paula">
 <p class="explainer-exercise-label">Exercise</p>
 <div class="question" id="frage-welche-paula" data-id="welche-paula" data-type="single-choice">
 <form class="question-form" novalidate>
 <fieldset>
-<legend class="question-text">Paula from 9b borrowed the book. In the table with the records 17, 42, 108 and 231: how can the library tell exactly which Paula it is?</legend>
-<div class="question-material"><div class="block-table" role="region" aria-label="The table leser" tabindex="0"><table><caption>The table leser</caption><thead><tr><th scope="col">leser_id</th><th scope="col">vorname</th><th scope="col">klasse</th></tr></thead><tbody><tr><td>17</td><td>Paula</td><td>7a</td></tr><tr><td>42</td><td>Paula</td><td>9b</td></tr><tr><td>108</td><td>Noah</td><td>9b</td></tr><tr><td>231</td><td>Paula</td><td>9b</td></tr></tbody></table></div></div>
+<legend class="question-text">Paula from 8b borrowed a book. What must the note say so that the library finds exactly one Paula in this table?</legend>
+<div class="question-material"><div class="block-table" role="region" aria-label="The table leser (vorname = first name, klasse = class)" tabindex="0"><table><caption>The table leser (vorname = first name, klasse = class)</caption><thead><tr><th scope="col">leser_id</th><th scope="col">vorname</th><th scope="col">klasse</th></tr></thead><tbody><tr><td>17</td><td>Paula</td><td>7a</td></tr><tr><td>42</td><td>Paula</td><td>8b</td></tr><tr><td>108</td><td>Noah</td><td>6a</td></tr><tr><td>231</td><td>Paula</td><td>8b</td></tr></tbody></table></div></div>
 <label class="question-option"><input type="radio" name="frage-welche-paula" value="0"> <span>by the leser_id</span></label>
 <label class="question-option"><input type="radio" name="frage-welche-paula" value="1"> <span>by the first name</span></label>
 <label class="question-option"><input type="radio" name="frage-welche-paula" value="2"> <span>by the class</span></label>
@@ -76,10 +76,10 @@ record again for sure: with a primary key.</p></div>
 <div class="question-feedback-row"><div class="question-feedback" role="status"></div></div>
 <div class="question-reveal" hidden>
 <ul class="question-infos">
-<li class="question-info question-info-right" data-option="0"><p class="question-info-head"><strong>by the leser_id</strong> <span class="question-badge question-badge-right">right answer</span></p><p>Each leser_id appears only once. If the card shows the number, it is clear which Paula it was.</p></li>
+<li class="question-info question-info-right" data-option="0"><p class="question-info-head"><strong>by the leser_id</strong> <span class="question-badge question-badge-right">right answer</span></p><p>Each leser_id appears only once. If the note shows the number, it is clear which Paula it was.</p></li>
 <li class="question-info" data-option="1"><p class="question-info-head"><strong>by the first name</strong></p><p>Paula appears three times in the table. The first name alone is not enough.</p></li>
-<li class="question-info" data-option="2"><p class="question-info-head"><strong>by the class</strong></p><p>There are many readers in 9b; here there are already three.</p></li>
-<li class="question-info" data-option="3"><p class="question-info-head"><strong>by first name and class together</strong></p><p>There are two Paulas in 9b here: 42 and 231. Even together this is not unique.</p></li>
+<li class="question-info" data-option="2"><p class="question-info-head"><strong>by the class</strong></p><p>There are many readers in 8b; here there are already two.</p></li>
+<li class="question-info" data-option="3"><p class="question-info-head"><strong>by first name and class together</strong></p><p>There are two Paulas in 8b here: 42 and 231. Even together this is not unique.</p></li>
 </ul>
 <p class="question-explanation">Only the leser_id is different in every record. By it the library can tell every person apart for sure.</p>
 </div>
@@ -88,14 +88,14 @@ record again for sure: with a primary key.</p></div>
 </div>
 <details class="explainer-solution"><summary>Solution</summary>
 <ul class="question-infos">
-<li class="question-info question-info-right" data-option="0"><p class="question-info-head"><strong>by the leser_id</strong> <span class="question-badge question-badge-right">right answer</span></p><p>Each leser_id appears only once. If the card shows the number, it is clear which Paula it was.</p></li>
+<li class="question-info question-info-right" data-option="0"><p class="question-info-head"><strong>by the leser_id</strong> <span class="question-badge question-badge-right">right answer</span></p><p>Each leser_id appears only once. If the note shows the number, it is clear which Paula it was.</p></li>
 <li class="question-info" data-option="1"><p class="question-info-head"><strong>by the first name</strong></p><p>Paula appears three times in the table. The first name alone is not enough.</p></li>
-<li class="question-info" data-option="2"><p class="question-info-head"><strong>by the class</strong></p><p>There are many readers in 9b; here there are already three.</p></li>
-<li class="question-info" data-option="3"><p class="question-info-head"><strong>by first name and class together</strong></p><p>There are two Paulas in 9b here: 42 and 231. Even together this is not unique.</p></li>
+<li class="question-info" data-option="2"><p class="question-info-head"><strong>by the class</strong></p><p>There are many readers in 8b; here there are already two.</p></li>
+<li class="question-info" data-option="3"><p class="question-info-head"><strong>by first name and class together</strong></p><p>There are two Paulas in 8b here: 42 and 231. Even together this is not unique.</p></li>
 </ul>
 <p class="question-explanation">Only the leser_id is different in every record. By it the library can tell every person apart for sure.</p>
 </details>
-<script type="application/json" class="explainer-exercise-data">{"kind":"question","lang":"en","question":{"id":"welche-paula","text":"Paula from 9b borrowed the book. In the table with the records 17, 42, 108 and 231: how can the library tell exactly which Paula it is?","explanation":"Only the leser_id is different in every record. By it the library can tell every person apart for sure.","links":[],"material":[{"type":"table","caption":"The table leser","header":["leser_id","vorname","klasse"],"rows":[["17","Paula","7a"],["42","Paula","9b"],["108","Noah","9b"],["231","Paula","9b"]]}],"type":"single-choice","options":[{"text":"by the leser_id","correct":true,"info":"Each leser_id appears only once. If the card shows the number, it is clear which Paula it was."},{"text":"by the first name","correct":false,"info":"Paula appears three times in the table. The first name alone is not enough."},{"text":"by the class","correct":false,"info":"There are many readers in 9b; here there are already three."},{"text":"by first name and class together","correct":false,"info":"There are two Paulas in 9b here: 42 and 231. Even together this is not unique."}]},"rendered":{}}</script>
+<script type="application/json" class="explainer-exercise-data">{"kind":"question","lang":"en","question":{"id":"welche-paula","text":"Paula from 8b borrowed a book. What must the note say so that the library finds exactly one Paula in this table?","explanation":"Only the leser_id is different in every record. By it the library can tell every person apart for sure.","links":[],"material":[{"type":"table","caption":"The table leser (vorname = first name, klasse = class)","header":["leser_id","vorname","klasse"],"rows":[["17","Paula","7a"],["42","Paula","8b"],["108","Noah","6a"],["231","Paula","8b"]]}],"type":"single-choice","options":[{"text":"by the leser_id","correct":true,"info":"Each leser_id appears only once. If the note shows the number, it is clear which Paula it was."},{"text":"by the first name","correct":false,"info":"Paula appears three times in the table. The first name alone is not enough."},{"text":"by the class","correct":false,"info":"There are many readers in 8b; here there are already two."},{"text":"by first name and class together","correct":false,"info":"There are two Paulas in 8b here: 42 and 231. Even together this is not unique."}]},"rendered":{}}</script>
 </div>
 </div>
 </section>
@@ -116,7 +116,7 @@ leser_id or buch_id. In the data model the primary key is underlined.</p></div>
 </div>
 <div class="explainer-block" data-block="erklaerung/3" data-block-id="cad2985c" data-block-type="vue-component" data-block-order="6">
 <div class="explainer-component" data-component="DatenModell">
-<div class="explainer-island" hidden><div class="datenmodell" data-v-c4b30eca><div class="datenmodell-reihe" data-v-c4b30eca><!--[--><!--[--><div class="datenmodell-kasten" data-v-c4b30eca><p class="datenmodell-name" data-v-c4b30eca>Reader</p><ul class="datenmodell-attribute" data-v-c4b30eca><!--[--><li data-v-c4b30eca><span class="datenmodell-sr" data-v-c4b30eca>leser_id, primary key</span><span class="datenmodell-schluessel" aria-hidden="true" data-v-c4b30eca>leser_id</span><!----><!----></li><li data-v-c4b30eca><span class="datenmodell-sr" data-v-c4b30eca>vorname</span><span class="" aria-hidden="true" data-v-c4b30eca>vorname</span><!----><!----></li><li data-v-c4b30eca><span class="datenmodell-sr" data-v-c4b30eca>klasse</span><span class="" aria-hidden="true" data-v-c4b30eca>klasse</span><!----><!----></li><!--]--></ul></div><div class="datenmodell-luecke" aria-hidden="true" data-v-c4b30eca></div><!--]--><!--[--><div class="datenmodell-kasten" data-v-c4b30eca><p class="datenmodell-name" data-v-c4b30eca>Book</p><ul class="datenmodell-attribute" data-v-c4b30eca><!--[--><li data-v-c4b30eca><span class="datenmodell-sr" data-v-c4b30eca>buch_id, primary key</span><span class="datenmodell-schluessel" aria-hidden="true" data-v-c4b30eca>buch_id</span><!----><!----></li><li data-v-c4b30eca><span class="datenmodell-sr" data-v-c4b30eca>titel</span><span class="" aria-hidden="true" data-v-c4b30eca>titel</span><!----><!----></li><li data-v-c4b30eca><span class="datenmodell-sr" data-v-c4b30eca>autor</span><span class="" aria-hidden="true" data-v-c4b30eca>autor</span><!----><!----></li><li data-v-c4b30eca><span class="datenmodell-sr" data-v-c4b30eca>genre</span><span class="" aria-hidden="true" data-v-c4b30eca>genre</span><!----><!----></li><li data-v-c4b30eca><span class="datenmodell-sr" data-v-c4b30eca>jahr</span><span class="" aria-hidden="true" data-v-c4b30eca>jahr</span><!----><!----></li><li data-v-c4b30eca><span class="datenmodell-sr" data-v-c4b30eca>seiten</span><span class="" aria-hidden="true" data-v-c4b30eca>seiten</span><!----><!----></li><!--]--></ul></div><!----><!--]--><!--]--></div><ul class="datenmodell-legende" data-v-c4b30eca><li data-v-c4b30eca><span class="datenmodell-schluessel" data-v-c4b30eca>abc</span> primary key</li><!----><!--[--><!--]--></ul></div></div>
+<div class="explainer-island" hidden><div class="datenmodell" data-v-ae403990><div class="datenmodell-reihe" data-v-ae403990><!--[--><!--[--><div class="datenmodell-kasten" data-v-ae403990><p class="datenmodell-name" data-v-ae403990>Reader</p><ul class="datenmodell-attribute" data-v-ae403990><!--[--><li data-v-ae403990><span class="datenmodell-sr" data-v-ae403990>leser_id, primary key</span><span class="datenmodell-schluessel" aria-hidden="true" data-v-ae403990>leser_id</span><!----><!----></li><li data-v-ae403990><span class="datenmodell-sr" data-v-ae403990>vorname</span><span class="" aria-hidden="true" data-v-ae403990>vorname</span><!----><!----></li><li data-v-ae403990><span class="datenmodell-sr" data-v-ae403990>klasse</span><span class="" aria-hidden="true" data-v-ae403990>klasse</span><!----><!----></li><!--]--></ul></div><div class="datenmodell-luecke" aria-hidden="true" data-v-ae403990></div><!--]--><!--[--><div class="datenmodell-kasten" data-v-ae403990><p class="datenmodell-name" data-v-ae403990>Book</p><ul class="datenmodell-attribute" data-v-ae403990><!--[--><li data-v-ae403990><span class="datenmodell-sr" data-v-ae403990>buch_id, primary key</span><span class="datenmodell-schluessel" aria-hidden="true" data-v-ae403990>buch_id</span><!----><!----></li><li data-v-ae403990><span class="datenmodell-sr" data-v-ae403990>titel</span><span class="" aria-hidden="true" data-v-ae403990>titel</span><!----><!----></li><li data-v-ae403990><span class="datenmodell-sr" data-v-ae403990>autor</span><span class="" aria-hidden="true" data-v-ae403990>autor</span><!----><!----></li><li data-v-ae403990><span class="datenmodell-sr" data-v-ae403990>genre</span><span class="" aria-hidden="true" data-v-ae403990>genre</span><!----><!----></li><li data-v-ae403990><span class="datenmodell-sr" data-v-ae403990>jahr</span><span class="" aria-hidden="true" data-v-ae403990>jahr</span><!----><!----></li><li data-v-ae403990><span class="datenmodell-sr" data-v-ae403990>seiten</span><span class="" aria-hidden="true" data-v-ae403990>seiten</span><!----><!----></li><!--]--></ul></div><!----><!--]--><!--]--></div><ul class="datenmodell-legende" data-v-ae403990><li data-v-ae403990><span class="datenmodell-schluessel" data-v-ae403990>abc</span> primary key</li><!----><!--[--><!--]--></ul></div></div>
 <div class="explainer-nojs"><p>The data model with two entities. Reader: leser_id (primary key), vorname, klasse. Book: buch_id (primary
 key), titel, autor, genre, jahr, seiten.</p></div>
 <script type="application/json" class="explainer-component-props">{"boxes":[{"name":"Reader","attributes":[{"name":"leser_id","key":true},{"name":"vorname"},{"name":"klasse"}]},{"name":"Book","attributes":[{"name":"buch_id","key":true},{"name":"titel"},{"name":"autor"},{"name":"genre"},{"name":"jahr"},{"name":"seiten"}]}],"words":{"key":"primary key","foreign":"foreign key","zahl":"integer","kommazahl":"decimal number","text":"text","wahrheitswert":"Boolean"}}</script>
@@ -248,8 +248,8 @@ buch_id.</p></div>
 <script type="application/json" class="explainer-exercise-data">{"kind":"question","lang":"en","question":{"id":"schluessel-eignung","text":"The school is planning a table schueler (students). Why are these fields no good as the primary key?","explanation":"A primary key is unique, never empty and stays the same. Each of these fields breaks one of these rules.","links":[],"type":"matching","pairs":[{"left":"surname","right":"can appear twice"},{"left":"class","right":"changes every year"},{"left":"mobile number","right":"can be missing"}]},"rendered":{}}</script>
 </div>
 </div>
-<div class="explainer-block" data-block="uebung/4" data-block-id="74455d6a" data-block-type="text" data-block-order="12">
-<div class="block-text"><p><strong>Jona:</strong> Then let&#39;s create the tables now, each with its key. That&#39;s on the next page.</p></div>
+<div class="explainer-block" data-block="uebung/4" data-block-id="2e726b60" data-block-type="text" data-block-order="12">
+<div class="block-text"><p><strong>Jona:</strong> Then let&#39;s create a table ourselves now, with a key. That&#39;s on the next page.</p></div>
 </div>
 </section>
 <p class="explainer-feedback-invite" hidden><span>Found a mistake or have an idea for this app?</span> <button type="button" class="explainer-feedback-switch">Give feedback on “Storing and finding data: databases”</button></p>
@@ -293,7 +293,7 @@ buch_id.</p></div>
 <span class="explainer-feedback-local">Kept in this browser only</span>
 <button type="button" class="explainer-feedback-off">End</button>
 </div>
-<script type="application/json" class="explainer-feedback-data">{"storage":"informatik-datenbanken","app":"Storing and finding data: databases","root":"../../../en/","repository":"lernapps/informatik-datenbanken","revision":"cdb1669","page":{"title":"The primary key","order":4}}</script>
+<script type="application/json" class="explainer-feedback-data">{"storage":"informatik-datenbanken","app":"Storing and finding data: databases","root":"../../../en/","repository":"lernapps/informatik-datenbanken","revision":"77a4850","page":{"title":"The primary key","order":4}}</script>
 </aside>
 </template>
 <footer class="page-footer"><p>An explainer on lernapps.net · <a href="https://lernapps.net/imprint/">Imprint</a> · <a href="https://lernapps.net/privacy/">Privacy</a></p></footer>

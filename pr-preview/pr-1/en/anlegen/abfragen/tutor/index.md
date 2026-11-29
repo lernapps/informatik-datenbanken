@@ -49,7 +49,7 @@ Getting exactly the columns and records you need with an SQL query: SELECT, FROM
 
 **Mia:** But only the crime novels, please. And only the titles, or it gets too much.
 
-The library now keeps its books in a **database**: in tables that a database management system looks
+By now, all the library's books are in a **database**: in tables that a database management system looks
 after. Each row is a **record**, here one book. Each column is a **field**. On this page you use a
 **query** to get exactly the records and fields you need.
 
@@ -80,6 +80,8 @@ WHERE genre = 'Krimi';
   is true.
 
 Text goes in single quotes: **'Krimi'**. A semicolon ends the query.
+
+- **query**: An instruction to the database that picks out certain data, for example with SELECT.
 
 - **result table**: The table that a query gives back. It does not change the tables of the database.
 
@@ -128,7 +130,7 @@ days.
 
 - Exercise `abfrage-aendert-nichts` (below)
 
-**Selin:** Frau Berg also wants to know *how many* crime novels we have, sorted. That comes next.
+**Selin:** Frau Berg also wants to know *how many* crime novels we have, and a sorted list. That comes next.
 
 ### Exercise was-braucht-lea
 
@@ -178,7 +180,7 @@ days.
   - No. 1: Lea wants all crime novels. Give the titles of all books with the genre Krimi. The tables: ausleihe (ausleihe\_id, leser\_id, buch\_id, zurueckgegeben); ausleihliste (nr, vorname, klasse, titel, autor); buch (buch\_id, titel, autor, genre, jahr, seiten); leser (leser\_id, vorname, klasse). → Solution: SELECT titel FROM buch WHERE genre = 'Krimi';
   - No. 2: Mia is looking for new books. Give the title and year (jahr) of all books that came out after 2019. The tables: ausleihe (ausleihe\_id, leser\_id, buch\_id, zurueckgegeben); ausleihliste (nr, vorname, klasse, titel, autor); buch (buch\_id, titel, autor, genre, jahr, seiten); leser (leser\_id, vorname, klasse). → Solution: SELECT titel, jahr FROM buch WHERE jahr \> 2019;
   - No. 3: Selin is looking for new non-fiction books (Sachbuch) and comics (Comic). Give the titles of all books of these two genres that came out in 2020 or later. The tables: ausleihe (ausleihe\_id, leser\_id, buch\_id, zurueckgegeben); ausleihliste (nr, vorname, klasse, titel, autor); buch (buch\_id, titel, autor, genre, jahr, seiten); leser (leser\_id, vorname, klasse). → Solution: SELECT titel FROM buch WHERE jahr \>= 2020 AND (genre = 'Sachbuch' OR genre = 'Comic');
-  - No. 4: Selin only remembers the word “Spur” in the title. Give the title and author (autor) of all books whose title contains “Spur”. The tables: ausleihe (ausleihe\_id, leser\_id, buch\_id, zurueckgegeben); ausleihliste (nr, vorname, klasse, titel, autor); buch (buch\_id, titel, autor, genre, jahr, seiten); leser (leser\_id, vorname, klasse). → Solution: SELECT titel, autor FROM buch WHERE titel LIKE '%Spur%';
+  - No. 4: Selin only remembers “Spur” in the title. Give the title and author (autor) of all books whose title contains the letters “Spur”, also inside a longer word such as “Spuren”. The tables: ausleihe (ausleihe\_id, leser\_id, buch\_id, zurueckgegeben); ausleihliste (nr, vorname, klasse, titel, autor); buch (buch\_id, titel, autor, genre, jahr, seiten); leser (leser\_id, vorname, klasse). → Solution: SELECT titel, autor FROM buch WHERE titel LIKE '%Spur%';
   - No. 5: Ali wants something short, but no crime novel. Give the titles of all books with fewer than 200 pages that are not crime novels (Krimi). The tables: ausleihe (ausleihe\_id, leser\_id, buch\_id, zurueckgegeben); ausleihliste (nr, vorname, klasse, titel, autor); buch (buch\_id, titel, autor, genre, jahr, seiten); leser (leser\_id, vorname, klasse). → Solution: SELECT titel FROM buch WHERE NOT genre = 'Krimi' AND seiten \&lt; 200;
 
 ### Exercise sql-uebung-2

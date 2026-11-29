@@ -66,7 +66,7 @@ Ein Teil der alten Tabelle ausleihliste (nr, vorname, klasse, titel):
 
 - **Redundanz**: Dieselbe Angabe ist mehrfach gespeichert, zum Beispiel Leas Klasse in jeder Zeile, in der sie ein Buch ausleiht.
 
-- **Inkonsistenz**: Gespeicherte Daten widersprechen sich, zum Beispiel zwei verschiedene Klassen für Lea. Man sagt auch Anomalie.
+- **Inkonsistenz**: Gespeicherte Daten widersprechen sich, zum Beispiel zwei verschiedene Klassen für Lea. Entsteht das beim Ändern, spricht man von einer Änderungsanomalie.
 
 Redundanz heißt nicht, dass eine ganze Zeile doppelt da ist. Jede Zeile der Liste ist eine andere
 Ausleihe. Doppelt ist eine einzelne Angabe: Leas Klasse. Ändert sich die Angabe, muss man jede Kopie
@@ -90,8 +90,8 @@ Aufgeteilt: Leas Klasse steht nur noch einmal, in der Tabelle leser.:
 - buch | buch_id, titel, autor, …
 - ausleihe | ausleihe_id, leser_id, buch_id
 
-Beim Aufteilen geht nichts verloren: Über die Nummern findet die Datenbank alles wieder zusammen. Zieht
-Lea um, ändert man genau eine Zeile in leser. Wie die Nummern Tabellen verbinden, zeigt die nächste Seite.
+Beim Aufteilen geht nichts verloren: Über die Nummern findet die Datenbank alles wieder zusammen. Wechselt
+Lea die Klasse, ändert man genau eine Zeile in leser. Wie die Nummern Tabellen verbinden, zeigt die nächste Seite.
 
 ### Übung
 
@@ -116,7 +116,7 @@ klären wir als Nächstes.
 - Antworten zur Wahl (✓ richtig, ✗ falsch, mit der Meldung der App):
   - ✓ Nichts Sicheres. Beide Angaben stehen gleichberechtigt da. – Genau: Die Datenbank weiß nicht, welche Zeile neuer ist. Die Daten widersprechen sich.
   - ✗ Lea ist in der 9b, weil die 9b zuerst steht. – Die Reihenfolge der Zeilen sagt nichts darüber, welche Angabe stimmt.
-  - ✗ Lea ist in der 8b, weil das die Zeile mit der größeren Nummer ist. – Die Nummer nr zählt nur die Ausleihen. Lea ist inzwischen in der 9b, aber das steht nirgends.
+  - ✗ Lea ist in der 8b, weil das die Zeile mit der größeren Nummer ist. – Die Nummer nr zählt nur die Ausleihen. Welche Klasse heute stimmt, kann die Datenbank daraus nicht ablesen.
   - ✗ Es gibt zwei verschiedene Leas. – Das kann die Datenbank nicht ausschließen, sie weiß es aber auch nicht. Genau das ist das Problem.
 - Lösung: Nichts Sicheres. Beide Angaben stehen gleichberechtigt da.
 - Erklärung: Wenn eine Angabe mehrfach gespeichert ist und sich die Kopien unterscheiden, weiß niemand mehr, welche stimmt.

@@ -41,11 +41,11 @@ Nennt die Adresse dieser Seite `bedarf=`, gilt jeder Abschnitt, den sie nennt, m
 
 Mit UPDATE Datensätze ändern und mit DELETE löschen, immer mit WHERE: Ohne WHERE trifft es alle Datensätze.
 
-### Lea wechselt die Klasse
+### Was, wenn jemand die Klasse wechselt?
 
-**Lea:** Ich bin jetzt in der 9c. Steht das schon in der Datenbank?
+**Lea:** Angenommen, ich wechsle in die 9c. Wie ändert man das in der Datenbank?
 
-**Jona:** Noch nicht. Ich ändere deine Klasse.
+**Jona:** Probieren wir es mit dir aus. Ich ändere deine Klasse.
 
 **Ben:** Aber pass auf, dass du nicht alle in die 9c steckst!
 
@@ -69,7 +69,7 @@ WHERE buch_id = 8;
 
 - **UPDATE … SET** ändert ein Datenfeld. **WHERE** sagt, in welchen Datensätzen.
 - **DELETE FROM** löscht ganze Datensätze. Auch hier sagt **WHERE**, welche.
-- Mit dem **Primärschlüssel** im WHERE triffst du genau einen Datensatz.
+- Mit dem **Primärschlüssel** im WHERE triffst du genau einen Datensatz: Sein Wert kommt nur einmal vor.
 
 **Ohne WHERE** trifft es alle Datensätze der Tabelle. In einem echten Datenbanksystem ist die Änderung dann
 gespeichert. Hier beginnt jede Ausführung wieder mit der Bibliothek vom Anfang, damit du nichts kaputt
@@ -100,12 +100,12 @@ denn jetzt?
 - Aufgabe: Was macht jede Anweisung mit den Datensätzen einer Tabelle?
 - Antwortformat: jedem Eintrag links den passenden rechts zuordnen
 - Lösung: INSERT – trägt neue ein; UPDATE – ändert Werte; DELETE – löscht sie; SELECT – liest nur
-- Erklärung: INSERT, UPDATE und DELETE ändern die Tabelle. SELECT liest nur und gibt eine Ergebnistabelle zurück.
+- Erklärung: INSERT, UPDATE und DELETE ändern die Tabelle. SELECT liest nur und gibt eine Ergebnistabelle zurück, eine neue Tabelle mit dem Ergebnis.
 - Link: [../?via=tutor#anweisungen](../?via=tutor#anweisungen)
 
 ### Aufgabe update-ohne-where
 
-- Aufgabe: Die Tabelle leser hat 8 Datensätze. Was macht UPDATE leser SET klasse = '9c'; ohne WHERE?
+- Aufgabe: In der kleinen Bibliothek hat die Tabelle leser 8 Datensätze. Was macht UPDATE leser SET klasse = '9c'; ohne WHERE?
 - Antwortformat: eine Antwort wählen
 - Antworten zur Wahl (✓ richtig, ✗ falsch, mit der Meldung der App):
   - ✓ Alle 8 Leserinnen und Leser sind danach in der 9c. – Ohne WHERE gilt SET für jeden Datensatz der Tabelle.
@@ -135,6 +135,6 @@ denn jetzt?
   - F3: Das Ergebnis hat zu viele oder zu wenige Spalten oder Zeilen.
 - Link zu Nummer n: `../?sql-uebung=n&via=tutor#sql-uebung`
 - Aufgaben nach Nummer, mit Lösung:
-  - Nr. 1: Lea (leser\_id 7) wechselt in die 9c. Ändere ihre Klasse. Zeige danach vorname und klasse aller Leserinnen und Leser. Die Tabellen: ausleihe (ausleihe\_id, leser\_id, buch\_id, zurueckgegeben); ausleihliste (nr, vorname, klasse, titel, autor); buch (buch\_id, titel, autor, genre, jahr, seiten); leser (leser\_id, vorname, klasse). → Lösung: UPDATE leser SET klasse = '9c' WHERE leser\_id = 7; SELECT vorname, klasse FROM leser;
+  - Nr. 1: Angenommen, Lea (leser\_id 7) wechselt in die 9c. Ändere ihre Klasse. Zeige danach vorname und klasse aller Leserinnen und Leser. Die Tabellen: ausleihe (ausleihe\_id, leser\_id, buch\_id, zurueckgegeben); ausleihliste (nr, vorname, klasse, titel, autor); buch (buch\_id, titel, autor, genre, jahr, seiten); leser (leser\_id, vorname, klasse). → Lösung: UPDATE leser SET klasse = '9c' WHERE leser\_id = 7; SELECT vorname, klasse FROM leser;
   - Nr. 2: Die Bibliothek nennt das genre Science-Fiction ab jetzt SciFi. Ändere das bei allen Büchern. Zeige danach Titel und genre aller Bücher mit dem genre SciFi. Die Tabellen: ausleihe (ausleihe\_id, leser\_id, buch\_id, zurueckgegeben); ausleihliste (nr, vorname, klasse, titel, autor); buch (buch\_id, titel, autor, genre, jahr, seiten); leser (leser\_id, vorname, klasse). → Lösung: UPDATE buch SET genre = 'SciFi' WHERE genre = 'Science-Fiction'; SELECT titel, genre FROM buch WHERE genre = 'SciFi';
   - Nr. 3: Alle Comics werden aussortiert. Lösche alle Bücher mit dem genre Comic. Zeige danach, wie viele Bücher übrig sind. Die Tabellen: ausleihe (ausleihe\_id, leser\_id, buch\_id, zurueckgegeben); ausleihliste (nr, vorname, klasse, titel, autor); buch (buch\_id, titel, autor, genre, jahr, seiten); leser (leser\_id, vorname, klasse). → Lösung: DELETE FROM buch WHERE genre = 'Comic'; SELECT COUNT(\*) FROM buch;

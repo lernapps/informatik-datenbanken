@@ -50,8 +50,10 @@ price.
 
 **Jona:** The number is the primary key. And the price has cents, so it's a decimal number.
 
-A **table** has columns, the **fields**, and rows, the **records**. Each field has a **data type**. On this
-page you create a table in a **database management system** and enter records.
+A **database management system** is the software that stores the tables of a database. Each field of a table
+has a **data type**. On this page you create a table and enter records.
+
+- **table**: Records with the same structure in rows and columns: each row is a record, each column a field.
 
 - Exercise `typ-und-wert` (below)
 
@@ -91,8 +93,8 @@ whose key already exists.
 
 ### Exercise
 
-Each time, write everything in one field: CREATE TABLE, INSERT and at the end SELECT * FROM with the name of
-the table.
+Each time, write everything in one field. At the end, DESCRIBE with the name of the table shows its table
+schema, SELECT * FROM with the name shows its records.
 
 - Exercise `sql-uebung` (below)
 
@@ -131,6 +133,6 @@ that we need conditions.
   - F3: The result has too many or too few columns or rows.
 - Link to number n: `../?sql-uebung=n&via=tutor#sql-uebung`
 - Tasks by number, with solution:
-  - No. 1: Create the table wunsch: wunsch\_id (integer, primary key), titel (text), preis (decimal number with 2 digits after the point). Enter wish 1: “Die Nacht der Füchse” for €12.95. Then show the table. The tables: ausleihe (ausleihe\_id, leser\_id, buch\_id, zurueckgegeben); ausleihliste (nr, vorname, klasse, titel, autor); buch (buch\_id, titel, autor, genre, jahr, seiten); leser (leser\_id, vorname, klasse). → Solution: CREATE TABLE wunsch (wunsch\_id INTEGER PRIMARY KEY, titel VARCHAR, preis DECIMAL(5,2)); INSERT INTO wunsch VALUES (1, 'Die Nacht der Füchse', 12.95); SELECT \* FROM wunsch;
-  - No. 2: Create the table wunsch as before. Enter two wishes: number 1 “Kalle Komet” for €8.50 and number 2 “Die Reise unter dem Eis” for €14.90. Then show the table. The tables: ausleihe (ausleihe\_id, leser\_id, buch\_id, zurueckgegeben); ausleihliste (nr, vorname, klasse, titel, autor); buch (buch\_id, titel, autor, genre, jahr, seiten); leser (leser\_id, vorname, klasse). → Solution: CREATE TABLE wunsch (wunsch\_id INTEGER PRIMARY KEY, titel VARCHAR, preis DECIMAL(5,2)); INSERT INTO wunsch VALUES (1, 'Kalle Komet', 8.50), (2, 'Die Reise unter dem Eis', 14.90); SELECT \* FROM wunsch;
+  - No. 1: Create the table wunsch: wunsch\_id (integer, primary key), titel (text), preis (decimal number with 2 digits after the point). Then show its table schema with DESCRIBE wunsch;. The tables: ausleihe (ausleihe\_id, leser\_id, buch\_id, zurueckgegeben); ausleihliste (nr, vorname, klasse, titel, autor); buch (buch\_id, titel, autor, genre, jahr, seiten); leser (leser\_id, vorname, klasse). → Solution: CREATE TABLE wunsch (wunsch\_id INTEGER PRIMARY KEY, titel VARCHAR, preis DECIMAL(5,2)); DESCRIBE wunsch;
+  - No. 2: Create the table wunsch as before. Enter two wishes: number 1 “Kalle Komet” for €8.95 and number 2 “Die Reise unter dem Eis” for €14.95. Then show the table. The tables: ausleihe (ausleihe\_id, leser\_id, buch\_id, zurueckgegeben); ausleihliste (nr, vorname, klasse, titel, autor); buch (buch\_id, titel, autor, genre, jahr, seiten); leser (leser\_id, vorname, klasse). → Solution: CREATE TABLE wunsch (wunsch\_id INTEGER PRIMARY KEY, titel VARCHAR, preis DECIMAL(5,2)); INSERT INTO wunsch VALUES (1, 'Kalle Komet', 8.95), (2, 'Die Reise unter dem Eis', 14.95); SELECT \* FROM wunsch;
   - No. 3: The library gives out cards. Create the table ausweis (card): ausweis\_id (integer, primary key), vorname (text), bezahlt (Boolean: has paid). Enter: 1, Lea, has paid; 2, Tom, has not paid. Then show the table. The tables: ausleihe (ausleihe\_id, leser\_id, buch\_id, zurueckgegeben); ausleihliste (nr, vorname, klasse, titel, autor); buch (buch\_id, titel, autor, genre, jahr, seiten); leser (leser\_id, vorname, klasse). → Solution: CREATE TABLE ausweis (ausweis\_id INTEGER PRIMARY KEY, vorname VARCHAR, bezahlt BOOLEAN); INSERT INTO ausweis VALUES (1, 'Lea', true), (2, 'Tom', false); SELECT \* FROM ausweis;

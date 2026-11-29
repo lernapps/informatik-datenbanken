@@ -57,6 +57,7 @@ The comparisons in SQL. Each comparison is true or false for a row.:
 - seiten &lt;> 300 | not equal to | no
 - seiten > 300 | greater than | no
 - seiten >= 300 | greater than or equal to | yes
+- seiten &lt;= 300 | less than or equal to | yes
 - seiten &lt; 300 | less than | no
 
 In SQL the operators are called **AND**, **OR** and **NOT**. **AND** is true when both conditions are

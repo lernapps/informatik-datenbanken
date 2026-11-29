@@ -11,7 +11,7 @@
     <meta name="lernapps-archetype" content="explainer" />
     <link rel="alternate" hreflang="de" href="../../anlegen/zaehlen/" />
     <link rel="alternate" hreflang="en" href="../../en/anlegen/zaehlen/" />
-    <script type="module" crossorigin src="../../assets/islands-C4dc0AXx.js"></script>
+    <script type="module" crossorigin src="../../assets/islands-CrYn6OtJ.js"></script>
     <meta name="robots" content="noindex" />
   </head>
   <body>
@@ -61,7 +61,7 @@ Krimis, die dicksten zuerst.</p>
 <div class="block-text"><p>Du kennst schon <strong>Abfragen</strong> mit SELECT, FROM und WHERE. Sie geben eine <strong>Ergebnistabelle</strong> zurück. Auf
 dieser Seite sortierst du sie und lässt die Datenbank Datensätze zählen.</p></div>
 </div>
-<div class="explainer-block" data-block="einstieg/3" data-block-id="5c7afd90" data-block-type="number" data-block-order="3">
+<div class="explainer-block" data-block="einstieg/3" data-block-id="fcf4012a" data-block-type="number" data-block-order="3">
 <div class="explainer-exercise explainer-question" id="count-zeilen">
 <p class="explainer-exercise-label">Aufgabe</p>
 <div class="question" id="frage-count-zeilen" data-id="count-zeilen" data-type="number">
@@ -73,16 +73,16 @@ dieser Seite sortierst du sie und lässt die Datenbank Datensätze zählen.</p><
 <div class="question-feedback-row"><div class="question-feedback" role="status"></div></div>
 <div class="question-reveal" hidden>
 <p><strong>Richtige Antwort:</strong> 1</p>
-<p class="question-explanation">COUNT(*) fasst alle Zeilen zu einer Zahl zusammen: Die Ergebnistabelle hat eine Zeile, darin steht 3000.</p>
+<p class="question-explanation">COUNT(*) zählt die Zeilen und gibt eine einzige Zahl aus: Die Ergebnistabelle hat eine Zeile, darin steht 3000.</p>
 </div>
 <p class="question-actions" hidden><button type="submit" class="question-check">Prüfen</button></p>
 </form>
 </div>
 <details class="explainer-solution"><summary>Lösung</summary>
 <p><strong>Richtige Antwort:</strong> 1</p>
-<p class="question-explanation">COUNT(*) fasst alle Zeilen zu einer Zahl zusammen: Die Ergebnistabelle hat eine Zeile, darin steht 3000.</p>
+<p class="question-explanation">COUNT(*) zählt die Zeilen und gibt eine einzige Zahl aus: Die Ergebnistabelle hat eine Zeile, darin steht 3000.</p>
 </details>
-<script type="application/json" class="explainer-exercise-data">{"kind":"question","lang":"de","question":{"id":"count-zeilen","text":"Die Tabelle buch hat 3000 Datensätze. Die Abfrage SELECT COUNT(*) FROM buch; zählt sie. Wie viele Zeilen hat ihre Ergebnistabelle?","explanation":"COUNT(*) fasst alle Zeilen zu einer Zahl zusammen: Die Ergebnistabelle hat eine Zeile, darin steht 3000.","links":[],"hint":"COUNT(*) gibt keine Bücher aus, sondern eine einzige Zahl.","type":"number","answer":1,"tolerance":0,"mistakes":[{"answer":3000,"message":"3000 ist der Wert, der in der Ergebnistabelle steht. Die Tabelle selbst hat nur eine Zeile mit dieser Zahl."}]},"rendered":{}}</script>
+<script type="application/json" class="explainer-exercise-data">{"kind":"question","lang":"de","question":{"id":"count-zeilen","text":"Die Tabelle buch hat 3000 Datensätze. Die Abfrage SELECT COUNT(*) FROM buch; zählt sie. Wie viele Zeilen hat ihre Ergebnistabelle?","explanation":"COUNT(*) zählt die Zeilen und gibt eine einzige Zahl aus: Die Ergebnistabelle hat eine Zeile, darin steht 3000.","links":[],"hint":"COUNT(*) gibt keine Bücher aus, sondern eine einzige Zahl.","type":"number","answer":1,"tolerance":0,"mistakes":[{"answer":3000,"message":"3000 ist der Wert, der in der Ergebnistabelle steht. Die Ergebnistabelle hat nur eine Zeile mit dieser Zahl."}]},"rendered":{}}</script>
 </div>
 </div>
 </section>
@@ -147,29 +147,29 @@ Ergebnistabelle hat eine Zeile mit der Zahl 355.</p></div>
 <script type="application/json" class="explainer-exercise-data">{"kind":"question","lang":"de","question":{"id":"sortieren-vorhersagen","text":"In welcher Reihenfolge gibt die Abfrage SELECT titel FROM buch ORDER BY jahr DESC; diese vier Bücher aus?","explanation":"DESC sortiert von groß nach klein: das neueste Jahr zuerst, 2023, 2022, 2019, 2010.","links":[],"type":"ordering","items":["Robo und Rita (2023)","Der Schatten am Kanal (2022)","Die Spur im Nebel (2019)","Die Insel aus Glas (2010)"]},"rendered":{}}</script>
 </div>
 </div>
-<div class="explainer-block" data-block="beispiel/2" data-block-id="7bf6a3bd" data-block-type="true-false" data-block-order="8">
+<div class="explainer-block" data-block="beispiel/2" data-block-id="af1e9fac" data-block-type="true-false" data-block-order="8">
 <div class="explainer-exercise explainer-question" id="ohne-order-by">
 <p class="explainer-exercise-label">Aufgabe</p>
 <div class="question" id="frage-ohne-order-by" data-id="ohne-order-by" data-type="true-false">
 <form class="question-form" novalidate>
 <fieldset>
-<legend class="question-text">Ohne ORDER BY kommen die Zeilen einer Abfrage immer in derselben Reihenfolge.</legend>
+<legend class="question-text">Ohne ORDER BY ist garantiert, dass die Zeilen einer Abfrage immer in derselben Reihenfolge kommen.</legend>
 <label class="question-option"><input type="radio" name="frage-ohne-order-by" value="true"> <span>Stimmt</span></label>
 <label class="question-option"><input type="radio" name="frage-ohne-order-by" value="false"> <span>Stimmt nicht</span></label>
 </fieldset>
 <div class="question-feedback-row"><div class="question-feedback" role="status"></div></div>
 <div class="question-reveal" hidden>
 <p><strong>Richtige Antwort:</strong> Die Aussage stimmt nicht.</p>
-<p class="question-explanation">Ohne ORDER BY legt die Datenbank die Reihenfolge nicht fest; sie kann sich ändern. Wer eine Reihenfolge braucht, schreibt ORDER BY.</p>
+<p class="question-explanation">Ohne ORDER BY ist keine Reihenfolge garantiert. Oft bleibt sie gleich, sie kann sich aber ändern, zum Beispiel bei großen Tabellen. Wer eine Reihenfolge braucht, schreibt ORDER BY.</p>
 </div>
 <p class="question-actions" hidden><button type="submit" class="question-check">Prüfen</button></p>
 </form>
 </div>
 <details class="explainer-solution"><summary>Lösung</summary>
 <p><strong>Richtige Antwort:</strong> Die Aussage stimmt nicht.</p>
-<p class="question-explanation">Ohne ORDER BY legt die Datenbank die Reihenfolge nicht fest; sie kann sich ändern. Wer eine Reihenfolge braucht, schreibt ORDER BY.</p>
+<p class="question-explanation">Ohne ORDER BY ist keine Reihenfolge garantiert. Oft bleibt sie gleich, sie kann sich aber ändern, zum Beispiel bei großen Tabellen. Wer eine Reihenfolge braucht, schreibt ORDER BY.</p>
 </details>
-<script type="application/json" class="explainer-exercise-data">{"kind":"question","lang":"de","question":{"id":"ohne-order-by","text":"Ohne ORDER BY kommen die Zeilen einer Abfrage immer in derselben Reihenfolge.","explanation":"Ohne ORDER BY legt die Datenbank die Reihenfolge nicht fest; sie kann sich ändern. Wer eine Reihenfolge braucht, schreibt ORDER BY.","links":[],"type":"true-false","answer":false},"rendered":{}}</script>
+<script type="application/json" class="explainer-exercise-data">{"kind":"question","lang":"de","question":{"id":"ohne-order-by","text":"Ohne ORDER BY ist garantiert, dass die Zeilen einer Abfrage immer in derselben Reihenfolge kommen.","explanation":"Ohne ORDER BY ist keine Reihenfolge garantiert. Oft bleibt sie gleich, sie kann sich aber ändern, zum Beispiel bei großen Tabellen. Wer eine Reihenfolge braucht, schreibt ORDER BY.","links":[],"type":"true-false","answer":false},"rendered":{}}</script>
 </div>
 </div>
 </section>
@@ -195,7 +195,7 @@ zählt sie mit.</p></div>
 <div class="block-text"><p><strong>Ali:</strong> Und jetzt zählen, im ganzen Bestand mit 3000 Büchern und 6000 Ausleihen. Die Ausleihen stehen in
 der Tabelle ausleihe.</p></div>
 </div>
-<div class="explainer-block" data-block="uebung/4" data-block-id="a3949d34" data-block-type="vue-component" data-block-order="12">
+<div class="explainer-block" data-block="uebung/4" data-block-id="68efc7e5" data-block-type="vue-component" data-block-order="12">
 <div class="explainer-component" id="sql-uebung-2" data-component="SqlUebung" data-exercise data-seeds="[1,2,3]" data-checked data-lang>
 <p class="explainer-exercise-label">Aufgabe</p>
 <p class="explainer-task-controls" hidden><span class="explainer-task-number" tabindex="-1" data-template="Aufgabe Nr. {n}">Aufgabe Nr. 1</span> <button type="button" class="explainer-new-task" title="Neue Aufgabe"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg><span class="explainer-new-task-text">Neue Aufgabe</span></button></p>
@@ -204,12 +204,12 @@ der Tabelle ausleihe.</p></div>
 <p class="question-feedback" data-right="Richtig!" data-wrong="Leider nicht richtig." data-incomplete="Schreibe zuerst eine Abfrage und führe sie mit „Ausführen“ aus."></p>
 <div class="explainer-component-solution" hidden tabindex="-1"><p class="explainer-component-solution-label">Lösung</p><div class="explainer-component-solution-text"></div></div>
 <template class="explainer-component-solutions"><div data-number="1"><p>SELECT COUNT(*) FROM buch WHERE genre = &#39;Krimi&#39;;</p></div><div data-number="2"><p>SELECT COUNT(*) FROM ausleihe WHERE zurueckgegeben = false;</p></div><div data-number="3"><p>SELECT COUNT(*) FROM buch WHERE genre = &#39;Comic&#39; AND seiten &lt; 50;</p></div></template>
-<script type="application/json" class="explainer-component-props">{"database":"bibliothek-gross","hidden":"bibliothek-gross-verdeckt","tasks":[{"task":"Wie viele Krimis hat die Bibliothek? Gib die Anzahl der Bücher mit dem genre Krimi aus.","solution":"SELECT COUNT(*) FROM buch WHERE genre = 'Krimi';","mistakes":[{"sql":"SELECT COUNT(*) FROM buch;","message":"Du zählst alle Bücher. Mit WHERE zählst du nur die Krimis."}]},{"task":"Wie viele Bücher sind gerade ausgeliehen? Zähle in der Tabelle ausleihe (Datenfelder ausleihe_id, leser_id, buch_id, zurueckgegeben) alle Ausleihen, die noch nicht zurückgegeben sind.","solution":"SELECT COUNT(*) FROM ausleihe WHERE zurueckgegeben = false;","mistakes":[{"sql":"SELECT COUNT(*) FROM ausleihe WHERE zurueckgegeben = true;","message":"Das sind die Bücher, die schon zurück sind. Noch ausgeliehen heißt: zurueckgegeben ist false."},{"sql":"SELECT COUNT(*) FROM ausleihe;","message":"Du zählst alle Ausleihen, auch die zurückgegebenen. Mit WHERE zählst du nur die offenen."}]},{"task":"Tom sucht kurze Comics für die Pause. Wie viele Comics haben weniger als 50 Seiten?","solution":"SELECT COUNT(*) FROM buch WHERE genre = 'Comic' AND seiten \u003c 50;","mistakes":[{"sql":"SELECT COUNT(*) FROM buch WHERE genre = 'Comic' OR seiten \u003c 50;","message":"Mit OR zählst du alle Comics und dazu alle kurzen Bücher. Gesucht ist beides zugleich: AND."},{"sql":"SELECT COUNT(*) FROM buch WHERE genre = 'Comic' AND seiten \u003c= 50;","message":"„Weniger als 50“ heißt \u003c 50. Mit \u003c= zählen Comics mit genau 50 Seiten mit."}]}]}</script>
+<script type="application/json" class="explainer-component-props">{"database":"bibliothek-gross","hidden":"bibliothek-gross-verdeckt","tasks":[{"task":"Wie viele Krimis hat die Bibliothek? Gib die Anzahl der Bücher mit dem genre Krimi aus.","solution":"SELECT COUNT(*) FROM buch WHERE genre = 'Krimi';","mistakes":[{"sql":"SELECT COUNT(*) FROM buch;","message":"Du zählst alle Bücher. Mit WHERE zählst du nur die Krimis."}]},{"task":"Wie viele Ausleihen sind noch offen? Zähle in der Tabelle ausleihe (Datenfelder ausleihe_id, leser_id, buch_id, zurueckgegeben) alle Ausleihen, die noch nicht zurückgegeben sind.","solution":"SELECT COUNT(*) FROM ausleihe WHERE zurueckgegeben = false;","mistakes":[{"sql":"SELECT COUNT(*) FROM ausleihe WHERE zurueckgegeben = true;","message":"Das sind die Bücher, die schon zurück sind. Noch ausgeliehen heißt: zurueckgegeben ist false."},{"sql":"SELECT COUNT(*) FROM ausleihe;","message":"Du zählst alle Ausleihen, auch die zurückgegebenen. Mit WHERE zählst du nur die offenen."}]},{"task":"Tom sucht kurze Comics für die Pause. Wie viele Comics haben weniger als 50 Seiten?","solution":"SELECT COUNT(*) FROM buch WHERE genre = 'Comic' AND seiten \u003c 50;","mistakes":[{"sql":"SELECT COUNT(*) FROM buch WHERE genre = 'Comic' OR seiten \u003c 50;","message":"Mit OR zählst du alle Comics und dazu alle kurzen Bücher. Gesucht ist beides zugleich: AND."},{"sql":"SELECT COUNT(*) FROM buch WHERE genre = 'Comic' AND seiten \u003c= 50;","message":"„Weniger als 50“ heißt \u003c 50. Mit \u003c= zählen Comics mit genau 50 Seiten mit."}]}]}</script>
 </div>
 </div>
-<div class="explainer-block" data-block="uebung/5" data-block-id="1a81d34e" data-block-type="text" data-block-order="13">
-<div class="block-text"><p><strong>Lea:</strong> Super, jetzt finden und zählen wir alles. Aber was, wenn sich etwas ändert? Ich bin nämlich in eine
-andere Klasse gewechselt.</p></div>
+<div class="explainer-block" data-block="uebung/5" data-block-id="f123512a" data-block-type="text" data-block-order="13">
+<div class="block-text"><p><strong>Lea:</strong> Super, jetzt finden und zählen wir alles. Aber was, wenn sich etwas ändert? Wenn zum Beispiel jemand
+die Klasse wechselt?</p></div>
 </div>
 </section>
 <p class="explainer-feedback-invite" hidden><span>Fehler gefunden oder eine Idee für diese App?</span> <button type="button" class="explainer-feedback-switch">Feedback zu „Daten speichern und finden: Datenbanken“ geben</button></p>
@@ -253,7 +253,7 @@ andere Klasse gewechselt.</p></div>
 <span class="explainer-feedback-local">Nur in diesem Browser gespeichert</span>
 <button type="button" class="explainer-feedback-off">Beenden</button>
 </div>
-<script type="application/json" class="explainer-feedback-data">{"storage":"informatik-datenbanken","app":"Daten speichern und finden: Datenbanken","root":"../../","repository":"lernapps/informatik-datenbanken","revision":"cdb1669","page":{"title":"Sortieren und zählen","order":8}}</script>
+<script type="application/json" class="explainer-feedback-data">{"storage":"informatik-datenbanken","app":"Daten speichern und finden: Datenbanken","root":"../../","repository":"lernapps/informatik-datenbanken","revision":"77a4850","page":{"title":"Sortieren und zählen","order":8}}</script>
 </aside>
 </template>
 <footer class="page-footer"><p>Eine Erklär-App auf lernapps.net · <a href="https://lernapps.net/imprint/">Impressum</a> · <a href="https://lernapps.net/privacy/">Datenschutz</a></p></footer>

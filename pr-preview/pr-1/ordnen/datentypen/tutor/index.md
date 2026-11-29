@@ -49,10 +49,15 @@ Auf der nächsten Seite bekommt jedes Attribut einen Datentyp. Dafür brauchst d
 kann die Datentypen ganze Zahl, Kommazahl, Text und Wahrheitswert unterscheiden und für eine Angabe den
 passenden Datentyp wählen.
 
-Ein **Datentyp** legt fest, welche Art von Wert in einem Feld stehen darf. In dieser App hat jeder Typ ein
+Ein **Datentyp** legt fest, welche Art von Wert eine Angabe haben darf. In dieser App hat jeder Typ ein
 Zeichen und eine Farbe:
 
-Interaktiv: Vier Beispiele mit ihrem Datentyp: seiten 212 ist eine ganze Zahl (#), preis 12.95 eine Kommazahl (#.#), titel Torjäger ein Text (Abc), ausgeliehen wahr ein Wahrheitswert (✓/✗).
+Vier Angaben über ein Buch mit ihrem Datentyp, seinem Zeichen und seiner Farbe:
+- Angabe | Datentyp | Zeichen
+- seiten: 212 | ganze Zahl | Zeichen #, blau
+- preis: 12.95 | Kommazahl | Zeichen #.#, blau
+- titel: Torjäger | Text | Zeichen Abc, violett
+- ausgeliehen: wahr | Wahrheitswert | Zeichen ✓/✗, grün
 
 Mit Zahlen kann man rechnen und sie der Größe nach vergleichen. Eine Kommazahl schreibt man in der
 Informatik mit Punkt: 12.95. Ein Wahrheitswert ist nur wahr oder falsch.

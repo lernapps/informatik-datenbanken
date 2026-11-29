@@ -88,17 +88,17 @@ ausleihe.</p>
 <ul>
 <li>Exercise <code>sql-uebung-2</code> (below)</li>
 </ul>
-<p><strong>Lea:</strong> Great, now we can find and count everything. But what if something changes? I&#39;ve moved to another
-class, you know.</p>
+<p><strong>Lea:</strong> Great, now we can find and count everything. But what if something changes? If somebody changes
+class, for example?</p>
 <h3>Exercise count-zeilen</h3>
 <ul>
 <li>Task: The table buch has 3000 records. The query SELECT COUNT(*) FROM buch; counts them. How many rows does its result table have?</li>
 <li>Answer format: type a number</li>
 <li>Solution: 1</li>
-<li>Explanation: COUNT(*) sums up all rows into one number: the result table has one row, and it says 3000.</li>
+<li>Explanation: COUNT(*) counts the rows and gives out one single number: the result table has one row, and it says 3000.</li>
 <li>The app&#39;s hint: COUNT(*) does not give out books, but one single number.</li>
 <li>Typical mistakes and what the app says:<ul>
-<li>3000: 3000 is the value in the result table. The table itself has only one row with this number.</li>
+<li>3000: 3000 is the value in the result table. The result table has only one row with this number.</li>
 </ul>
 </li>
 <li>Link: <a href="../?via=tutor#count-zeilen">../?via=tutor#count-zeilen</a></li>
@@ -113,10 +113,10 @@ class, you know.</p>
 </ul>
 <h3>Exercise ohne-order-by</h3>
 <ul>
-<li>Task: Without ORDER BY the rows of a query always come in the same order.</li>
+<li>Task: Without ORDER BY it is guaranteed that the rows of a query always come in the same order.</li>
 <li>Answer format: choose “true” or “false”</li>
 <li>Solution: The statement is false.</li>
-<li>Explanation: Without ORDER BY the database does not fix the order; it can change. If you need an order, write ORDER BY.</li>
+<li>Explanation: Without ORDER BY no order is guaranteed. It often stays the same, but it can change, for example with large tables. If you need an order, write ORDER BY.</li>
 <li>Link: <a href="../?via=tutor#ohne-order-by">../?via=tutor#ohne-order-by</a></li>
 </ul>
 <h3>Exercise sql-uebung</h3>
@@ -151,7 +151,7 @@ class, you know.</p>
 <li>Link to number n: <code>../?sql-uebung-2=n&amp;via=tutor#sql-uebung-2</code></li>
 <li>Tasks by number, with solution:<ul>
 <li>No. 1: How many crime novels does the library have? Give the number of books with the genre Krimi. The tables: ausleihe (ausleihe_id, leser_id, buch_id, zurueckgegeben); ausleihliste (nr, vorname, klasse, titel, autor); buch (buch_id, titel, autor, genre, jahr, seiten); leser (leser_id, vorname, klasse). → Solution: SELECT COUNT(*) FROM buch WHERE genre = &#39;Krimi&#39;;</li>
-<li>No. 2: How many books are out on loan right now? In the table ausleihe (fields ausleihe_id, leser_id, buch_id, zurueckgegeben = returned), count all loans that have not been returned yet. The tables: ausleihe (ausleihe_id, leser_id, buch_id, zurueckgegeben); ausleihliste (nr, vorname, klasse, titel, autor); buch (buch_id, titel, autor, genre, jahr, seiten); leser (leser_id, vorname, klasse). → Solution: SELECT COUNT(*) FROM ausleihe WHERE zurueckgegeben = false;</li>
+<li>No. 2: How many loans are still open? In the table ausleihe (fields ausleihe_id, leser_id, buch_id, zurueckgegeben = returned), count all loans that have not been returned yet. The tables: ausleihe (ausleihe_id, leser_id, buch_id, zurueckgegeben); ausleihliste (nr, vorname, klasse, titel, autor); buch (buch_id, titel, autor, genre, jahr, seiten); leser (leser_id, vorname, klasse). → Solution: SELECT COUNT(*) FROM ausleihe WHERE zurueckgegeben = false;</li>
 <li>No. 3: Tom is looking for short comics (Comic) for the break. How many comics have fewer than 50 pages (seiten)? The tables: ausleihe (ausleihe_id, leser_id, buch_id, zurueckgegeben); ausleihliste (nr, vorname, klasse, titel, autor); buch (buch_id, titel, autor, genre, jahr, seiten); leser (leser_id, vorname, klasse). → Solution: SELECT COUNT(*) FROM buch WHERE genre = &#39;Comic&#39; AND seiten &amp;lt; 50;</li>
 </ul>
 </li>

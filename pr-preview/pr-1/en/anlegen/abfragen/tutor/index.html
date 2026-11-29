@@ -51,7 +51,7 @@
 <p><strong>Lea:</strong> I want to read a crime novel. Which ones do we have?</p>
 <p><strong>Jona:</strong> All the books are in the table buch. I&#39;ll ask the database.</p>
 <p><strong>Mia:</strong> But only the crime novels, please. And only the titles, or it gets too much.</p>
-<p>The library now keeps its books in a <strong>database</strong>: in tables that a database management system looks
+<p>By now, all the library&#39;s books are in a <strong>database</strong>: in tables that a database management system looks
 after. Each row is a <strong>record</strong>, here one book. Each column is a <strong>field</strong>. On this page you use a
 <strong>query</strong> to get exactly the records and fields you need.</p>
 <p>Part of the table buch: 6 of 12 records, 4 of 6 fields. The names are German: titel = title, jahr = year, seiten = pages; Krimi = crime novel, Abenteuer = adventure, Sachbuch = non-fiction.:</p>
@@ -87,7 +87,10 @@ is true.</li>
 </ul>
 <p>Text goes in single quotes: <strong>&#39;Krimi&#39;</strong>. A semicolon ends the query.</p>
 <ul>
-<li><strong>result table</strong>: The table that a query gives back. It does not change the tables of the database.</li>
+<li><p><strong>query</strong>: An instruction to the database that picks out certain data, for example with SELECT.</p>
+</li>
+<li><p><strong>result table</strong>: The table that a query gives back. It does not change the tables of the database.</p>
+</li>
 </ul>
 <p>Interactive: A field for SQL queries on the library, with the query <strong>SELECT titel FROM buch WHERE genre = &#39;Krimi&#39;;</strong>. Its result table has 3 rows: Die Spur im Nebel, Der Schatten am Kanal, Das Rätsel des Uhrmachers.</p>
 <h3>Several conditions</h3>
@@ -125,7 +128,7 @@ days.</p>
 <li><p>Exercise <code>abfrage-aendert-nichts</code> (below)</p>
 </li>
 </ul>
-<p><strong>Selin:</strong> Frau Berg also wants to know <em>how many</em> crime novels we have, sorted. That comes next.</p>
+<p><strong>Selin:</strong> Frau Berg also wants to know <em>how many</em> crime novels we have, and a sorted list. That comes next.</p>
 <h3>Exercise was-braucht-lea</h3>
 <ul>
 <li>Task: Mia only wants the titles of the crime novels (genre Krimi). Which part of the table buch is that?</li>
@@ -180,7 +183,7 @@ days.</p>
 <li>No. 1: Lea wants all crime novels. Give the titles of all books with the genre Krimi. The tables: ausleihe (ausleihe_id, leser_id, buch_id, zurueckgegeben); ausleihliste (nr, vorname, klasse, titel, autor); buch (buch_id, titel, autor, genre, jahr, seiten); leser (leser_id, vorname, klasse). → Solution: SELECT titel FROM buch WHERE genre = &#39;Krimi&#39;;</li>
 <li>No. 2: Mia is looking for new books. Give the title and year (jahr) of all books that came out after 2019. The tables: ausleihe (ausleihe_id, leser_id, buch_id, zurueckgegeben); ausleihliste (nr, vorname, klasse, titel, autor); buch (buch_id, titel, autor, genre, jahr, seiten); leser (leser_id, vorname, klasse). → Solution: SELECT titel, jahr FROM buch WHERE jahr &gt; 2019;</li>
 <li>No. 3: Selin is looking for new non-fiction books (Sachbuch) and comics (Comic). Give the titles of all books of these two genres that came out in 2020 or later. The tables: ausleihe (ausleihe_id, leser_id, buch_id, zurueckgegeben); ausleihliste (nr, vorname, klasse, titel, autor); buch (buch_id, titel, autor, genre, jahr, seiten); leser (leser_id, vorname, klasse). → Solution: SELECT titel FROM buch WHERE jahr &gt;= 2020 AND (genre = &#39;Sachbuch&#39; OR genre = &#39;Comic&#39;);</li>
-<li>No. 4: Selin only remembers the word “Spur” in the title. Give the title and author (autor) of all books whose title contains “Spur”. The tables: ausleihe (ausleihe_id, leser_id, buch_id, zurueckgegeben); ausleihliste (nr, vorname, klasse, titel, autor); buch (buch_id, titel, autor, genre, jahr, seiten); leser (leser_id, vorname, klasse). → Solution: SELECT titel, autor FROM buch WHERE titel LIKE &#39;%Spur%&#39;;</li>
+<li>No. 4: Selin only remembers “Spur” in the title. Give the title and author (autor) of all books whose title contains the letters “Spur”, also inside a longer word such as “Spuren”. The tables: ausleihe (ausleihe_id, leser_id, buch_id, zurueckgegeben); ausleihliste (nr, vorname, klasse, titel, autor); buch (buch_id, titel, autor, genre, jahr, seiten); leser (leser_id, vorname, klasse). → Solution: SELECT titel, autor FROM buch WHERE titel LIKE &#39;%Spur%&#39;;</li>
 <li>No. 5: Ali wants something short, but no crime novel. Give the titles of all books with fewer than 200 pages that are not crime novels (Krimi). The tables: ausleihe (ausleihe_id, leser_id, buch_id, zurueckgegeben); ausleihliste (nr, vorname, klasse, titel, autor); buch (buch_id, titel, autor, genre, jahr, seiten); leser (leser_id, vorname, klasse). → Solution: SELECT titel FROM buch WHERE NOT genre = &#39;Krimi&#39; AND seiten &amp;lt; 200;</li>
 </ul>
 </li>

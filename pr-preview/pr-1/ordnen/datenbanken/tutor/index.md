@@ -43,7 +43,7 @@ Wo im Alltag Datenbanken große Datenbestände verwalten, und warum ein Karteika
 
 ### Die 9b in der Schulbibliothek
 
-Bild: Acht Personen vor Bücherregalen in einer Bibliothek: eine Lehrerin und sieben Jugendliche. Rechts steht ein Holzkasten voller Karteikarten auf dem Tisch. Bildunterschrift: Die Klasse 9b mit Frau Berg in der Schulbibliothek. Die Zahlen gehören zu den Namen darunter. Beschriftungen: 1 Frau Berg, 2 Jona, 3 Selin, 4 Mia, 5 Tom, 6 Ben, 7 Ali, 8 Lea, K der Karteikasten
+Bild: Acht Personen vor Bücherregalen in einer Bibliothek: eine Lehrerin und sieben Jugendliche. Rechts steht ein Holzkasten voller Karteikarten auf dem Tisch. Bildunterschrift: Die Klasse 9b mit Frau Berg in der Schulbibliothek. Die Zahlen gehören zu den Namen darunter. Beschriftungen: 1 Frau Berg, 2 Jona, 3 Selin, 4 Mia, 5 Tom, 6 Ben, 7 Ali, 8 Lea, 9 der Karteikasten
 
 Das ist die Klasse 9b: Jona, Selin, Mia, Tom, Ben, Ali und Lea sind 14 Jahre alt. Frau Berg ist ihre
 Klassenlehrerin. Sie unterrichtet Informatik und betreut die Schulbibliothek. Die Bibliothek hat rund
@@ -70,7 +70,7 @@ braucht. Du kennst schon Tabellen als eine Form, Information darzustellen
 
 Ein Datenbanksystem findet in Sekunden, was du suchst: nach jedem Merkmal, nicht nur nach einem. Viele
 Menschen können gleichzeitig damit arbeiten, und es prüft, ob die Daten zusammenpassen. Probiere es aus:
-Die Abfrage unten zählt alle Krimis im ganzen Bestand. Wie sie funktioniert, lernst du später.
+Der Befehl im Feld unten zählt alle Krimis im ganzen Bestand. Wie sie funktioniert, lernst du später.
 
 Interaktiv: Ein Feld für SQL-Abfragen auf dem ganzen Bestand der Bibliothek, mit einer Abfrage, die alle Krimis zählt. Das Ergebnis ist 355: So viele Krimis hat die Bibliothek.
 
@@ -107,7 +107,7 @@ Buch speichern?
 
 ### Aufgabe krimis-suchen
 
-- Aufgabe: Ein Karteikasten hat 3000 Karten, nach Titel sortiert. Auf jeder Karte stehen Titel, Autorin oder Autor und Genre. Wie findest du alle Krimis?
+- Aufgabe: Ein Karteikasten hat 3000 Karten, nach Titel sortiert. Auf jeder Karte stehen Titel, Autor, Genre, Jahr und Seiten. Wie findest du alle Krimis?
 - Antwortformat: eine Antwort wählen
 - Antworten zur Wahl (✓ richtig, ✗ falsch, mit der Meldung der App):
   - ✓ Ich muss jede der 3000 Karten ansehen. – Genau. Die Karten sind nach Titel sortiert, nicht nach Genre. Ein Krimi kann überall stehen.
@@ -122,7 +122,7 @@ Buch speichern?
 - Aufgabe: Wo steckt eine Datenbank dahinter? Ordne zu, was dort gespeichert wird.
 - Antwortformat: jedem Eintrag links den passenden rechts zuordnen
 - Lösung: Schulverwaltung – Schüler und Klassen; Fahrplan-App – Haltestellen und Zeiten; Online-Shop – Artikel und Preise; Bibliothek – Bücher und Ausleihen
-- Erklärung: Überall gibt es sehr viele Datensätze derselben Art, die viele Menschen schnell finden wollen.
+- Erklärung: Überall gibt es sehr viele Angaben derselben Art, die viele Menschen schnell finden wollen.
 - Link: [../?via=tutor#datenbanken-alltag](../?via=tutor#datenbanken-alltag)
 
 ### Aufgabe wozu-datenbank

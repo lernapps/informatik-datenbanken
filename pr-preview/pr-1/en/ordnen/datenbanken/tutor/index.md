@@ -43,7 +43,7 @@ Where databases look after large amounts of data in everyday life, and why a car
 
 ### Class 9b in the school library
 
-Picture: Eight people in front of bookshelves in a library: a teacher and seven teenagers. On the right, a wooden box full of index cards stands on the table. Caption: Class 9b with Frau Berg in the school library. The numbers go with the names below. Labels: 1 Frau Berg, 2 Jona, 3 Selin, 4 Mia, 5 Tom, 6 Ben, 7 Ali, 8 Lea, K the card index
+Picture: Eight people in front of bookshelves in a library: a teacher and seven teenagers. On the right, a wooden box full of index cards stands on the table. Caption: Class 9b with Frau Berg in the school library. The numbers go with the names below. Labels: 1 Frau Berg, 2 Jona, 3 Selin, 4 Mia, 5 Tom, 6 Ben, 7 Ali, 8 Lea, 9 the card index
 
 This is class 9b: Jona, Selin, Mia, Tom, Ben, Ali and Lea are 14 years old. Frau Berg is their class
 teacher. She teaches computing and looks after the school library. The library has about 3000 books.
@@ -69,8 +69,8 @@ are for. You already know tables as one way to show information
 - **database management system (DBMS)**: The software that stores and checks databases and searches them. The database is the data; the DBMS is the software.
 
 A DBMS finds what you are looking for in seconds: by any feature, not only by one. Many people can work
-with it at the same time, and it checks that the data fit together. Try it: the query below counts all
-crime novels in the whole stock. You will learn later how it works.
+with it at the same time, and it checks that the data fit together. Try it: the command in the field below counts all
+crime novels (Krimi) in the whole stock. You will learn later how it works.
 
 Interactive: A field for SQL queries on the library's whole stock, with a query that counts all crime novels. The result is 355: the library has that many crime novels.
 
@@ -107,11 +107,11 @@ each book?
 
 ### Exercise krimis-suchen
 
-- Task: A card index has 3000 cards, sorted by title. Each card shows the title, the author and the genre. How do you find all the crime novels?
+- Task: A card index has 3000 cards, sorted by title. Each card shows the title, author, genre, year and pages. How do you find all the crime novels?
 - Answer format: choose one answer
 - Choices (✓ right, ✗ wrong, with the app's message):
   - ✓ I have to look at every one of the 3000 cards. – Exactly. The cards are sorted by title, not by genre. A crime novel can be anywhere.
-  - ✗ I only look under the letter K. – Under K you find titles that start with K. But a crime novel can have any title.
+  - ✗ I only look under the letter K (crime novel is Krimi in German). – Under K you find titles that start with K. But a crime novel can have any title.
   - ✗ I take the first 100 cards; the crime novels are there. – At the front are the titles starting with A. Sorting by title says nothing about the genre.
 - Solution: I have to look at every one of the 3000 cards.
 - Explanation: A card index has only one order. If you search for something else, you have to go through all cards.
@@ -122,7 +122,7 @@ each book?
 - Task: Where is there a database behind it? Match what is stored there.
 - Answer format: match each item on the left with one on the right
 - Solution: School office – students and classes; Timetable app – stops and times; Online shop – items and prices; Library – books and loans
-- Explanation: Everywhere there are very many records of the same kind that many people want to find quickly.
+- Explanation: Everywhere there is very much information of the same kind that many people want to find quickly.
 - Link: [../?via=tutor#datenbanken-alltag](../?via=tutor#datenbanken-alltag)
 
 ### Exercise wozu-datenbank

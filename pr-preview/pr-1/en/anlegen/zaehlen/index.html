@@ -11,7 +11,7 @@
     <meta name="lernapps-archetype" content="explainer" />
     <link rel="alternate" hreflang="de" href="../../../anlegen/zaehlen/" />
     <link rel="alternate" hreflang="en" href="../../../en/anlegen/zaehlen/" />
-    <script type="module" crossorigin src="../../../assets/islands-C4dc0AXx.js"></script>
+    <script type="module" crossorigin src="../../../assets/islands-CrYn6OtJ.js"></script>
     <meta name="robots" content="noindex" />
   </head>
   <body>
@@ -61,7 +61,7 @@ novels, the thickest first.</p>
 <div class="block-text"><p>You already know <strong>queries</strong> with SELECT, FROM and WHERE. They give back a <strong>result table</strong>. On this page
 you sort it and let the database count records.</p></div>
 </div>
-<div class="explainer-block" data-block="einstieg/3" data-block-id="5c7afd90" data-block-type="number" data-block-order="3">
+<div class="explainer-block" data-block="einstieg/3" data-block-id="fcf4012a" data-block-type="number" data-block-order="3">
 <div class="explainer-exercise explainer-question" id="count-zeilen">
 <p class="explainer-exercise-label">Exercise</p>
 <div class="question" id="frage-count-zeilen" data-id="count-zeilen" data-type="number">
@@ -73,16 +73,16 @@ you sort it and let the database count records.</p></div>
 <div class="question-feedback-row"><div class="question-feedback" role="status"></div></div>
 <div class="question-reveal" hidden>
 <p><strong>Right answer:</strong> 1</p>
-<p class="question-explanation">COUNT(*) sums up all rows into one number: the result table has one row, and it says 3000.</p>
+<p class="question-explanation">COUNT(*) counts the rows and gives out one single number: the result table has one row, and it says 3000.</p>
 </div>
 <p class="question-actions" hidden><button type="submit" class="question-check">Check</button></p>
 </form>
 </div>
 <details class="explainer-solution"><summary>Solution</summary>
 <p><strong>Right answer:</strong> 1</p>
-<p class="question-explanation">COUNT(*) sums up all rows into one number: the result table has one row, and it says 3000.</p>
+<p class="question-explanation">COUNT(*) counts the rows and gives out one single number: the result table has one row, and it says 3000.</p>
 </details>
-<script type="application/json" class="explainer-exercise-data">{"kind":"question","lang":"en","question":{"id":"count-zeilen","text":"The table buch has 3000 records. The query SELECT COUNT(*) FROM buch; counts them. How many rows does its result table have?","explanation":"COUNT(*) sums up all rows into one number: the result table has one row, and it says 3000.","links":[],"hint":"COUNT(*) does not give out books, but one single number.","type":"number","answer":1,"tolerance":0,"mistakes":[{"answer":3000,"message":"3000 is the value in the result table. The table itself has only one row with this number."}]},"rendered":{}}</script>
+<script type="application/json" class="explainer-exercise-data">{"kind":"question","lang":"en","question":{"id":"count-zeilen","text":"The table buch has 3000 records. The query SELECT COUNT(*) FROM buch; counts them. How many rows does its result table have?","explanation":"COUNT(*) counts the rows and gives out one single number: the result table has one row, and it says 3000.","links":[],"hint":"COUNT(*) does not give out books, but one single number.","type":"number","answer":1,"tolerance":0,"mistakes":[{"answer":3000,"message":"3000 is the value in the result table. The result table has only one row with this number."}]},"rendered":{}}</script>
 </div>
 </div>
 </section>
@@ -146,29 +146,29 @@ has one row with the number 355.</p></div>
 <script type="application/json" class="explainer-exercise-data">{"kind":"question","lang":"en","question":{"id":"sortieren-vorhersagen","text":"In which order does the query SELECT titel FROM buch ORDER BY jahr DESC; give out these four books?","explanation":"DESC sorts from large to small: the latest year first, 2023, 2022, 2019, 2010.","links":[],"type":"ordering","items":["Robo und Rita (2023)","Der Schatten am Kanal (2022)","Die Spur im Nebel (2019)","Die Insel aus Glas (2010)"]},"rendered":{}}</script>
 </div>
 </div>
-<div class="explainer-block" data-block="beispiel/2" data-block-id="7bf6a3bd" data-block-type="true-false" data-block-order="8">
+<div class="explainer-block" data-block="beispiel/2" data-block-id="af1e9fac" data-block-type="true-false" data-block-order="8">
 <div class="explainer-exercise explainer-question" id="ohne-order-by">
 <p class="explainer-exercise-label">Exercise</p>
 <div class="question" id="frage-ohne-order-by" data-id="ohne-order-by" data-type="true-false">
 <form class="question-form" novalidate>
 <fieldset>
-<legend class="question-text">Without ORDER BY the rows of a query always come in the same order.</legend>
+<legend class="question-text">Without ORDER BY it is guaranteed that the rows of a query always come in the same order.</legend>
 <label class="question-option"><input type="radio" name="frage-ohne-order-by" value="true"> <span>True</span></label>
 <label class="question-option"><input type="radio" name="frage-ohne-order-by" value="false"> <span>False</span></label>
 </fieldset>
 <div class="question-feedback-row"><div class="question-feedback" role="status"></div></div>
 <div class="question-reveal" hidden>
 <p><strong>Right answer:</strong> The statement is false.</p>
-<p class="question-explanation">Without ORDER BY the database does not fix the order; it can change. If you need an order, write ORDER BY.</p>
+<p class="question-explanation">Without ORDER BY no order is guaranteed. It often stays the same, but it can change, for example with large tables. If you need an order, write ORDER BY.</p>
 </div>
 <p class="question-actions" hidden><button type="submit" class="question-check">Check</button></p>
 </form>
 </div>
 <details class="explainer-solution"><summary>Solution</summary>
 <p><strong>Right answer:</strong> The statement is false.</p>
-<p class="question-explanation">Without ORDER BY the database does not fix the order; it can change. If you need an order, write ORDER BY.</p>
+<p class="question-explanation">Without ORDER BY no order is guaranteed. It often stays the same, but it can change, for example with large tables. If you need an order, write ORDER BY.</p>
 </details>
-<script type="application/json" class="explainer-exercise-data">{"kind":"question","lang":"en","question":{"id":"ohne-order-by","text":"Without ORDER BY the rows of a query always come in the same order.","explanation":"Without ORDER BY the database does not fix the order; it can change. If you need an order, write ORDER BY.","links":[],"type":"true-false","answer":false},"rendered":{}}</script>
+<script type="application/json" class="explainer-exercise-data">{"kind":"question","lang":"en","question":{"id":"ohne-order-by","text":"Without ORDER BY it is guaranteed that the rows of a query always come in the same order.","explanation":"Without ORDER BY no order is guaranteed. It often stays the same, but it can change, for example with large tables. If you need an order, write ORDER BY.","links":[],"type":"true-false","answer":false},"rendered":{}}</script>
 </div>
 </div>
 </section>
@@ -193,7 +193,7 @@ has one row with the number 355.</p></div>
 <div class="block-text"><p><strong>Ali:</strong> And now counting, in the whole stock with 3000 books and 6000 loans. The loans are in the table
 ausleihe.</p></div>
 </div>
-<div class="explainer-block" data-block="uebung/4" data-block-id="a3949d34" data-block-type="vue-component" data-block-order="12">
+<div class="explainer-block" data-block="uebung/4" data-block-id="68efc7e5" data-block-type="vue-component" data-block-order="12">
 <div class="explainer-component" id="sql-uebung-2" data-component="SqlUebung" data-exercise data-seeds="[1,2,3]" data-checked data-lang>
 <p class="explainer-exercise-label">Exercise</p>
 <p class="explainer-task-controls" hidden><span class="explainer-task-number" tabindex="-1" data-template="Task no. {n}">Task no. 1</span> <button type="button" class="explainer-new-task" title="New task"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg><span class="explainer-new-task-text">New task</span></button></p>
@@ -202,12 +202,12 @@ ausleihe.</p></div>
 <p class="question-feedback" data-right="Right!" data-wrong="That's not right." data-incomplete="First write a query and run it with “Run”."></p>
 <div class="explainer-component-solution" hidden tabindex="-1"><p class="explainer-component-solution-label">Solution</p><div class="explainer-component-solution-text"></div></div>
 <template class="explainer-component-solutions"><div data-number="1"><p>SELECT COUNT(*) FROM buch WHERE genre = &#39;Krimi&#39;;</p></div><div data-number="2"><p>SELECT COUNT(*) FROM ausleihe WHERE zurueckgegeben = false;</p></div><div data-number="3"><p>SELECT COUNT(*) FROM buch WHERE genre = &#39;Comic&#39; AND seiten &lt; 50;</p></div></template>
-<script type="application/json" class="explainer-component-props">{"database":"bibliothek-gross","hidden":"bibliothek-gross-verdeckt","tasks":[{"task":"How many crime novels does the library have? Give the number of books with the genre Krimi.","solution":"SELECT COUNT(*) FROM buch WHERE genre = 'Krimi';","mistakes":[{"sql":"SELECT COUNT(*) FROM buch;","message":"You count all books. With WHERE you count only the crime novels."}]},{"task":"How many books are out on loan right now? In the table ausleihe (fields ausleihe_id, leser_id, buch_id, zurueckgegeben = returned), count all loans that have not been returned yet.","solution":"SELECT COUNT(*) FROM ausleihe WHERE zurueckgegeben = false;","mistakes":[{"sql":"SELECT COUNT(*) FROM ausleihe WHERE zurueckgegeben = true;","message":"Those are the books that are already back. Still on loan means: zurueckgegeben is false."},{"sql":"SELECT COUNT(*) FROM ausleihe;","message":"You count all loans, also the returned ones. With WHERE you count only the open ones."}]},{"task":"Tom is looking for short comics (Comic) for the break. How many comics have fewer than 50 pages (seiten)?","solution":"SELECT COUNT(*) FROM buch WHERE genre = 'Comic' AND seiten \u003c 50;","mistakes":[{"sql":"SELECT COUNT(*) FROM buch WHERE genre = 'Comic' OR seiten \u003c 50;","message":"With OR you count all comics and all short books as well. Both at once are asked for: AND."},{"sql":"SELECT COUNT(*) FROM buch WHERE genre = 'Comic' AND seiten \u003c= 50;","message":"“Fewer than 50” means \u003c 50. With \u003c= comics with exactly 50 pages count too."}]}]}</script>
+<script type="application/json" class="explainer-component-props">{"database":"bibliothek-gross","hidden":"bibliothek-gross-verdeckt","tasks":[{"task":"How many crime novels does the library have? Give the number of books with the genre Krimi.","solution":"SELECT COUNT(*) FROM buch WHERE genre = 'Krimi';","mistakes":[{"sql":"SELECT COUNT(*) FROM buch;","message":"You count all books. With WHERE you count only the crime novels."}]},{"task":"How many loans are still open? In the table ausleihe (fields ausleihe_id, leser_id, buch_id, zurueckgegeben = returned), count all loans that have not been returned yet.","solution":"SELECT COUNT(*) FROM ausleihe WHERE zurueckgegeben = false;","mistakes":[{"sql":"SELECT COUNT(*) FROM ausleihe WHERE zurueckgegeben = true;","message":"Those are the books that are already back. Still on loan means: zurueckgegeben is false."},{"sql":"SELECT COUNT(*) FROM ausleihe;","message":"You count all loans, also the returned ones. With WHERE you count only the open ones."}]},{"task":"Tom is looking for short comics (Comic) for the break. How many comics have fewer than 50 pages (seiten)?","solution":"SELECT COUNT(*) FROM buch WHERE genre = 'Comic' AND seiten \u003c 50;","mistakes":[{"sql":"SELECT COUNT(*) FROM buch WHERE genre = 'Comic' OR seiten \u003c 50;","message":"With OR you count all comics and all short books as well. Both at once are asked for: AND."},{"sql":"SELECT COUNT(*) FROM buch WHERE genre = 'Comic' AND seiten \u003c= 50;","message":"“Fewer than 50” means \u003c 50. With \u003c= comics with exactly 50 pages count too."}]}]}</script>
 </div>
 </div>
-<div class="explainer-block" data-block="uebung/5" data-block-id="1a81d34e" data-block-type="text" data-block-order="13">
-<div class="block-text"><p><strong>Lea:</strong> Great, now we can find and count everything. But what if something changes? I&#39;ve moved to another
-class, you know.</p></div>
+<div class="explainer-block" data-block="uebung/5" data-block-id="f123512a" data-block-type="text" data-block-order="13">
+<div class="block-text"><p><strong>Lea:</strong> Great, now we can find and count everything. But what if something changes? If somebody changes
+class, for example?</p></div>
 </div>
 </section>
 <p class="explainer-feedback-invite" hidden><span>Found a mistake or have an idea for this app?</span> <button type="button" class="explainer-feedback-switch">Give feedback on “Storing and finding data: databases”</button></p>
@@ -251,7 +251,7 @@ class, you know.</p></div>
 <span class="explainer-feedback-local">Kept in this browser only</span>
 <button type="button" class="explainer-feedback-off">End</button>
 </div>
-<script type="application/json" class="explainer-feedback-data">{"storage":"informatik-datenbanken","app":"Storing and finding data: databases","root":"../../../en/","repository":"lernapps/informatik-datenbanken","revision":"cdb1669","page":{"title":"Sorting and counting","order":8}}</script>
+<script type="application/json" class="explainer-feedback-data">{"storage":"informatik-datenbanken","app":"Storing and finding data: databases","root":"../../../en/","repository":"lernapps/informatik-datenbanken","revision":"77a4850","page":{"title":"Sorting and counting","order":8}}</script>
 </aside>
 </template>
 <footer class="page-footer"><p>An explainer on lernapps.net · <a href="https://lernapps.net/imprint/">Imprint</a> · <a href="https://lernapps.net/privacy/">Privacy</a></p></footer>

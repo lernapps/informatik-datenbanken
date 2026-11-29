@@ -91,18 +91,18 @@ ausleihe.
 
 - Exercise `sql-uebung-2` (below)
 
-**Lea:** Great, now we can find and count everything. But what if something changes? I've moved to another
-class, you know.
+**Lea:** Great, now we can find and count everything. But what if something changes? If somebody changes
+class, for example?
 
 ### Exercise count-zeilen
 
 - Task: The table buch has 3000 records. The query SELECT COUNT(*) FROM buch; counts them. How many rows does its result table have?
 - Answer format: type a number
 - Solution: 1
-- Explanation: COUNT(*) sums up all rows into one number: the result table has one row, and it says 3000.
+- Explanation: COUNT(*) counts the rows and gives out one single number: the result table has one row, and it says 3000.
 - The app's hint: COUNT(*) does not give out books, but one single number.
 - Typical mistakes and what the app says:
-  - 3000: 3000 is the value in the result table. The table itself has only one row with this number.
+  - 3000: 3000 is the value in the result table. The result table has only one row with this number.
 - Link: [../?via=tutor#count-zeilen](../?via=tutor#count-zeilen)
 
 ### Exercise sortieren-vorhersagen
@@ -115,10 +115,10 @@ class, you know.
 
 ### Exercise ohne-order-by
 
-- Task: Without ORDER BY the rows of a query always come in the same order.
+- Task: Without ORDER BY it is guaranteed that the rows of a query always come in the same order.
 - Answer format: choose “true” or “false”
 - Solution: The statement is false.
-- Explanation: Without ORDER BY the database does not fix the order; it can change. If you need an order, write ORDER BY.
+- Explanation: Without ORDER BY no order is guaranteed. It often stays the same, but it can change, for example with large tables. If you need an order, write ORDER BY.
 - Link: [../?via=tutor#ohne-order-by](../?via=tutor#ohne-order-by)
 
 ### Exercise sql-uebung
@@ -147,5 +147,5 @@ class, you know.
 - Link to number n: `../?sql-uebung-2=n&via=tutor#sql-uebung-2`
 - Tasks by number, with solution:
   - No. 1: How many crime novels does the library have? Give the number of books with the genre Krimi. The tables: ausleihe (ausleihe\_id, leser\_id, buch\_id, zurueckgegeben); ausleihliste (nr, vorname, klasse, titel, autor); buch (buch\_id, titel, autor, genre, jahr, seiten); leser (leser\_id, vorname, klasse). → Solution: SELECT COUNT(\*) FROM buch WHERE genre = 'Krimi';
-  - No. 2: How many books are out on loan right now? In the table ausleihe (fields ausleihe\_id, leser\_id, buch\_id, zurueckgegeben = returned), count all loans that have not been returned yet. The tables: ausleihe (ausleihe\_id, leser\_id, buch\_id, zurueckgegeben); ausleihliste (nr, vorname, klasse, titel, autor); buch (buch\_id, titel, autor, genre, jahr, seiten); leser (leser\_id, vorname, klasse). → Solution: SELECT COUNT(\*) FROM ausleihe WHERE zurueckgegeben = false;
+  - No. 2: How many loans are still open? In the table ausleihe (fields ausleihe\_id, leser\_id, buch\_id, zurueckgegeben = returned), count all loans that have not been returned yet. The tables: ausleihe (ausleihe\_id, leser\_id, buch\_id, zurueckgegeben); ausleihliste (nr, vorname, klasse, titel, autor); buch (buch\_id, titel, autor, genre, jahr, seiten); leser (leser\_id, vorname, klasse). → Solution: SELECT COUNT(\*) FROM ausleihe WHERE zurueckgegeben = false;
   - No. 3: Tom is looking for short comics (Comic) for the break. How many comics have fewer than 50 pages (seiten)? The tables: ausleihe (ausleihe\_id, leser\_id, buch\_id, zurueckgegeben); ausleihliste (nr, vorname, klasse, titel, autor); buch (buch\_id, titel, autor, genre, jahr, seiten); leser (leser\_id, vorname, klasse). → Solution: SELECT COUNT(\*) FROM buch WHERE genre = 'Comic' AND seiten \&lt; 50;

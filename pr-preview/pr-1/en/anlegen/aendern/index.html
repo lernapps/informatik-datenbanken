@@ -11,7 +11,7 @@
     <meta name="lernapps-archetype" content="explainer" />
     <link rel="alternate" hreflang="de" href="../../../anlegen/aendern/" />
     <link rel="alternate" hreflang="en" href="../../../en/anlegen/aendern/" />
-    <script type="module" crossorigin src="../../../assets/islands-C4dc0AXx.js"></script>
+    <script type="module" crossorigin src="../../../assets/islands-CrYn6OtJ.js"></script>
     <meta name="robots" content="noindex" />
   </head>
   <body>
@@ -48,19 +48,19 @@
 </div>
 </div>
 
-<nav class="explainer-toc" aria-label="On this page"><p class="explainer-toc-title">On this page</p><ol><li><a href="#einstieg">Lea changes class</a></li><li><a href="#erklaerung">UPDATE and DELETE</a></li><li><a href="#beispiel">What does the statement hit?</a></li><li><a href="#uebung">Exercise</a></li></ol></nav>
+<nav class="explainer-toc" aria-label="On this page"><p class="explainer-toc-title">On this page</p><ol><li><a href="#einstieg">What if somebody changes class?</a></li><li><a href="#erklaerung">UPDATE and DELETE</a></li><li><a href="#beispiel">What does the statement hit?</a></li><li><a href="#uebung">Exercise</a></li></ol></nav>
 <section class="explainer-section">
-<h2 id="einstieg">Lea changes class</h2>
-<div class="explainer-block" data-block="einstieg/1" data-block-id="91fc4617" data-block-type="text" data-block-order="1">
-<div class="block-text"><p><strong>Lea:</strong> I&#39;m in 9c now. Is that in the database yet?</p>
-<p><strong>Jona:</strong> Not yet. I&#39;ll change your class.</p>
+<h2 id="einstieg">What if somebody changes class?</h2>
+<div class="explainer-block" data-block="einstieg/1" data-block-id="f45e36cc" data-block-type="text" data-block-order="1">
+<div class="block-text"><p><strong>Lea:</strong> Suppose I move to 9c. How do you change that in the database?</p>
+<p><strong>Jona:</strong> Let&#39;s try it with you. I&#39;ll change your class.</p>
 <p><strong>Ben:</strong> But be careful not to put everybody in 9c!</p></div>
 </div>
 <div class="explainer-block" data-block="einstieg/2" data-block-id="4e253fb1" data-block-type="text" data-block-order="2">
 <div class="block-text"><p>You can already create tables, enter <strong>records</strong> and search them with queries. On this page you change and
 delete records. For that you need WHERE, as in queries.</p></div>
 </div>
-<div class="explainer-block" data-block="einstieg/3" data-block-id="2b6692ab" data-block-type="matching" data-block-order="3">
+<div class="explainer-block" data-block="einstieg/3" data-block-id="894c5a56" data-block-type="matching" data-block-order="3">
 <div class="explainer-exercise explainer-question" id="anweisungen">
 <p class="explainer-exercise-label">Exercise</p>
 <div class="question" id="frage-anweisungen" data-id="anweisungen" data-type="matching">
@@ -78,16 +78,16 @@ delete records. For that you need WHERE, as in queries.</p></div>
 <div class="question-feedback-row"><div class="question-feedback" role="status"></div></div>
 <div class="question-reveal" hidden>
 <p><strong>Right answer:</strong> INSERT – enters new ones; UPDATE – changes values; DELETE – deletes them; SELECT – only reads</p>
-<p class="question-explanation">INSERT, UPDATE and DELETE change the table. SELECT only reads and gives back a result table.</p>
+<p class="question-explanation">INSERT, UPDATE and DELETE change the table. SELECT only reads and gives back a result table, a new table with the result.</p>
 </div>
 <p class="question-actions" hidden><button type="submit" class="question-check">Check</button></p>
 </form>
 </div>
 <details class="explainer-solution"><summary>Solution</summary>
 <p><strong>Right answer:</strong> INSERT – enters new ones; UPDATE – changes values; DELETE – deletes them; SELECT – only reads</p>
-<p class="question-explanation">INSERT, UPDATE and DELETE change the table. SELECT only reads and gives back a result table.</p>
+<p class="question-explanation">INSERT, UPDATE and DELETE change the table. SELECT only reads and gives back a result table, a new table with the result.</p>
 </details>
-<script type="application/json" class="explainer-exercise-data">{"kind":"question","lang":"en","question":{"id":"anweisungen","text":"What does each statement do with the records of a table?","explanation":"INSERT, UPDATE and DELETE change the table. SELECT only reads and gives back a result table.","links":[],"type":"matching","pairs":[{"left":"INSERT","right":"enters new ones"},{"left":"UPDATE","right":"changes values"},{"left":"DELETE","right":"deletes them"},{"left":"SELECT","right":"only reads"}]},"rendered":{}}</script>
+<script type="application/json" class="explainer-exercise-data">{"kind":"question","lang":"en","question":{"id":"anweisungen","text":"What does each statement do with the records of a table?","explanation":"INSERT, UPDATE and DELETE change the table. SELECT only reads and gives back a result table, a new table with the result.","links":[],"type":"matching","pairs":[{"left":"INSERT","right":"enters new ones"},{"left":"UPDATE","right":"changes values"},{"left":"DELETE","right":"deletes them"},{"left":"SELECT","right":"only reads"}]},"rendered":{}}</script>
 </div>
 </div>
 </section>
@@ -102,11 +102,11 @@ delete records. For that you need WHERE, as in queries.</p></div>
 <span class="hljs-keyword">WHERE</span> buch_id <span class="hljs-operator">=</span> <span class="hljs-number">8</span>;
 </code></pre><figcaption>Changing Lea's class (her leser_id is 7) and deleting book 8</figcaption></figure>
 </div>
-<div class="explainer-block" data-block="erklaerung/2" data-block-id="8b5e77b3" data-block-type="text" data-block-order="5">
+<div class="explainer-block" data-block="erklaerung/2" data-block-id="7bf6d866" data-block-type="text" data-block-order="5">
 <div class="block-text"><ul>
 <li><strong>UPDATE … SET</strong> changes a field. <strong>WHERE</strong> says in which records.</li>
 <li><strong>DELETE FROM</strong> deletes whole records. Here too, <strong>WHERE</strong> says which ones.</li>
-<li>With the <strong>primary key</strong> in WHERE you hit exactly one record.</li>
+<li>With the <strong>primary key</strong> in WHERE you hit exactly one record: its value appears only once.</li>
 </ul>
 <p><strong>Without WHERE</strong> it hits every record of the table. In a real database management system the change is
 then stored. Here every run starts again from the library as it was at the beginning, so you cannot break
@@ -124,13 +124,13 @@ books are deleted. On the next run they are back.</p></div>
 </section>
 <section class="explainer-section">
 <h2 id="beispiel">What does the statement hit?</h2>
-<div class="explainer-block" data-block="beispiel/1" data-block-id="e7c5f276" data-block-type="single-choice" data-block-order="7">
+<div class="explainer-block" data-block="beispiel/1" data-block-id="0bae4aff" data-block-type="single-choice" data-block-order="7">
 <div class="explainer-exercise explainer-question" id="update-ohne-where">
 <p class="explainer-exercise-label">Exercise</p>
 <div class="question" id="frage-update-ohne-where" data-id="update-ohne-where" data-type="single-choice">
 <form class="question-form" novalidate>
 <fieldset>
-<legend class="question-text">The table leser has 8 records. What does UPDATE leser SET klasse = '9c'; do without WHERE?</legend>
+<legend class="question-text">In the small library, the table leser has 8 records. What does UPDATE leser SET klasse = '9c'; do without WHERE?</legend>
 <label class="question-option"><input type="radio" name="frage-update-ohne-where" value="0"> <span>All 8 readers are in 9c afterwards.</span></label>
 <label class="question-option"><input type="radio" name="frage-update-ohne-where" value="1"> <span>Only Lea is in 9c afterwards.</span></label>
 <label class="question-option"><input type="radio" name="frage-update-ohne-where" value="2"> <span>The database reports an error because WHERE is missing.</span></label>
@@ -158,7 +158,7 @@ books are deleted. On the next run they are back.</p></div>
 </ul>
 <p class="question-explanation">UPDATE without WHERE changes every record. That is why UPDATE and DELETE almost always have a WHERE.</p>
 </details>
-<script type="application/json" class="explainer-exercise-data">{"kind":"question","lang":"en","question":{"id":"update-ohne-where","text":"The table leser has 8 records. What does UPDATE leser SET klasse = '9c'; do without WHERE?","explanation":"UPDATE without WHERE changes every record. That is why UPDATE and DELETE almost always have a WHERE.","links":[],"type":"single-choice","options":[{"text":"All 8 readers are in 9c afterwards.","correct":true,"info":"Without WHERE, SET applies to every record of the table."},{"text":"Only Lea is in 9c afterwards.","correct":false,"info":"The database does not know that Lea is meant. That must be in WHERE."},{"text":"The database reports an error because WHERE is missing.","correct":false,"info":"WHERE is allowed in UPDATE, but not required. Without WHERE the database reports no error."},{"text":"The database adds a new record with the class 9c.","correct":false,"info":"New records are entered with INSERT. UPDATE only changes existing ones."}]},"rendered":{}}</script>
+<script type="application/json" class="explainer-exercise-data">{"kind":"question","lang":"en","question":{"id":"update-ohne-where","text":"In the small library, the table leser has 8 records. What does UPDATE leser SET klasse = '9c'; do without WHERE?","explanation":"UPDATE without WHERE changes every record. That is why UPDATE and DELETE almost always have a WHERE.","links":[],"type":"single-choice","options":[{"text":"All 8 readers are in 9c afterwards.","correct":true,"info":"Without WHERE, SET applies to every record of the table."},{"text":"Only Lea is in 9c afterwards.","correct":false,"info":"The database does not know that Lea is meant. That must be in WHERE."},{"text":"The database reports an error because WHERE is missing.","correct":false,"info":"WHERE is allowed in UPDATE, but not required. Without WHERE the database reports no error."},{"text":"The database adds a new record with the class 9c.","correct":false,"info":"New records are entered with INSERT. UPDATE only changes existing ones."}]},"rendered":{}}</script>
 </div>
 </div>
 <div class="explainer-block" data-block="beispiel/2" data-block-id="8ebec6c2" data-block-type="true-false" data-block-order="8">
@@ -193,16 +193,16 @@ books are deleted. On the next run they are back.</p></div>
 <div class="block-text"><p>Write the change and then a query that shows the result, both in one field. To check it, both also run on a
 library that you do not see.</p></div>
 </div>
-<div class="explainer-block" data-block="uebung/2" data-block-id="124d85a4" data-block-type="vue-component" data-block-order="10">
+<div class="explainer-block" data-block="uebung/2" data-block-id="f59ed168" data-block-type="vue-component" data-block-order="10">
 <div class="explainer-component" id="sql-uebung" data-component="SqlUebung" data-exercise data-seeds="[1,2,3]" data-checked data-lang>
 <p class="explainer-exercise-label">Exercise</p>
 <p class="explainer-task-controls" hidden><span class="explainer-task-number" tabindex="-1" data-template="Task no. {n}">Task no. 1</span> <button type="button" class="explainer-new-task" title="New task"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg><span class="explainer-new-task-text">New task</span></button></p>
-<form class="explainer-component-form" novalidate><div class="explainer-island" hidden><div class="sql-uebung"><p>Lea (leser_id 7) moves to 9c. Change her class (klasse). Then show vorname and klasse of all readers.</p><div class="explainer-sql" data-runs="0"><details class="explainer-sql-tables"><summary>Tables</summary><ul><li><code>ausleihe</code> (ausleihe_id, leser_id, buch_id, zurueckgegeben)</li><li><code>ausleihliste</code> (nr, vorname, klasse, titel, autor)</li><li><code>buch</code> (buch_id, titel, autor, genre, jahr, seiten)</li><li><code>leser</code> (leser_id, vorname, klasse)</li></ul></details><label for="sql-u7aemu-0-sql">Your SQL query</label><textarea id="sql-u7aemu-0-sql" class="explainer-sql-input" rows="4" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="sql-u7aemu-0-note"></textarea><p id="sql-u7aemu-0-note" class="explainer-sql-note">Ctrl+Enter runs the query too. The first run loads the database, about 8 MB.</p><button type="button" class="explainer-sql-run">Run</button><p class="explainer-sql-status" role="status"></p></div></div></div><p class="question-actions" hidden><button type="submit" class="question-check">Check</button> <button type="button" class="question-solve" hidden>Solution</button></p></form>
-<div class="explainer-nojs"><div class="explainer-described"><p class="explainer-task-number">Task no. 1</p><div class="explainer-task"><p>Lea (leser_id 7) moves to 9c. Change her class (klasse). Then show vorname and klasse of all readers. The tables: ausleihe (ausleihe_id, leser_id, buch_id, zurueckgegeben); ausleihliste (nr, vorname, klasse, titel, autor); buch (buch_id, titel, autor, genre, jahr, seiten); leser (leser_id, vorname, klasse).</p></div><details class="explainer-solution"><summary>Solution</summary><p>UPDATE leser SET klasse = &#39;9c&#39; WHERE leser_id = 7; SELECT vorname, klasse FROM leser;</p></details></div></div>
+<form class="explainer-component-form" novalidate><div class="explainer-island" hidden><div class="sql-uebung"><p>Suppose Lea (leser_id 7) moves to 9c. Change her class (klasse). Then show vorname and klasse of all readers.</p><div class="explainer-sql" data-runs="0"><details class="explainer-sql-tables"><summary>Tables</summary><ul><li><code>ausleihe</code> (ausleihe_id, leser_id, buch_id, zurueckgegeben)</li><li><code>ausleihliste</code> (nr, vorname, klasse, titel, autor)</li><li><code>buch</code> (buch_id, titel, autor, genre, jahr, seiten)</li><li><code>leser</code> (leser_id, vorname, klasse)</li></ul></details><label for="sql-u7aemu-0-sql">Your SQL query</label><textarea id="sql-u7aemu-0-sql" class="explainer-sql-input" rows="4" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="sql-u7aemu-0-note"></textarea><p id="sql-u7aemu-0-note" class="explainer-sql-note">Ctrl+Enter runs the query too. The first run loads the database, about 8 MB.</p><button type="button" class="explainer-sql-run">Run</button><p class="explainer-sql-status" role="status"></p></div></div></div><p class="question-actions" hidden><button type="submit" class="question-check">Check</button> <button type="button" class="question-solve" hidden>Solution</button></p></form>
+<div class="explainer-nojs"><div class="explainer-described"><p class="explainer-task-number">Task no. 1</p><div class="explainer-task"><p>Suppose Lea (leser_id 7) moves to 9c. Change her class (klasse). Then show vorname and klasse of all readers. The tables: ausleihe (ausleihe_id, leser_id, buch_id, zurueckgegeben); ausleihliste (nr, vorname, klasse, titel, autor); buch (buch_id, titel, autor, genre, jahr, seiten); leser (leser_id, vorname, klasse).</p></div><details class="explainer-solution"><summary>Solution</summary><p>UPDATE leser SET klasse = &#39;9c&#39; WHERE leser_id = 7; SELECT vorname, klasse FROM leser;</p></details></div></div>
 <p class="question-feedback" data-right="Right!" data-wrong="That's not right." data-incomplete="First write a query and run it with “Run”."></p>
 <div class="explainer-component-solution" hidden tabindex="-1"><p class="explainer-component-solution-label">Solution</p><div class="explainer-component-solution-text"></div></div>
 <template class="explainer-component-solutions"><div data-number="1"><p>UPDATE leser SET klasse = &#39;9c&#39; WHERE leser_id = 7; SELECT vorname, klasse FROM leser;</p></div><div data-number="2"><p>UPDATE buch SET genre = &#39;SciFi&#39; WHERE genre = &#39;Science-Fiction&#39;; SELECT titel, genre FROM buch WHERE genre = &#39;SciFi&#39;;</p></div><div data-number="3"><p>DELETE FROM buch WHERE genre = &#39;Comic&#39;; SELECT COUNT(*) FROM buch;</p></div></template>
-<script type="application/json" class="explainer-component-props">{"database":"bibliothek","hidden":"bibliothek-verdeckt","tasks":[{"task":"Lea (leser_id 7) moves to 9c. Change her class (klasse). Then show vorname and klasse of all readers.","solution":"UPDATE leser SET klasse = '9c' WHERE leser_id = 7; SELECT vorname, klasse FROM leser;","mistakes":[{"sql":"UPDATE leser SET klasse = '9c'; SELECT vorname, klasse FROM leser;","message":"Now everybody is in 9c: without WHERE, UPDATE changes every record. Say with WHERE which one is meant."},{"sql":"SELECT vorname, klasse FROM leser;","message":"The query shows the table, but Lea is still in 9b. First change her class with UPDATE."}]},{"task":"From now on the library calls the genre Science-Fiction SciFi. Change it for all books. Then show the title and genre of all books with the genre SciFi.","solution":"UPDATE buch SET genre = 'SciFi' WHERE genre = 'Science-Fiction'; SELECT titel, genre FROM buch WHERE genre = 'SciFi';","mistakes":[{"sql":"UPDATE buch SET genre = 'SciFi'; SELECT titel, genre FROM buch WHERE genre = 'SciFi';","message":"Now every book is SciFi: without WHERE, UPDATE changes all records. Change only those with the genre Science-Fiction."}]},{"task":"All comics (Comic) are taken out. Delete all books with the genre Comic. Then show how many books are left.","solution":"DELETE FROM buch WHERE genre = 'Comic'; SELECT COUNT(*) FROM buch;","mistakes":[{"sql":"DELETE FROM buch; SELECT COUNT(*) FROM buch;","message":"No book is left: without WHERE, DELETE deletes all records. Delete only the comics."},{"sql":"DELETE FROM buch WHERE genre \u003c> 'Comic'; SELECT COUNT(*) FROM buch;","message":"You deleted all books except the comics. The comics are the ones to delete: genre = 'Comic'."}]}]}</script>
+<script type="application/json" class="explainer-component-props">{"database":"bibliothek","hidden":"bibliothek-verdeckt","tasks":[{"task":"Suppose Lea (leser_id 7) moves to 9c. Change her class (klasse). Then show vorname and klasse of all readers.","solution":"UPDATE leser SET klasse = '9c' WHERE leser_id = 7; SELECT vorname, klasse FROM leser;","mistakes":[{"sql":"UPDATE leser SET klasse = '9c'; SELECT vorname, klasse FROM leser;","message":"Now everybody is in 9c: without WHERE, UPDATE changes every record. Say with WHERE which one is meant."},{"sql":"SELECT vorname, klasse FROM leser;","message":"The query shows the table, but Lea is still in 9b. First change her class with UPDATE."}]},{"task":"From now on the library calls the genre Science-Fiction SciFi. Change it for all books. Then show the title and genre of all books with the genre SciFi.","solution":"UPDATE buch SET genre = 'SciFi' WHERE genre = 'Science-Fiction'; SELECT titel, genre FROM buch WHERE genre = 'SciFi';","mistakes":[{"sql":"UPDATE buch SET genre = 'SciFi'; SELECT titel, genre FROM buch WHERE genre = 'SciFi';","message":"Now every book is SciFi: without WHERE, UPDATE changes all records. Change only those with the genre Science-Fiction."}]},{"task":"All comics (Comic) are taken out. Delete all books with the genre Comic. Then show how many books are left.","solution":"DELETE FROM buch WHERE genre = 'Comic'; SELECT COUNT(*) FROM buch;","mistakes":[{"sql":"DELETE FROM buch; SELECT COUNT(*) FROM buch;","message":"No book is left: without WHERE, DELETE deletes all records. Delete only the comics."},{"sql":"DELETE FROM buch WHERE genre \u003c> 'Comic'; SELECT COUNT(*) FROM buch;","message":"You deleted all books except the comics. The comics are the ones to delete: genre = 'Comic'."}]}]}</script>
 </div>
 </div>
 <div class="explainer-block" data-block="uebung/3" data-block-id="66e2ee42" data-block-type="text" data-block-order="11">
@@ -252,7 +252,7 @@ now?</p>
 <span class="explainer-feedback-local">Kept in this browser only</span>
 <button type="button" class="explainer-feedback-off">End</button>
 </div>
-<script type="application/json" class="explainer-feedback-data">{"storage":"informatik-datenbanken","app":"Storing and finding data: databases","root":"../../../en/","repository":"lernapps/informatik-datenbanken","revision":"cdb1669","page":{"title":"Changing and deleting records","order":9}}</script>
+<script type="application/json" class="explainer-feedback-data">{"storage":"informatik-datenbanken","app":"Storing and finding data: databases","root":"../../../en/","repository":"lernapps/informatik-datenbanken","revision":"77a4850","page":{"title":"Changing and deleting records","order":9}}</script>
 </aside>
 </template>
 <footer class="page-footer"><p>An explainer on lernapps.net · <a href="https://lernapps.net/imprint/">Imprint</a> · <a href="https://lernapps.net/privacy/">Privacy</a></p></footer>

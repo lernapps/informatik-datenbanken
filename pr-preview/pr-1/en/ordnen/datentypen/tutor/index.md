@@ -49,9 +49,14 @@ On the next page every attribute gets a data type. For that you need **data type
 data types integer, decimal number, text and Boolean, and choose the right data type for a piece of
 information.
 
-A **data type** fixes what kind of value a field may hold. In this app each type has a sign and a colour:
+A **data type** fixes what kind of value a piece of information may have. In this app each type has a sign and a colour:
 
-Interactive: Four examples with their data type: seiten 212 is an integer (#), preis 12.95 a decimal number (#.#), titel Torjäger text (Abc), ausgeliehen true a Boolean (✓/✗).
+Four pieces of information about a book with their data type, its sign and its colour:
+- Information | Data type | Sign
+- seiten (pages): 212 | integer | sign #, blue
+- preis (price): 12.95 | decimal number | sign #.#, blue
+- titel (title): Torjäger | text | sign Abc, violet
+- ausgeliehen (on loan): true | Boolean | sign ✓/✗, green
 
 You can calculate with numbers and compare them by size. In computing you write a decimal number with a
 point: 12.95. A Boolean is only true or false.

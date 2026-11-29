@@ -58,7 +58,7 @@ speichern kann: mit einem **Datenmodell**.
 
 - **Objekt**: Ein einzelnes Ding der Wirklichkeit, zum Beispiel das Buch „Die Spur im Nebel“ im Regal.
 
-- **Objekttyp**: Der Bauplan für gleichartige Objekte, zum Beispiel Buch. Man sagt auch Entitätstyp oder Klasse.
+- **Objekttyp**: Der Sammelbegriff für gleichartige Objekte, zum Beispiel Buch. Man sagt auch Entitätstyp oder Klasse.
 
 - **Attribut**: Eine Eigenschaft, die alle Objekte eines Objekttyps haben, zum Beispiel titel.
 
@@ -92,7 +92,7 @@ einen Wert. „Krimi“ ist darum kein Attribut, sondern ein Wert des Attributs 
 
 - Aufgabe `fehler-im-modell` (unten)
 
-**Frau Berg:** Euer Modell steht. Jetzt machen wir daraus Tabellen, die eine Datenbank speichern kann.
+**Frau Berg:** Euer Modell steht. Bald machen wir daraus Tabellen. Dafür braucht jedes Attribut zuerst einen Datentyp.
 
 ### Aufgabe was-ist-gleich
 
@@ -101,7 +101,7 @@ einen Wert. „Krimi“ ist darum kein Attribut, sondern ein Wert des Attributs 
 - Antworten zur Wahl (✓ richtig, ✗ falsch, mit der Meldung der App):
   - ✓ Die Art der Angaben, aber nicht die Inhalte – Genau: Beide haben einen Titel, einen Autor, ein Genre, ein Jahr und eine Seitenzahl. Was dort steht, ist verschieden.
   - ✗ Die Inhalte, aber nicht die Art der Angaben – Die Inhalte sind verschieden: anderer Titel, anderes Jahr. Gleich ist, welche Angaben es gibt.
-  - ✗ Gar nichts, es sind verschiedene Bücher – Es sind verschiedene Bücher, aber beide Karten haben dieselben Felder.
+  - ✗ Gar nichts, es sind verschiedene Bücher – Es sind verschiedene Bücher, aber beide Karten haben dieselben Angaben.
 - Lösung: Die Art der Angaben, aber nicht die Inhalte
 - Erklärung: Alle Bücher werden mit denselben Angaben beschrieben. Das ist die Idee hinter einem Datenmodell.
 - Link: [../?via=tutor#was-ist-gleich](../?via=tutor#was-ist-gleich)
@@ -111,7 +111,7 @@ einen Wert. „Krimi“ ist darum kein Attribut, sondern ein Wert des Attributs 
 - Aufgabe: Ordne jedem Beispiel aus der Bibliothek den passenden Begriff zu.
 - Antwortformat: jedem Eintrag links den passenden rechts zuordnen
 - Lösung: Buch – Objekttyp; das Buch „Torjäger“ im Regal – Objekt; seiten – Attribut; 180 – Attributwert
-- Erklärung: Buch ist der Bauplan, „Torjäger“ ein einzelnes Buch. seiten ist eine Eigenschaft jedes Buchs, 180 ihr Wert bei „Torjäger“.
+- Erklärung: Buch ist der Objekttyp, „Torjäger“ ein einzelnes Buch. seiten ist eine Eigenschaft jedes Buchs, 180 ihr Wert bei „Torjäger“.
 - Link: [../?via=tutor#begriffe-zuordnen](../?via=tutor#begriffe-zuordnen)
 
 ### Aufgabe wert-und-attribut
@@ -141,7 +141,7 @@ einen Wert. „Krimi“ ist darum kein Attribut, sondern ein Wert des Attributs 
 - Antwortformat: eine Antwort wählen
 - Antworten zur Wahl (✓ richtig, ✗ falsch, mit der Meldung der App):
   - ✓ Krimi ist ein Wert, kein Attribut. – Genau: Krimi ist ein Wert des Attributs genre. Richtig wäre das Attribut genre.
-  - ✗ Der Name muss Bücher heißen. – Ein Objekttyp heißt im Singular: Buch. Der Kasten steht für jedes einzelne Buch.
+  - ✗ Der Name muss Bücher heißen. – Ein Objekttyp heißt im Singular: Buch. Der Kasten steht für alle Bücher.
   - ✗ seiten ist ein Wert, kein Attribut. – seiten ist eine Eigenschaft jedes Buchs, also ein Attribut. Ein Wert wäre zum Beispiel 212.
 - Lösung: Krimi ist ein Wert, kein Attribut.
 - Erklärung: In einen Kasten gehören nur Attribute. Werte wie Krimi kommen später in die Tabelle.

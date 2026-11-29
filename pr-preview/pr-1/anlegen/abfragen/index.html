@@ -11,7 +11,7 @@
     <meta name="lernapps-archetype" content="explainer" />
     <link rel="alternate" hreflang="de" href="../../anlegen/abfragen/" />
     <link rel="alternate" hreflang="en" href="../../en/anlegen/abfragen/" />
-    <script type="module" crossorigin src="../../assets/islands-C4dc0AXx.js"></script>
+    <script type="module" crossorigin src="../../assets/islands-CrYn6OtJ.js"></script>
     <meta name="robots" content="noindex" />
   </head>
   <body>
@@ -56,8 +56,8 @@
 <p><strong>Jona:</strong> In der Tabelle buch stehen alle Bücher. Ich frage die Datenbank.</p>
 <p><strong>Mia:</strong> Aber bitte nur die Krimis. Und nur die Titel, sonst wird es zu viel.</p></div>
 </div>
-<div class="explainer-block" data-block="einstieg/2" data-block-id="10f9d987" data-block-type="text" data-block-order="2">
-<div class="block-text"><p>Die Bibliothek hat ihre Bücher jetzt in einer <strong>Datenbank</strong>: in Tabellen, die ein Datenbanksystem
+<div class="explainer-block" data-block="einstieg/2" data-block-id="39fb4d3b" data-block-type="text" data-block-order="2">
+<div class="block-text"><p>Inzwischen stehen alle Bücher der Bibliothek in einer <strong>Datenbank</strong>: in Tabellen, die ein Datenbanksystem
 verwaltet. Jede Zeile ist ein <strong>Datensatz</strong>, also ein Buch. Jede Spalte ist ein <strong>Datenfeld</strong>. Auf dieser
 Seite holst du mit einer <strong>Abfrage</strong> genau die Datensätze und Datenfelder heraus, die du brauchst.</p></div>
 </div>
@@ -119,10 +119,13 @@ sie wahr ist.</li>
 </ul>
 <p>Text steht in einfachen Anführungszeichen: <strong>&#39;Krimi&#39;</strong>. Am Ende steht ein Semikolon. Es schließt die Abfrage ab.</p></div>
 </div>
-<div class="explainer-block" data-block="erklaerung/3" data-block-id="c6a8c9d4" data-block-type="definition" data-block-order="7">
+<div class="explainer-block" data-block="erklaerung/3" data-block-id="b577b4cb" data-block-type="definition" data-block-order="7">
+<dl class="explainer-definition"><dt><dfn id="begriff-abfrage"><a href="../../glossar/#abfrage">Abfrage</a></dfn></dt><dd><p>Eine Anweisung an die Datenbank, die bestimmte Daten heraussucht, zum Beispiel mit SELECT.</p></dd></dl>
+</div>
+<div class="explainer-block" data-block="erklaerung/4" data-block-id="c6a8c9d4" data-block-type="definition" data-block-order="8">
 <dl class="explainer-definition"><dt><dfn id="begriff-ergebnistabelle"><a href="../../glossar/#ergebnistabelle">Ergebnistabelle</a></dfn></dt><dd><p>Die Tabelle, die eine Abfrage zurückgibt. Sie ändert die Tabellen der Datenbank nicht.</p></dd></dl>
 </div>
-<div class="explainer-block" data-block="erklaerung/4" data-block-id="872030c3" data-block-type="vue-component" data-block-order="8">
+<div class="explainer-block" data-block="erklaerung/5" data-block-id="872030c3" data-block-type="vue-component" data-block-order="9">
 <div class="explainer-component" data-component="SqlFeld" data-lang>
 <div class="explainer-island" hidden><div class="sql-feld" data-v-978f13e4><p class="sql-feld-hinweis" data-v-978f13e4>Führe Jonas Abfrage aus: Sie findet alle 3 Krimis der 12 Bücher. Ändere dann &#39;Krimi&#39; in &#39;Fantasy&#39; und führe sie noch einmal aus.</p><div class="explainer-sql" data-runs="0" data-v-978f13e4><details class="explainer-sql-tables"><summary>Tabellen</summary><ul><li><code>ausleihe</code> (ausleihe_id, leser_id, buch_id, zurueckgegeben)</li><li><code>ausleihliste</code> (nr, vorname, klasse, titel, autor)</li><li><code>buch</code> (buch_id, titel, autor, genre, jahr, seiten)</li><li><code>leser</code> (leser_id, vorname, klasse)</li></ul></details><label for="sql-85hami-0-sql">Deine SQL-Abfrage</label><textarea id="sql-85hami-0-sql" class="explainer-sql-input" rows="4" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="sql-85hami-0-note">SELECT titel
 FROM buch
@@ -135,35 +138,35 @@ Ihre Ergebnistabelle hat 3 Zeilen: Die Spur im Nebel, Der Schatten am Kanal, Das
 </section>
 <section class="explainer-section">
 <h2 id="beispiel">Mehrere Bedingungen</h2>
-<div class="explainer-block" data-block="beispiel/1" data-block-id="56826cf5" data-block-type="text" data-block-order="9">
+<div class="explainer-block" data-block="beispiel/1" data-block-id="56826cf5" data-block-type="text" data-block-order="10">
 <div class="block-text"><p><strong>Tom:</strong> Ich will was Dickes. Fantasy oder Abenteuer, aber über 300 Seiten.</p>
 <p><strong>Jona:</strong> Dann brauche ich AND und OR. Und Klammern!</p></div>
 </div>
-<div class="explainer-block" data-block="beispiel/2" data-block-id="3678acd7" data-block-type="code" data-block-order="10">
+<div class="explainer-block" data-block="beispiel/2" data-block-id="3678acd7" data-block-type="code" data-block-order="11">
 <figure class="block-code"><pre role="region" aria-label="Code in sql" tabindex="0"><code class="hljs language-sql"><span class="hljs-keyword">SELECT</span> titel, seiten
 <span class="hljs-keyword">FROM</span> buch
 <span class="hljs-keyword">WHERE</span> seiten <span class="hljs-operator">&gt;</span> <span class="hljs-number">300</span>
   <span class="hljs-keyword">AND</span> (genre <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;Fantasy&#x27;</span> <span class="hljs-keyword">OR</span> genre <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;Abenteuer&#x27;</span>);
 </code></pre><figcaption>Jonas Abfrage für Tom, mit Klammern um den Teil mit OR</figcaption></figure>
 </div>
-<div class="explainer-block" data-block="beispiel/3" data-block-id="3336caf0" data-block-type="text" data-block-order="11">
+<div class="explainer-block" data-block="beispiel/3" data-block-id="3336caf0" data-block-type="text" data-block-order="12">
 <div class="block-text"><p>Die Klammern fassen die beiden Teile mit OR zusammen. Ohne Klammern gehört AND enger zusammen als OR. Die
 Datenbank läse dann (seiten &gt; 300 AND genre = &#39;Fantasy&#39;) OR genre = &#39;Abenteuer&#39;, und auch dünne
 Abenteuer-Bücher kämen ins Ergebnis. <strong>NOT</strong> dreht eine Bedingung um: <strong>NOT genre = &#39;Comic&#39;</strong> findet alle Bücher außer den Comics.</p>
 <p>Mit <strong>LIKE</strong> suchst du einen Teil eines Textes. Das Zeichen % steht für beliebig viele Zeichen, auch für gar keins:
 <strong>titel LIKE &#39;Die%&#39;</strong> findet jeden Titel, der mit „Die“ anfängt.</p></div>
 </div>
-<div class="explainer-block" data-block="beispiel/4" data-block-id="b1169885" data-block-type="note" data-block-order="12">
+<div class="explainer-block" data-block="beispiel/4" data-block-id="b1169885" data-block-type="note" data-block-order="13">
 <div class="explainer-box explainer-note">
 <h3 class="explainer-box-title">Merke</h3>
-<div class="explainer-block" data-block="beispiel/4/1" data-block-id="c18d6dfe" data-block-type="text" data-block-order="13">
+<div class="explainer-block" data-block="beispiel/4/1" data-block-id="c18d6dfe" data-block-type="text" data-block-order="14">
 <div class="block-text"><p>Jede Bedingung braucht ihren eigenen Vergleich: <strong>genre = &#39;Krimi&#39; OR genre = &#39;Comic&#39;</strong>, nicht
 <strong>genre = &#39;Krimi&#39; OR &#39;Comic&#39;</strong>. Text in doppelten Anführungszeichen hält die Datenbank für den Namen
 einer Spalte.</p></div>
 </div>
 </div>
 </div>
-<div class="explainer-block" data-block="beispiel/5" data-block-id="06fc7a72" data-block-type="number" data-block-order="14">
+<div class="explainer-block" data-block="beispiel/5" data-block-id="06fc7a72" data-block-type="number" data-block-order="15">
 <div class="explainer-exercise explainer-question" id="oder-zaehlen">
 <p class="explainer-exercise-label">Aufgabe</p>
 <div class="question" id="frage-oder-zaehlen" data-id="oder-zaehlen" data-type="number">
@@ -195,7 +198,7 @@ einer Spalte.</p></div>
 </section>
 <section class="explainer-section">
 <h2 id="uebung">Übung</h2>
-<div class="explainer-block" data-block="uebung/1" data-block-id="f2d67a77" data-block-type="matching" data-block-order="15">
+<div class="explainer-block" data-block="uebung/1" data-block-id="f2d67a77" data-block-type="matching" data-block-order="16">
 <div class="explainer-exercise explainer-question" id="teile-der-abfrage">
 <p class="explainer-exercise-label">Aufgabe</p>
 <div class="question" id="frage-teile-der-abfrage" data-id="teile-der-abfrage" data-type="matching">
@@ -224,10 +227,10 @@ einer Spalte.</p></div>
 <script type="application/json" class="explainer-exercise-data">{"kind":"question","lang":"de","question":{"id":"teile-der-abfrage","text":"Was legt jeder Teil einer Abfrage fest?","explanation":"SELECT wählt die Spalten, FROM die Tabelle, WHERE die Zeilen: mit einer Bedingung für jede Zeile.","links":[],"type":"matching","pairs":[{"left":"SELECT","right":"welche Spalten"},{"left":"FROM","right":"welche Tabelle"},{"left":"WHERE","right":"welche Zeilen"}]},"rendered":{}}</script>
 </div>
 </div>
-<div class="explainer-block" data-block="uebung/2" data-block-id="ec5e6aef" data-block-type="text" data-block-order="16">
+<div class="explainer-block" data-block="uebung/2" data-block-id="ec5e6aef" data-block-type="text" data-block-order="17">
 <div class="block-text"><p>Zum Prüfen läuft deine Abfrage auch auf Büchern, die du nicht siehst. Sie muss für alle Bücher stimmen.</p></div>
 </div>
-<div class="explainer-block" data-block="uebung/3" data-block-id="08551665" data-block-type="vue-component" data-block-order="17">
+<div class="explainer-block" data-block="uebung/3" data-block-id="88189476" data-block-type="vue-component" data-block-order="18">
 <div class="explainer-component" id="sql-uebung" data-component="SqlUebung" data-exercise data-seeds="[1,2,3,4,5]" data-checked data-lang>
 <p class="explainer-exercise-label">Aufgabe</p>
 <p class="explainer-task-controls" hidden><span class="explainer-task-number" tabindex="-1" data-template="Aufgabe Nr. {n}">Aufgabe Nr. 1</span> <button type="button" class="explainer-new-task" title="Neue Aufgabe"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg><span class="explainer-new-task-text">Neue Aufgabe</span></button></p>
@@ -236,14 +239,14 @@ einer Spalte.</p></div>
 <p class="question-feedback" data-right="Richtig!" data-wrong="Leider nicht richtig." data-incomplete="Schreibe zuerst eine Abfrage und führe sie mit „Ausführen“ aus."></p>
 <div class="explainer-component-solution" hidden tabindex="-1"><p class="explainer-component-solution-label">Lösung</p><div class="explainer-component-solution-text"></div></div>
 <template class="explainer-component-solutions"><div data-number="1"><p>SELECT titel FROM buch WHERE genre = &#39;Krimi&#39;;</p></div><div data-number="2"><p>SELECT titel, jahr FROM buch WHERE jahr &gt; 2019;</p></div><div data-number="3"><p>SELECT titel FROM buch WHERE jahr &gt;= 2020 AND (genre = &#39;Sachbuch&#39; OR genre = &#39;Comic&#39;);</p></div><div data-number="4"><p>SELECT titel, autor FROM buch WHERE titel LIKE &#39;%Spur%&#39;;</p></div><div data-number="5"><p>SELECT titel FROM buch WHERE NOT genre = &#39;Krimi&#39; AND seiten &lt; 200;</p></div></template>
-<script type="application/json" class="explainer-component-props">{"database":"bibliothek","hidden":"bibliothek-verdeckt","tasks":[{"task":"Lea will alle Krimis. Gib die Titel aller Bücher mit dem genre Krimi aus.","solution":"SELECT titel FROM buch WHERE genre = 'Krimi';","mistakes":[{"sql":"SELECT * FROM buch WHERE genre = 'Krimi';","message":"Die Zeilen stimmen, aber du zeigst alle Spalten. Schreibe hinter SELECT nur das Datenfeld, das Lea braucht."},{"sql":"SELECT titel FROM buch WHERE genre = 'krimi';","message":"Bei Text zählt die Groß- und Kleinschreibung: In der Tabelle steht Krimi mit großem K."}]},{"task":"Mia sucht neue Bücher. Gib Titel und Jahr aller Bücher aus, die nach 2019 erschienen sind.","solution":"SELECT titel, jahr FROM buch WHERE jahr > 2019;","mistakes":[{"sql":"SELECT titel, jahr FROM buch WHERE jahr >= 2019;","message":"Mit >= kommen auch die Bücher von 2019 dazu. „Nach 2019“ heißt: größer als 2019."},{"sql":"SELECT titel FROM buch WHERE jahr > 2019;","message":"Die Zeilen stimmen. Gesucht sind aber zwei Spalten: titel und jahr, durch ein Komma getrennt."},{"sql":"SELECT jahr, titel FROM buch WHERE jahr > 2019;","message":"Die richtigen Spalten, aber in anderer Reihenfolge. Nenne sie so, wie die Aufgabe sie nennt: erst titel, dann jahr."}]},{"task":"Selin sucht neue Sachbücher und Comics. Gib die Titel aller Bücher mit dem genre Sachbuch oder Comic aus, die 2020 oder später erschienen sind.","solution":"SELECT titel FROM buch WHERE jahr >= 2020 AND (genre = 'Sachbuch' OR genre = 'Comic');","mistakes":[{"sql":"SELECT titel FROM buch WHERE jahr >= 2020 AND genre = 'Sachbuch' OR genre = 'Comic';","message":"Ohne Klammern gehört AND enger zusammen als OR. So kommen auch alte Comics dazu. Setze Klammern um den Teil mit OR."},{"sql":"SELECT titel FROM buch WHERE genre = 'Sachbuch' OR genre = 'Comic' AND jahr >= 2020;","message":"Hier gilt jahr >= 2020 nur für Comics, denn AND gehört enger zusammen als OR. So kommen auch alte Sachbücher dazu. Setze Klammern um den Teil mit OR."},{"sql":"SELECT titel FROM buch WHERE jahr > 2020 AND (genre = 'Sachbuch' OR genre = 'Comic');","message":"„2020 oder später“ schließt 2020 ein. Mit > fehlen die Bücher von 2020."},{"sql":"SELECT titel FROM buch WHERE jahr >= 2020 AND genre = 'Sachbuch' AND genre = 'Comic';","message":"Kein Buch ist zugleich Sachbuch und Comic. Für „das eine oder das andere“ brauchst du OR."}]},{"task":"Selin erinnert sich nur an das Wort „Spur“ im Titel. Gib Titel und Autor (autor) aller Bücher aus, in deren Titel „Spur“ vorkommt.","solution":"SELECT titel, autor FROM buch WHERE titel LIKE '%Spur%';","mistakes":[{"sql":"SELECT titel, autor FROM buch WHERE titel = 'Spur';","message":"Deine Abfrage findet kein Buch. Ohne % muss der ganze Titel genau „Spur“ heißen. Prüfe auch die Groß- und Kleinschreibung."},{"sql":"SELECT titel, autor FROM buch WHERE titel LIKE 'Spur%';","message":"'Spur%' findet nur Titel, die mit Spur anfangen. Das Wort kann auch in der Mitte stehen. Was muss vor Spur stehen dürfen?"},{"sql":"SELECT autor, titel FROM buch WHERE titel LIKE '%Spur%';","message":"Die richtigen Spalten, aber in anderer Reihenfolge. Nenne sie so, wie die Aufgabe sie nennt: erst titel, dann autor."}]},{"task":"Ali will etwas Kurzes, aber keinen Krimi. Gib die Titel aller Bücher mit weniger als 200 Seiten aus, die keine Krimis sind.","solution":"SELECT titel FROM buch WHERE NOT genre = 'Krimi' AND seiten \u003c 200;","mistakes":[{"sql":"SELECT titel FROM buch WHERE genre = 'Krimi' AND seiten \u003c 200;","message":"Das sind die kurzen Krimis. Ali will gerade keine Krimis: Setze NOT direkt vor genre = 'Krimi'."},{"sql":"SELECT titel FROM buch WHERE NOT genre = 'Krimi' AND seiten \u003c= 200;","message":"„Weniger als 200“ heißt \u003c 200. Mit \u003c= zählt ein Buch mit genau 200 Seiten mit."}]}]}</script>
+<script type="application/json" class="explainer-component-props">{"database":"bibliothek","hidden":"bibliothek-verdeckt","tasks":[{"task":"Lea will alle Krimis. Gib die Titel aller Bücher mit dem genre Krimi aus.","solution":"SELECT titel FROM buch WHERE genre = 'Krimi';","mistakes":[{"sql":"SELECT * FROM buch WHERE genre = 'Krimi';","message":"Die Zeilen stimmen, aber du zeigst alle Spalten. Schreibe hinter SELECT nur das Datenfeld, das Lea braucht."},{"sql":"SELECT titel FROM buch WHERE genre = 'krimi';","message":"Bei Text zählt die Groß- und Kleinschreibung: In der Tabelle steht Krimi mit großem K."}]},{"task":"Mia sucht neue Bücher. Gib Titel und Jahr aller Bücher aus, die nach 2019 erschienen sind.","solution":"SELECT titel, jahr FROM buch WHERE jahr > 2019;","mistakes":[{"sql":"SELECT titel, jahr FROM buch WHERE jahr >= 2019;","message":"Mit >= kommen auch die Bücher von 2019 dazu. „Nach 2019“ heißt: größer als 2019."},{"sql":"SELECT titel FROM buch WHERE jahr > 2019;","message":"Die Zeilen stimmen. Gesucht sind aber zwei Spalten: titel und jahr, durch ein Komma getrennt."},{"sql":"SELECT jahr, titel FROM buch WHERE jahr > 2019;","message":"Die richtigen Spalten, aber in anderer Reihenfolge. Nenne sie so, wie die Aufgabe sie nennt: erst titel, dann jahr."}]},{"task":"Selin sucht neue Sachbücher und Comics. Gib die Titel aller Bücher mit dem genre Sachbuch oder Comic aus, die 2020 oder später erschienen sind.","solution":"SELECT titel FROM buch WHERE jahr >= 2020 AND (genre = 'Sachbuch' OR genre = 'Comic');","mistakes":[{"sql":"SELECT titel FROM buch WHERE jahr >= 2020 AND genre = 'Sachbuch' OR genre = 'Comic';","message":"Ohne Klammern gehört AND enger zusammen als OR. So kommen auch alte Comics dazu. Setze Klammern um den Teil mit OR."},{"sql":"SELECT titel FROM buch WHERE genre = 'Sachbuch' OR genre = 'Comic' AND jahr >= 2020;","message":"Hier gilt jahr >= 2020 nur für Comics, denn AND gehört enger zusammen als OR. So kommen auch alte Sachbücher dazu. Setze Klammern um den Teil mit OR."},{"sql":"SELECT titel FROM buch WHERE jahr > 2020 AND (genre = 'Sachbuch' OR genre = 'Comic');","message":"„2020 oder später“ schließt 2020 ein. Mit > fehlen die Bücher von 2020."},{"sql":"SELECT titel FROM buch WHERE jahr >= 2020 AND genre = 'Sachbuch' AND genre = 'Comic';","message":"Kein Buch ist zugleich Sachbuch und Comic. Für „das eine oder das andere“ brauchst du OR."}]},{"task":"Selin erinnert sich nur an „Spur“ im Titel. Gib Titel und Autor (autor) aller Bücher aus, in deren Titel die Buchstaben „Spur“ vorkommen, auch in einem längeren Wort wie „Spuren“.","solution":"SELECT titel, autor FROM buch WHERE titel LIKE '%Spur%';","mistakes":[{"sql":"SELECT titel, autor FROM buch WHERE titel = 'Spur';","message":"Deine Abfrage findet kein Buch. Ohne % muss der ganze Titel genau „Spur“ heißen. Prüfe auch die Groß- und Kleinschreibung."},{"sql":"SELECT titel, autor FROM buch WHERE titel LIKE 'Spur%';","message":"'Spur%' findet nur Titel, die mit Spur anfangen. Das Wort kann auch in der Mitte stehen. Was muss vor Spur stehen dürfen?"},{"sql":"SELECT autor, titel FROM buch WHERE titel LIKE '%Spur%';","message":"Die richtigen Spalten, aber in anderer Reihenfolge. Nenne sie so, wie die Aufgabe sie nennt: erst titel, dann autor."}]},{"task":"Ali will etwas Kurzes, aber keinen Krimi. Gib die Titel aller Bücher mit weniger als 200 Seiten aus, die keine Krimis sind.","solution":"SELECT titel FROM buch WHERE NOT genre = 'Krimi' AND seiten \u003c 200;","mistakes":[{"sql":"SELECT titel FROM buch WHERE genre = 'Krimi' AND seiten \u003c 200;","message":"Das sind die kurzen Krimis. Ali will gerade keine Krimis. Wie drehst du die Bedingung genre = 'Krimi' um?"},{"sql":"SELECT titel FROM buch WHERE NOT genre = 'Krimi' AND seiten \u003c= 200;","message":"„Weniger als 200“ heißt \u003c 200. Mit \u003c= zählt ein Buch mit genau 200 Seiten mit."}]}]}</script>
 </div>
 </div>
-<div class="explainer-block" data-block="uebung/4" data-block-id="0369ed6f" data-block-type="text" data-block-order="18">
+<div class="explainer-block" data-block="uebung/4" data-block-id="0369ed6f" data-block-type="text" data-block-order="19">
 <div class="block-text"><p><strong>Frau Berg:</strong> Jetzt der ganze Bestand: 3000 Bücher und 600 Leserinnen und Leser. Von Hand
 wärt ihr Tage beschäftigt.</p></div>
 </div>
-<div class="explainer-block" data-block="uebung/5" data-block-id="6770482c" data-block-type="vue-component" data-block-order="19">
+<div class="explainer-block" data-block="uebung/5" data-block-id="4fa18909" data-block-type="vue-component" data-block-order="20">
 <div class="explainer-component" id="sql-uebung-2" data-component="SqlUebung" data-exercise data-seeds="[1,2]" data-checked data-lang>
 <p class="explainer-exercise-label">Aufgabe</p>
 <p class="explainer-task-controls" hidden><span class="explainer-task-number" tabindex="-1" data-template="Aufgabe Nr. {n}">Aufgabe Nr. 1</span> <button type="button" class="explainer-new-task" title="Neue Aufgabe"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg><span class="explainer-new-task-text">Neue Aufgabe</span></button></p>
@@ -252,10 +255,10 @@ wärt ihr Tage beschäftigt.</p></div>
 <p class="question-feedback" data-right="Richtig!" data-wrong="Leider nicht richtig." data-incomplete="Schreibe zuerst eine Abfrage und führe sie mit „Ausführen“ aus."></p>
 <div class="explainer-component-solution" hidden tabindex="-1"><p class="explainer-component-solution-label">Lösung</p><div class="explainer-component-solution-text"></div></div>
 <template class="explainer-component-solutions"><div data-number="1"><p>SELECT titel, autor FROM buch WHERE genre = &#39;Sachbuch&#39; AND jahr = 2025;</p></div><div data-number="2"><p>SELECT vorname, klasse FROM leser WHERE klasse = &#39;9a&#39; OR klasse = &#39;9b&#39; OR klasse = &#39;9c&#39;;</p></div></template>
-<script type="application/json" class="explainer-component-props">{"database":"bibliothek-gross","hidden":"bibliothek-gross-verdeckt","tasks":[{"task":"Frau Berg will neue Sachbücher bestellen. Gib Titel und Autor aller Sachbücher (genre Sachbuch) aus dem Jahr 2025 aus.","solution":"SELECT titel, autor FROM buch WHERE genre = 'Sachbuch' AND jahr = 2025;","mistakes":[{"sql":"SELECT titel, autor FROM buch WHERE genre = 'Sachbuch' OR jahr = 2025;","message":"Mit OR kommen alle Sachbücher und alle Bücher von 2025. Gesucht ist beides zugleich: AND."},{"sql":"SELECT autor, titel FROM buch WHERE genre = 'Sachbuch' AND jahr = 2025;","message":"Die richtigen Spalten, aber in anderer Reihenfolge. Nenne sie so, wie die Aufgabe sie nennt: erst titel, dann autor."}]},{"task":"Die Klassen 9a, 9b und 9c machen einen Lesewettbewerb. Gib Vorname und Klasse aller Leserinnen und Leser dieser drei Klassen aus. Sie stehen in der Tabelle leser mit den Datenfeldern leser_id, vorname und klasse; die Klasse ist ein Text.","solution":"SELECT vorname, klasse FROM leser WHERE klasse = '9a' OR klasse = '9b' OR klasse = '9c';","mistakes":[{"sql":"SELECT vorname, klasse FROM leser WHERE klasse = '9a' AND klasse = '9b' AND klasse = '9c';","message":"Deine Abfrage findet niemanden. Niemand ist in drei Klassen zugleich: Für „die eine oder die andere Klasse“ brauchst du OR. Prüfe auch die Kleinschreibung: '9a'."},{"sql":"SELECT vorname, klasse FROM leser WHERE klasse LIKE '9%';","message":"LIKE '9%' findet alle 9. Klassen, auch eine 9d. Gesucht sind nur 9a, 9b und 9c."}]}]}</script>
+<script type="application/json" class="explainer-component-props">{"database":"bibliothek-gross","hidden":"bibliothek-gross-verdeckt","tasks":[{"task":"Frau Berg will neue Sachbücher bestellen. Gib Titel und Autor aller Sachbücher (genre Sachbuch) aus dem Jahr 2025 aus.","solution":"SELECT titel, autor FROM buch WHERE genre = 'Sachbuch' AND jahr = 2025;","mistakes":[{"sql":"SELECT titel, autor FROM buch WHERE genre = 'Sachbuch' OR jahr = 2025;","message":"Mit OR kommen alle Sachbücher und alle Bücher von 2025. Gesucht ist beides zugleich: AND."},{"sql":"SELECT autor, titel FROM buch WHERE genre = 'Sachbuch' AND jahr = 2025;","message":"Die richtigen Spalten, aber in anderer Reihenfolge. Nenne sie so, wie die Aufgabe sie nennt: erst titel, dann autor."}]},{"task":"Die Klassen 9a, 9b und 9c machen einen Lesewettbewerb. Gib Vorname und Klasse aller Leserinnen und Leser dieser drei Klassen aus. Sie stehen in der Tabelle leser mit den Datenfeldern leser_id, vorname und klasse; die Klasse ist ein Text.","solution":"SELECT vorname, klasse FROM leser WHERE klasse = '9a' OR klasse = '9b' OR klasse = '9c';","mistakes":[{"sql":"SELECT vorname, klasse FROM leser WHERE klasse = '9a' AND klasse = '9b' AND klasse = '9c';","message":"Deine Abfrage findet niemanden. Prüfe zwei Dinge: Niemand ist in drei Klassen zugleich, für „die eine oder die andere Klasse“ brauchst du OR. Und die Klassen stehen klein geschrieben in der Tabelle: '9a'."},{"sql":"SELECT vorname, klasse FROM leser WHERE klasse LIKE '9%';","message":"LIKE '9%' findet alle 9. Klassen, auch eine 9d. Gesucht sind nur 9a, 9b und 9c."}]}]}</script>
 </div>
 </div>
-<div class="explainer-block" data-block="uebung/6" data-block-id="96e480c4" data-block-type="true-false" data-block-order="20">
+<div class="explainer-block" data-block="uebung/6" data-block-id="96e480c4" data-block-type="true-false" data-block-order="21">
 <div class="explainer-exercise explainer-question" id="abfrage-aendert-nichts">
 <p class="explainer-exercise-label">Aufgabe</p>
 <div class="question" id="frage-abfrage-aendert-nichts" data-id="abfrage-aendert-nichts" data-type="true-false">
@@ -280,8 +283,8 @@ wärt ihr Tage beschäftigt.</p></div>
 <script type="application/json" class="explainer-exercise-data">{"kind":"question","lang":"de","question":{"id":"abfrage-aendert-nichts","text":"Nach der Abfrage SELECT titel FROM buch WHERE genre = 'Krimi'; stehen in der Tabelle buch nur noch die Krimis.","explanation":"Eine Abfrage liest nur. Sie gibt eine Ergebnistabelle zurück, die Tabelle buch bleibt, wie sie war.","links":[],"type":"true-false","answer":false},"rendered":{}}</script>
 </div>
 </div>
-<div class="explainer-block" data-block="uebung/7" data-block-id="ae27ecb9" data-block-type="text" data-block-order="21">
-<div class="block-text"><p><strong>Selin:</strong> Frau Berg will noch wissen, <em>wie viele</em> Krimis wir haben, sortiert. Das kommt als Nächstes.</p></div>
+<div class="explainer-block" data-block="uebung/7" data-block-id="1c8c0745" data-block-type="text" data-block-order="22">
+<div class="block-text"><p><strong>Selin:</strong> Frau Berg will noch wissen, <em>wie viele</em> Krimis wir haben, und eine sortierte Liste. Das kommt als Nächstes.</p></div>
 </div>
 </section>
 <p class="explainer-feedback-invite" hidden><span>Fehler gefunden oder eine Idee für diese App?</span> <button type="button" class="explainer-feedback-switch">Feedback zu „Daten speichern und finden: Datenbanken“ geben</button></p>
@@ -325,7 +328,7 @@ wärt ihr Tage beschäftigt.</p></div>
 <span class="explainer-feedback-local">Nur in diesem Browser gespeichert</span>
 <button type="button" class="explainer-feedback-off">Beenden</button>
 </div>
-<script type="application/json" class="explainer-feedback-data">{"storage":"informatik-datenbanken","app":"Daten speichern und finden: Datenbanken","root":"../../","repository":"lernapps/informatik-datenbanken","revision":"cdb1669","page":{"title":"Daten finden mit SELECT und WHERE","order":7}}</script>
+<script type="application/json" class="explainer-feedback-data">{"storage":"informatik-datenbanken","app":"Daten speichern und finden: Datenbanken","root":"../../","repository":"lernapps/informatik-datenbanken","revision":"77a4850","page":{"title":"Daten finden mit SELECT und WHERE","order":7}}</script>
 </aside>
 </template>
 <footer class="page-footer"><p>Eine Erklär-App auf lernapps.net · <a href="https://lernapps.net/imprint/">Impressum</a> · <a href="https://lernapps.net/privacy/">Datenschutz</a></p></footer>

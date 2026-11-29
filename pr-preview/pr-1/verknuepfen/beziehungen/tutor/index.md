@@ -55,10 +55,10 @@ jede Angabe nur einmal gespeichert, wie auf der Seite davor.
 
 ### Beziehung und Fremdschlüssel
 
-Interaktiv: Das Datenbankschema der Bibliothek mit drei Tabellen. leser: leser_id (Primärschlüssel), vorname, klasse. ausleihe: ausleihe_id (Primärschlüssel), leser_id (Fremdschlüssel), buch_id (Fremdschlüssel), zurueckgegeben. buch: buch_id (Primärschlüssel), titel, autor. Ein Leser leiht viele Ausleihen aus (1:n), viele Ausleihen betreffen ein Buch (n:1).
+Interaktiv: Das Datenbankschema der Bibliothek mit drei Tabellen. leser: leser_id (Primärschlüssel), vorname, klasse. ausleihe: ausleihe_id (Primärschlüssel), leser_id (Fremdschlüssel), buch_id (Fremdschlüssel), zurueckgegeben. buch: buch_id (Primärschlüssel), titel, autor, genre, jahr, seiten. Ein Leser hat viele Ausleihen (1:n), viele Ausleihen betreffen ein Buch (n:1).
 
 Das Bild zeigt das **Datenbankschema**: alle Tabellen mit ihren Datenfeldern. Unterstrichen ist der
-Primärschlüssel, ein Pfeil → markiert einen Fremdschlüssel. Die Linie ist eine **Beziehung**. Die 1 und das
+Primärschlüssel, ein Pfeil → markiert einen Fremdschlüssel. Jede Linie ist eine **Beziehung**. Die 1 und das
 n sagen: Ein Leser kann viele Ausleihen haben, jede Ausleihe gehört zu genau einem Leser.
 
 - **Fremdschlüssel**: Ein Datenfeld, das auf den Primärschlüssel einer anderen Tabelle zeigt, zum Beispiel leser_id in ausleihe.
@@ -70,7 +70,28 @@ n sagen: Ein Leser kann viele Ausleihen haben, jede Ausleihe gehört zu genau ei
 Der Fremdschlüssel steht auf der n-Seite: in ausleihe, nicht in leser. Er enthält die Nummer, nicht den
 Namen, denn nur die Nummer ist eindeutig.
 
-Interaktiv: Ein Feld für SQL. Es legt die Tabellen leser2 und ausleihe2 an; REFERENCES macht leser_id in ausleihe2 zum Fremdschlüssel. Die Ausleihe für Leser 7 klappt. Eine Ausleihe für Leser 99 lehnt die Datenbank ab, weil es diesen Leser nicht gibt.
+REFERENCES macht leser_id in ausleihe2 zum Fremdschlüssel. Die Ausleihe ist für Leser 99, den es nicht gibt.:
+
+```sql
+CREATE TABLE leser2 (leser_id INTEGER PRIMARY KEY, vorname VARCHAR);
+CREATE TABLE ausleihe2 (
+  ausleihe_id INTEGER PRIMARY KEY,
+  leser_id INTEGER REFERENCES leser2 (leser_id)
+);
+INSERT INTO leser2 VALUES (7, 'Lea');
+INSERT INTO ausleihe2 VALUES (1, 99);
+```
+
+Das meldet das Datenbanksystem: Es nimmt die Ausleihe nicht an. Mit der 7 statt der 99 klappt sie.:
+
+```plaintext
+Constraint Error: Violates foreign key constraint because key "leser_id: 99"
+does not exist in the referenced table
+```
+
+- **Beziehung**: Eine Verbindung zwischen zwei Objekttypen, zum Beispiel zwischen Leser und Ausleihe.
+
+- **Datenbankschema**: Alle Tabellenschemas einer Datenbank mit ihren Beziehungen.
 
 ### Für Profis: Tabellen in einer Abfrage verbinden
 
@@ -101,7 +122,7 @@ JOIN leser
 **Frau Berg:** Ihr habt die Bibliothek umgezogen: vom Karteikasten zum Datenmodell, dann Tabellen mit
 Schlüsseln, Abfragen über 3000 Bücher und zum Schluss verknüpfte Tabellen ohne Widersprüche. Danke, 9b!
 
-**Tom:** Und ich weiß jetzt endlich, welche Bücher noch fehlen.
+**Tom:** Und ich sehe jetzt mit einem JOIN, wer welches Buch noch nicht zurückgebracht hat.
 
 ### Aufgabe ausleihen-selin
 
