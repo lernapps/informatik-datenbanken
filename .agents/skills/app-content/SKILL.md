@@ -57,15 +57,26 @@ description: Use for any content work in this app - researching, writing, extend
 
         **Ali:** Da sitzen wir bis Weihnachten.
   ```
-- **Characters** (fixed, never change): Jona (rotblonde kurze Haare #c8642a, grüner Pulli #2e8b57; tippt gern
-  Abfragen), Selin (dunkelbrauner Pferdeschwanz #3b2314, orange Jacke #e07b24; organisiert), Mia (schwarze Locken,
-  runde Brille, lila Jacke #7b4fb8; liest viel, kennt die Bücher), Tom (kurze dunkelblonde Haare #8a6a3a,
-  dunkelblauer Pulli #1f3a5f; Sport, ungeduldig), Ben (schwarze kurze Haare, eckige Brille, graue Jacke #6b7280;
-  fragt kritisch nach), Ali (dunkelbraune Locken #2a1a10, gelber Pulli #e0b324; rechnet gern), Lea (lange
-  hellbraune Haare mit Zopf #a0703a, türkise Jacke #1b9aaa; leiht am meisten aus). All 14 years old, class 9b.
-  Frau Berg: Klassenlehrerin der 9b, unterrichtet Informatik und betreut die Schulbibliothek (graue kurze Haare
-  #9a9a9a, Brille, petrolfarbener Blazer #24566b). Drawn only in `src/images/klasse-9b.svg` (style of
-  `klasse-6b.svg` of informatik-computer), names in the legend, never in the SVG.
+- **Story table** (fixed, never change; addendum 6 of #509). All children 14 years old, class 9b; nobody changes class
+  (Lea's change on `anlegen/aendern` is a thought experiment). Drawn only in `src/images/klasse-9b.svg` (markers 1–9).
+
+  | Who | Looks | Role in the story |
+  |---|---|---|
+  | Frau Berg | grey short hair #9a9a9a, glasses, petrol blazer #24566b | class teacher of 9b, teaches computing, runs the school library |
+  | Jona | red-blond short hair #c8642a, green jumper #2e8b57 | types the queries |
+  | Selin | dark brown ponytail #3b2314, orange jacket #e07b24 | organises; has leser_id 2, three loans |
+  | Mia | black curls, round glasses, purple jacket #7b4fb8 | reads a lot, knows the books |
+  | Tom | short dark-blond hair #8a6a3a, dark blue jumper #1f3a5f | sport, thick books, impatient |
+  | Ben | short black hair, square glasses, grey jacket #6b7280 | asks critical questions |
+  | Ali | dark brown curls #2a1a10, yellow jumper #e0b324 | likes counting and numbers |
+  | Lea | long light-brown hair with a plait #a0703a, turquoise jacket #1b9aaa | reads crime novels; leser_id 7; in the old list once with last year's class 8b |
+
+  | Place, thing, number | Fixed value |
+  |---|---|
+  | Place | the school library, moving from a card index (about 3000 cards) to a database |
+  | Small library (`bibliothek`) | 12 books, 8 readers (the seven children and Emil, 7a), 15 loans |
+  | Whole stock (`bibliothek-gross`) | 3000 books, 600 readers, 6000 loans, 355 crime novels |
+  | Other readers named | Paula (two in 8b, one in 7a) and Noah (6a) on `anlegen/primaerschluessel` |
 
 ## Terminology
 
