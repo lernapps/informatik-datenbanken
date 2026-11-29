@@ -102,10 +102,10 @@ WHERE seiten > 300
 
 Die Klammern fassen die beiden Teile mit OR zusammen. Ohne Klammern gehört AND enger zusammen als OR. Die
 Datenbank läse dann (seiten > 300 AND genre = 'Fantasy') OR genre = 'Abenteuer', und auch dünne
-Abenteuer-Bücher kämen ins Ergebnis. **NOT** dreht eine Bedingung um: **NOT genre = 'Krimi'**.
+Abenteuer-Bücher kämen ins Ergebnis. **NOT** dreht eine Bedingung um: **NOT genre = 'Comic'** findet alle Bücher außer den Comics.
 
 Mit **LIKE** suchst du einen Teil eines Textes. Das Zeichen % steht für beliebig viele Zeichen, auch für gar keins:
-**titel LIKE '%Spur%'** findet jeden Titel, in dem „Spur“ vorkommt.
+**titel LIKE 'Die%'** findet jeden Titel, der mit „Die“ anfängt.
 
 **Merke: Merke**
 
@@ -119,20 +119,18 @@ einer Spalte.
 
 - Aufgabe `teile-der-abfrage` (unten)
 
-Jetzt schreibst du selbst. Du siehst die kleine Bibliothek mit 12 Büchern. Zum Prüfen läuft deine Abfrage
-auch auf anderen Büchern, die du nicht siehst. Sie muss also für alle Bücher stimmen.
+Zum Prüfen läuft deine Abfrage auch auf Büchern, die du nicht siehst. Sie muss für alle Bücher stimmen.
 
 - Aufgabe `sql-uebung` (unten)
 
-**Frau Berg:** Gut gemacht! Jetzt der ganze Bestand: 3000 Bücher und 600 Leserinnen und Leser. Von Hand
+**Frau Berg:** Jetzt der ganze Bestand: 3000 Bücher und 600 Leserinnen und Leser. Von Hand
 wärt ihr Tage beschäftigt.
 
 - Aufgabe `sql-uebung-2` (unten)
 
-- Aufgabe `where-und-select` (unten)
+- Aufgabe `abfrage-aendert-nichts` (unten)
 
-**Selin:** Jetzt finden wir alles. Frau Berg will aber wissen, *wie viele* Krimis wir haben, und zwar
-sortiert. Das ist der nächste Schritt.
+**Selin:** Frau Berg will noch wissen, *wie viele* Krimis wir haben, sortiert. Das kommt als Nächstes.
 
 ### Aufgabe was-braucht-lea
 
@@ -181,7 +179,7 @@ sortiert. Das ist der nächste Schritt.
 - Aufgaben nach Nummer, mit Lösung:
   - Nr. 1: Lea will alle Krimis. Gib die Titel aller Bücher mit dem genre Krimi aus. Die Tabellen: ausleihe (ausleihe\_id, leser\_id, buch\_id, zurueckgegeben); ausleihliste (nr, vorname, klasse, titel, autor); buch (buch\_id, titel, autor, genre, jahr, seiten); leser (leser\_id, vorname, klasse). → Lösung: SELECT titel FROM buch WHERE genre = 'Krimi';
   - Nr. 2: Mia sucht neue Bücher. Gib Titel und Jahr aller Bücher aus, die nach 2019 erschienen sind. Die Tabellen: ausleihe (ausleihe\_id, leser\_id, buch\_id, zurueckgegeben); ausleihliste (nr, vorname, klasse, titel, autor); buch (buch\_id, titel, autor, genre, jahr, seiten); leser (leser\_id, vorname, klasse). → Lösung: SELECT titel, jahr FROM buch WHERE jahr \> 2019;
-  - Nr. 3: Tom will Fantasy oder Abenteuer mit mehr als 300 Seiten. Gib die Titel dieser Bücher aus. Die Tabellen: ausleihe (ausleihe\_id, leser\_id, buch\_id, zurueckgegeben); ausleihliste (nr, vorname, klasse, titel, autor); buch (buch\_id, titel, autor, genre, jahr, seiten); leser (leser\_id, vorname, klasse). → Lösung: SELECT titel FROM buch WHERE seiten \> 300 AND (genre = 'Fantasy' OR genre = 'Abenteuer');
+  - Nr. 3: Selin sucht neue Sachbücher und Comics. Gib die Titel aller Bücher mit dem genre Sachbuch oder Comic aus, die 2020 oder später erschienen sind. Die Tabellen: ausleihe (ausleihe\_id, leser\_id, buch\_id, zurueckgegeben); ausleihliste (nr, vorname, klasse, titel, autor); buch (buch\_id, titel, autor, genre, jahr, seiten); leser (leser\_id, vorname, klasse). → Lösung: SELECT titel FROM buch WHERE jahr \>= 2020 AND (genre = 'Sachbuch' OR genre = 'Comic');
   - Nr. 4: Selin erinnert sich nur an das Wort „Spur“ im Titel. Gib Titel und Autor (autor) aller Bücher aus, in deren Titel „Spur“ vorkommt. Die Tabellen: ausleihe (ausleihe\_id, leser\_id, buch\_id, zurueckgegeben); ausleihliste (nr, vorname, klasse, titel, autor); buch (buch\_id, titel, autor, genre, jahr, seiten); leser (leser\_id, vorname, klasse). → Lösung: SELECT titel, autor FROM buch WHERE titel LIKE '%Spur%';
   - Nr. 5: Ali will etwas Kurzes, aber keinen Krimi. Gib die Titel aller Bücher mit weniger als 200 Seiten aus, die keine Krimis sind. Die Tabellen: ausleihe (ausleihe\_id, leser\_id, buch\_id, zurueckgegeben); ausleihliste (nr, vorname, klasse, titel, autor); buch (buch\_id, titel, autor, genre, jahr, seiten); leser (leser\_id, vorname, klasse). → Lösung: SELECT titel FROM buch WHERE NOT genre = 'Krimi' AND seiten \&lt; 200;
 
@@ -197,12 +195,12 @@ sortiert. Das ist der nächste Schritt.
 - Link zu Nummer n: `../?sql-uebung-2=n&via=tutor#sql-uebung-2`
 - Aufgaben nach Nummer, mit Lösung:
   - Nr. 1: Frau Berg will neue Sachbücher bestellen. Gib Titel und Autor aller Sachbücher (genre Sachbuch) aus dem Jahr 2025 aus. Die Tabellen: ausleihe (ausleihe\_id, leser\_id, buch\_id, zurueckgegeben); ausleihliste (nr, vorname, klasse, titel, autor); buch (buch\_id, titel, autor, genre, jahr, seiten); leser (leser\_id, vorname, klasse). → Lösung: SELECT titel, autor FROM buch WHERE genre = 'Sachbuch' AND jahr = 2025;
-  - Nr. 2: Die Klassen 9a, 9b und 9c machen einen Lesewettbewerb. Gib Vorname und Klasse aller Leserinnen und Leser dieser drei Klassen aus (Tabelle leser). Die Tabellen: ausleihe (ausleihe\_id, leser\_id, buch\_id, zurueckgegeben); ausleihliste (nr, vorname, klasse, titel, autor); buch (buch\_id, titel, autor, genre, jahr, seiten); leser (leser\_id, vorname, klasse). → Lösung: SELECT vorname, klasse FROM leser WHERE klasse = '9a' OR klasse = '9b' OR klasse = '9c';
+  - Nr. 2: Die Klassen 9a, 9b und 9c machen einen Lesewettbewerb. Gib Vorname und Klasse aller Leserinnen und Leser dieser drei Klassen aus. Sie stehen in der Tabelle leser mit den Datenfeldern leser\_id, vorname und klasse; die Klasse ist ein Text. Die Tabellen: ausleihe (ausleihe\_id, leser\_id, buch\_id, zurueckgegeben); ausleihliste (nr, vorname, klasse, titel, autor); buch (buch\_id, titel, autor, genre, jahr, seiten); leser (leser\_id, vorname, klasse). → Lösung: SELECT vorname, klasse FROM leser WHERE klasse = '9a' OR klasse = '9b' OR klasse = '9c';
 
-### Aufgabe where-und-select
+### Aufgabe abfrage-aendert-nichts
 
-- Aufgabe: WHERE wählt die Zeilen aus, SELECT wählt die Spalten aus.
+- Aufgabe: Nach der Abfrage SELECT titel FROM buch WHERE genre = 'Krimi'; stehen in der Tabelle buch nur noch die Krimis.
 - Antwortformat: „Stimmt“ oder „Stimmt nicht“ wählen
-- Lösung: Die Aussage stimmt.
-- Erklärung: WHERE prüft für jede Zeile eine Bedingung. SELECT nennt die Spalten der Ergebnistabelle.
-- Link: [../?via=tutor#where-und-select](../?via=tutor#where-und-select)
+- Lösung: Die Aussage stimmt nicht.
+- Erklärung: Eine Abfrage liest nur. Sie gibt eine Ergebnistabelle zurück, die Tabelle buch bleibt, wie sie war.
+- Link: [../?via=tutor#abfrage-aendert-nichts](../?via=tutor#abfrage-aendert-nichts)

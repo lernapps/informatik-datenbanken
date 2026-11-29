@@ -54,7 +54,7 @@
 <p>The library now keeps its books in a <strong>database</strong>: in tables that a database management system looks
 after. Each row is a <strong>record</strong>, here one book. Each column is a <strong>field</strong>. On this page you use a
 <strong>query</strong> to get exactly the records and fields you need.</p>
-<p>Part of the table buch: 6 of 12 records, 4 of 6 fields. The names are German: titel = title, jahr = year, seiten = pages.:</p>
+<p>Part of the table buch: 6 of 12 records, 4 of 6 fields. The names are German: titel = title, jahr = year, seiten = pages; Krimi = crime novel, Abenteuer = adventure, Sachbuch = non-fiction.:</p>
 <ul>
 <li><p>titel | genre | jahr | seiten</p>
 </li>
@@ -93,16 +93,16 @@ is true.</li>
 <h3>Several conditions</h3>
 <p><strong>Tom:</strong> I want something thick. Fantasy or adventure, but over 300 pages.</p>
 <p><strong>Jona:</strong> Then I need AND and OR. And brackets!</p>
-<p>Jona&#39;s query for Tom, with brackets round the part with OR:</p>
+<p>Jona&#39;s query for Tom, with brackets round the part with OR (Abenteuer = adventure):</p>
 <pre><code class="language-sql">SELECT titel, seiten
 FROM buch
 WHERE seiten &gt; 300
   AND (genre = &#39;Fantasy&#39; OR genre = &#39;Abenteuer&#39;);
 </code></pre>
 <p>The brackets say: check OR first, then AND. Without brackets the database checks AND first. Then thin
-adventure books would be in the result too. <strong>NOT</strong> turns a condition round: <strong>NOT genre = &#39;Krimi&#39;</strong>.</p>
+adventure books would be in the result too. <strong>NOT</strong> turns a condition round: <strong>NOT genre = &#39;Comic&#39;</strong> finds all books except the comics.</p>
 <p>With <strong>LIKE</strong> you search for part of a text. The sign % stands for any number of characters, or none:
-<strong>titel LIKE &#39;%Spur%&#39;</strong> finds every title that contains &quot;Spur&quot;.</p>
+<strong>titel LIKE &#39;Die%&#39;</strong> finds every title that starts with &quot;Die&quot;.</p>
 <p><strong>Remember: Remember</strong></p>
 <p>Each condition needs its own comparison: <strong>genre = &#39;Krimi&#39; OR genre = &#39;Comic&#39;</strong>, not
 <strong>genre = &#39;Krimi&#39; OR &#39;Comic&#39;</strong>. The database reads text in double quotes as the name of a column.</p>
@@ -113,21 +113,19 @@ adventure books would be in the result too. <strong>NOT</strong> turns a conditi
 <ul>
 <li>Exercise <code>teile-der-abfrage</code> (below)</li>
 </ul>
-<p>Now you write the queries. You see the small library with 12 books. To check it, your query also runs on
-other books that you do not see. So it must work for all books.</p>
+<p>To check it, your query also runs on books that you do not see. It must work for all books.</p>
 <ul>
 <li>Exercise <code>sql-uebung</code> (below)</li>
 </ul>
-<p><strong>Frau Berg:</strong> Well done! Now the whole stock: 3000 books and 600 readers. By hand this would take you
+<p><strong>Frau Berg:</strong> Now the whole stock: 3000 books and 600 readers. By hand this would take you
 days.</p>
 <ul>
 <li><p>Exercise <code>sql-uebung-2</code> (below)</p>
 </li>
-<li><p>Exercise <code>where-und-select</code> (below)</p>
+<li><p>Exercise <code>abfrage-aendert-nichts</code> (below)</p>
 </li>
 </ul>
-<p><strong>Selin:</strong> Now we can find everything. But Frau Berg wants to know <em>how many</em> crime novels we have, and
-sorted. That&#39;s the next step.</p>
+<p><strong>Selin:</strong> Frau Berg also wants to know <em>how many</em> crime novels we have, sorted. That comes next.</p>
 <h3>Exercise was-braucht-lea</h3>
 <ul>
 <li>Task: Mia only wants the titles of the crime novels (genre Krimi). Which part of the table buch is that?</li>
@@ -181,7 +179,7 @@ sorted. That&#39;s the next step.</p>
 <li>Tasks by number, with solution:<ul>
 <li>No. 1: Lea wants all crime novels. Give the titles of all books with the genre Krimi. The tables: ausleihe (ausleihe_id, leser_id, buch_id, zurueckgegeben); ausleihliste (nr, vorname, klasse, titel, autor); buch (buch_id, titel, autor, genre, jahr, seiten); leser (leser_id, vorname, klasse). → Solution: SELECT titel FROM buch WHERE genre = &#39;Krimi&#39;;</li>
 <li>No. 2: Mia is looking for new books. Give the title and year (jahr) of all books that came out after 2019. The tables: ausleihe (ausleihe_id, leser_id, buch_id, zurueckgegeben); ausleihliste (nr, vorname, klasse, titel, autor); buch (buch_id, titel, autor, genre, jahr, seiten); leser (leser_id, vorname, klasse). → Solution: SELECT titel, jahr FROM buch WHERE jahr &gt; 2019;</li>
-<li>No. 3: Tom wants fantasy or adventure (Abenteuer) with more than 300 pages (seiten). Give the titles of these books. The tables: ausleihe (ausleihe_id, leser_id, buch_id, zurueckgegeben); ausleihliste (nr, vorname, klasse, titel, autor); buch (buch_id, titel, autor, genre, jahr, seiten); leser (leser_id, vorname, klasse). → Solution: SELECT titel FROM buch WHERE seiten &gt; 300 AND (genre = &#39;Fantasy&#39; OR genre = &#39;Abenteuer&#39;);</li>
+<li>No. 3: Selin is looking for new non-fiction books (Sachbuch) and comics (Comic). Give the titles of all books of these two genres that came out in 2020 or later. The tables: ausleihe (ausleihe_id, leser_id, buch_id, zurueckgegeben); ausleihliste (nr, vorname, klasse, titel, autor); buch (buch_id, titel, autor, genre, jahr, seiten); leser (leser_id, vorname, klasse). → Solution: SELECT titel FROM buch WHERE jahr &gt;= 2020 AND (genre = &#39;Sachbuch&#39; OR genre = &#39;Comic&#39;);</li>
 <li>No. 4: Selin only remembers the word “Spur” in the title. Give the title and author (autor) of all books whose title contains “Spur”. The tables: ausleihe (ausleihe_id, leser_id, buch_id, zurueckgegeben); ausleihliste (nr, vorname, klasse, titel, autor); buch (buch_id, titel, autor, genre, jahr, seiten); leser (leser_id, vorname, klasse). → Solution: SELECT titel, autor FROM buch WHERE titel LIKE &#39;%Spur%&#39;;</li>
 <li>No. 5: Ali wants something short, but no crime novel. Give the titles of all books with fewer than 200 pages that are not crime novels (Krimi). The tables: ausleihe (ausleihe_id, leser_id, buch_id, zurueckgegeben); ausleihliste (nr, vorname, klasse, titel, autor); buch (buch_id, titel, autor, genre, jahr, seiten); leser (leser_id, vorname, klasse). → Solution: SELECT titel FROM buch WHERE NOT genre = &#39;Krimi&#39; AND seiten &amp;lt; 200;</li>
 </ul>
@@ -201,17 +199,17 @@ sorted. That&#39;s the next step.</p>
 <li>Link to number n: <code>../?sql-uebung-2=n&amp;via=tutor#sql-uebung-2</code></li>
 <li>Tasks by number, with solution:<ul>
 <li>No. 1: Frau Berg wants to order new non-fiction books. Give the title and author of all books with the genre Sachbuch from the year 2025. The tables: ausleihe (ausleihe_id, leser_id, buch_id, zurueckgegeben); ausleihliste (nr, vorname, klasse, titel, autor); buch (buch_id, titel, autor, genre, jahr, seiten); leser (leser_id, vorname, klasse). → Solution: SELECT titel, autor FROM buch WHERE genre = &#39;Sachbuch&#39; AND jahr = 2025;</li>
-<li>No. 2: Classes 9a, 9b and 9c have a reading contest. Give the first name (vorname) and class (klasse) of all readers in these three classes (table leser). The tables: ausleihe (ausleihe_id, leser_id, buch_id, zurueckgegeben); ausleihliste (nr, vorname, klasse, titel, autor); buch (buch_id, titel, autor, genre, jahr, seiten); leser (leser_id, vorname, klasse). → Solution: SELECT vorname, klasse FROM leser WHERE klasse = &#39;9a&#39; OR klasse = &#39;9b&#39; OR klasse = &#39;9c&#39;;</li>
+<li>No. 2: Classes 9a, 9b and 9c have a reading contest. Give the first name (vorname) and class (klasse) of all readers in these three classes. They are in the table leser with the fields leser_id, vorname and klasse; the class is text. The tables: ausleihe (ausleihe_id, leser_id, buch_id, zurueckgegeben); ausleihliste (nr, vorname, klasse, titel, autor); buch (buch_id, titel, autor, genre, jahr, seiten); leser (leser_id, vorname, klasse). → Solution: SELECT vorname, klasse FROM leser WHERE klasse = &#39;9a&#39; OR klasse = &#39;9b&#39; OR klasse = &#39;9c&#39;;</li>
 </ul>
 </li>
 </ul>
-<h3>Exercise where-und-select</h3>
+<h3>Exercise abfrage-aendert-nichts</h3>
 <ul>
-<li>Task: WHERE chooses the rows, SELECT chooses the columns.</li>
+<li>Task: After the query SELECT titel FROM buch WHERE genre = &#39;Krimi&#39;; only the crime novels are left in the table buch.</li>
 <li>Answer format: choose “true” or “false”</li>
-<li>Solution: The statement is true.</li>
-<li>Explanation: WHERE checks a condition for each row. SELECT names the columns of the result table.</li>
-<li>Link: <a href="../?via=tutor#where-und-select">../?via=tutor#where-und-select</a></li>
+<li>Solution: The statement is false.</li>
+<li>Explanation: A query only reads. It gives back a result table; the table buch stays as it was.</li>
+<li>Link: <a href="../?via=tutor#abfrage-aendert-nichts">../?via=tutor#abfrage-aendert-nichts</a></li>
 </ul>
 </main>
 </body>
