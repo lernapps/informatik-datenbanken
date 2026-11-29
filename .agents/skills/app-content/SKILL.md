@@ -137,7 +137,9 @@ description: Use for any content work in this app - researching, writing, extend
 3. Write the page: sections `einstieg`, `erklaerung`, `beispiel`, `uebung`, story line in the chat.
 4. Copy SQL tasks into the test list of `scripts/sql-eigenschaften.mjs` (it reads every `SqlUebung` block of the
    pages) and run `npm run sql-eigenschaften`: no weak task, no typical mistake counted right.
-5. `npx --no -- lernapps check`, screenshots at 360 and 1280 px, commit.
+5. 1 bis 3 ihrer Übungen in `selfAssessment` aufnehmen, wie Skill `lernapps-explainer-self-assessment` sagt (only
+   questions that carry their table in `material`; no SqlUebung: it has no id and loads the engine).
+6. `npx --no -- lernapps check`, screenshots at 360 and 1280 px, commit.
 
 ## Rules learned from mistakes
 

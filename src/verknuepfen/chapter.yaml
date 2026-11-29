@@ -6,3 +6,11 @@ summary:
   de: Die 9b räumt Widersprüche in der alten Ausleihliste auf und verbindet die Tabellen mit Fremdschlüsseln.
   en: Class 9b clears up contradictions in the old loan list and links the tables with foreign keys.
 pages: [redundanz, beziehungen]
+selfAssessment:
+  pages:
+    - exercises:
+        - /verknuepfen/redundanz/#begriffe-redundanz
+        - /verknuepfen/redundanz/#kopie-sicherer
+    - exercises:
+        - /verknuepfen/beziehungen/#ausleihen-selin
+        - /verknuepfen/beziehungen/#welche-fremdschluessel
