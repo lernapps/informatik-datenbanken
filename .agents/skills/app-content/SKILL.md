@@ -5,59 +5,132 @@ description: Use for any content work in this app - researching, writing, extend
 
 # Content guide of this app
 
-<!--
-Skeleton. Delete this comment when you fill the guide.
-- When: after the plan is confirmed, before any content. Replace every placeholder comment below; none may remain
-  (`lernapps check`, rule app-content-guide, fails once the plan is in Commit).
-- Keep the headings.
-- Concrete, for an agent without your conversation: files, ids, data files, one example.
-  - No: "Use varied exercises with figures where they help."
-  - Yes: "Every page ends with section `uebung`: one `generated` exercise of pattern 'Ohmsches Gesetz' from
-    `src/data/widerstaende.yaml`, one `matching` of symbols and parts."
-- Content decision changes → update this file in the same commit.
-- Public: no personal data, no goals of one learner.
--->
+"Daten speichern und finden: Datenbanken", explainer, strand `informatik/daten`, Klasse 9-10, German and English
+(`[de, en]`, one page tree each). Epic Informatik lernapps/apps#509, assignment lernapps/apps#498.
 
 ## Curriculum
 
-<!-- FILL IN: Land, Schulform, Jahrgang; orientation (Lehrplan: document, issuer, year, address, page and unit per
-part; welcome, not required); where the creator's material differs, and which one the app follows. -->
+- Order and competencies: the learning map https://lernapps.net/apps/map/informatik.json (strand `daten`), source
+  GI-Bildungsstandards Informatik Sek I (2025), ID-10 "modellieren und verwenden Datenbanktabellen zur Speicherung und
+  Verarbeitung von Datensätzen", p. 16.
+- Orientation (read, quoted in the plan): Hessen Kerncurriculum Informatik Wahlunterricht Sek I Gym (HKM 2021),
+  Themenfeld Grundlagen Datenbanken, p. 19; Bayern LehrplanPLUS Gym Informatik 9 (NTG) LB 2 and 10 LB 1; NRW KLP Gym
+  WP Informatik (2023) has no databases, KLP Realschule WP (2023) p. 22 names Datenbanksystem, Sortieren, Filtern.
+- JOIN goes beyond the map (Bayern only in Jg. 10): the page `verknuepfen/beziehungen` marks it as "Für Profis"/"Going further".
 
 ## Competencies
 
-<!-- FILL IN: every competency as "Ich kann …", grouped by chapter; per competency: page or round (file, id),
-exercise ids. -->
+| Chapter | Page (file) | Competency (map id) | "Ich kann …" |
+|---|---|---|---|
+| `ordnen` | `ordnen/datenbanken.yaml` | datenbanken-im-alltag | Beispiele nennen, wo im Alltag Datenbanken große Datenbestände verwalten, und erklären, wozu man sie braucht. |
+| `ordnen` | `ordnen/datenmodell.yaml` | datenmodell | einen Ausschnitt der Wirklichkeit mit Objekttypen (Entitäten oder Klassen) und ihren Attributen modellieren und als Diagramm darstellen. |
+| `ordnen` | `ordnen/datentypen.yaml` | recap: informatik/datentypen | (Recap) die Datentypen ganze Zahl, Kommazahl, Text und Wahrheitswert unterscheiden … |
+| `ordnen` | `ordnen/tabellenschema.yaml` | tabellenschema | ein Datenmodell in ein Tabellenschema mit Datenfeldern und Datentypen überführen und Datensatz und Datenfeld unterscheiden. |
+| `anlegen` | `anlegen/primaerschluessel.yaml` | primaerschluessel | erklären, wozu ein Primärschlüssel dient, und für eine Tabelle einen geeigneten Schlüssel wählen. |
+| `anlegen` | `anlegen/anlegen.yaml`, `anlegen/aendern.yaml` | datenbank-anlegen | eine Datenbanktabelle in einem Datenbanksystem anlegen und Datensätze eingeben, ändern und löschen. |
+| `anlegen` | `anlegen/bedingungen.yaml` | recap: informatik/rechnen-und-vergleichen, informatik/logische-verknuepfungen | (Recap) |
+| `anlegen` | `anlegen/abfragen.yaml`, `anlegen/zaehlen.yaml` | sql-abfrage | mit SQL (SELECT, FROM, WHERE) gezielt Spalten und Datensätze aus einer Tabelle abfragen. |
+| `verknuepfen` | `verknuepfen/redundanz.yaml` (ahead: beziehungen-und-fremdschluessel) | redundanz-und-konsistenz | an einem Beispiel erklären, warum doppelt gespeicherte Daten (Redundanz) zu Widersprüchen führen und wie verknüpfte Tabellen das vermeiden. |
+| `verknuepfen` | `verknuepfen/beziehungen.yaml` | beziehungen-und-fremdschluessel | Beziehungen zwischen Objekttypen modellieren und sie in verknüpften Tabellen mit Fremdschlüsseln umsetzen. |
+
+- Prerequisite of another app with a link: darstellungsformen-von-information (informatik-daten-codieren), linked on
+  `ordnen/datenbanken`. informatik-tabellen (lernapps/apps#494) is not published: recap pages only, no link, until it is.
+- Exercise ids: see each page's section `uebung`; SQL exercises are `vue-component` blocks of `SqlUebung`.
 
 ## Content structure
 
-<!-- FILL IN: how a chapter, page or round is built: sections or question groups in order, ids or titles, what
-each holds; length. -->
+- Sections, same ids on every page, titles fit the page: `einstieg` (class chat and a first small task before any
+  explanation), `erklaerung`, `beispiel` (a query or model worked through, often a `SqlFeld` to run), `uebung`.
+- Each page: at most 350 words of text, at most 350 in tasks; at least 4 exercises, at least one not guessable
+  (SqlUebung, matching, ordering, number, generated); a page goal near the start ("Auf dieser Seite …").
+- Every page ends its text with the next step of the story.
+- Recap pages (`ordnen/datentypen`, `anlegen/bedingungen`): short, named competencies, one exercise.
+- **Story**: class 9b (all 14) of a school helps in the school library, which moves from a card index (Karteikasten,
+  about 3000 cards) to a database: chapter 1 the model, chapter 2 creating tables and searching, chapter 3 cleaning up
+  contradictions. Told as a class chat in a `text` block, one line per message, an empty line between lines:
+
+  ```yaml
+  - type: text
+    text:
+      de: |
+        **Selin:** Frau Berg sagt, wir sollen alle Krimis raussuchen. 3000 Karten!
+
+        **Ali:** Da sitzen wir bis Weihnachten.
+  ```
+- **Characters** (fixed, never change): Jona (rotblonde kurze Haare #c8642a, grüner Pulli #2e8b57; tippt gern
+  Abfragen), Selin (dunkelbrauner Pferdeschwanz #3b2314, orange Jacke #e07b24; organisiert), Mia (schwarze Locken,
+  runde Brille, lila Jacke #7b4fb8; liest viel, kennt die Bücher), Tom (kurze dunkelblonde Haare #8a6a3a,
+  dunkelblauer Pulli #1f3a5f; Sport, ungeduldig), Ben (schwarze kurze Haare, eckige Brille, graue Jacke #6b7280;
+  fragt kritisch nach), Ali (dunkelbraune Locken #2a1a10, gelber Pulli #e0b324; rechnet gern), Lea (lange
+  hellbraune Haare mit Zopf #a0703a, türkise Jacke #1b9aaa; leiht am meisten aus). All 14 years old, class 9b.
+  Frau Berg: Klassenlehrerin der 9b, unterrichtet Informatik und betreut die Schulbibliothek (graue kurze Haare
+  #9a9a9a, Brille, petrolfarbener Blazer #24566b). Drawn only in `src/images/klasse-9b.svg` (style of
+  `klasse-6b.svg` of informatik-computer), names in the legend, never in the SVG.
 
 ## Terminology
 
-<!-- FILL IN: terms used and avoided (why); units, notation; how learners are addressed; glossary terms with
-wording. -->
+- Address: "du"; German in plain language (ISO 24495), English plain, "you". Every term is explained where it first
+  appears **on each page** (pages are opened alone) and is in the glossary (`definition` block, once per app).
+- Terms, one meaning each (de | en): Objekt | object; Objekttyp (once: "auch Entitätstyp oder Klasse") | entity;
+  Attribut | attribute; Attributwert | value; Datensatz (= Zeile) | record (= row); Datenfeld (= Spalte) | field
+  (= column); Tabelle | table; Tabellenschema | table schema; Datenbankschema | database schema; Datentyp | data
+  type; Primärschlüssel | primary key; Fremdschlüssel | foreign key; Beziehung | relationship; 1:n-Beziehung |
+  one-to-many relationship; Redundanz | data redundancy; Inkonsistenz (once: "auch Anomalie") | data
+  inconsistency; Datenbank | database; Datenbanksystem | database management system (DBMS); Abfrage | query;
+  Ergebnistabelle | result table.
+- Avoided: Relation (confused with Beziehung), Tupel, Instanz, Eintrag, "Entität" for one object; product names of
+  database systems (only "ein Datenbanksystem").
+- SQL in the original, never translated, its meaning in de/en beside it. Keywords upper case, names lower case
+  without umlauts (`buch_id`, `zurueckgegeben`), text in single quotes, decimal point, `;` at the end. Types taught:
+  `INTEGER` (ganze Zahl | integer), `DECIMAL(5,2)` (Kommazahl | decimal number), `VARCHAR` (Text | text/string),
+  `BOOLEAN` (Wahrheitswert | Boolean). No DATE, no DOUBLE, no GROUP BY.
+- Every run starts from the start tables again (the engine rolls back): CREATE/INSERT/UPDATE/DELETE always end with a
+  SELECT in the same input, and the page says so.
+- Database error messages are English: each typical mistake of a SqlUebung has its own message in de and en.
 
 ## Exercise patterns
 
-<!-- FILL IN: per pattern: name, competency, archetype form (block or question type, fixed parts, what varies),
-one example (file, id), data file. -->
+- **SQL schreiben** (sql-abfrage, datenbank-anlegen, primaerschluessel, beziehungen): `vue-component` `SqlUebung`
+  with `database`, `hidden` and `tasks` (`task` de/en, `solution`, `order: exact` with ORDER BY, `mistakes` with
+  `sql` and `message` de/en), `examples` accepted/rejected. Example: `anlegen/abfragen.yaml`, section `uebung`.
+  Every task runs through `node scripts/sql-eigenschaften.mjs` (see Adding).
+- **Abfrage lesen** (sql-abfrage): `single-choice` with the query as `code` and the table as `material`; options are
+  result tables in words; mistakes: AND/OR, < and <=.
+- **Begriffe zuordnen** (datenmodell, tabellenschema, redundanz): `matching`, left items short, right items under
+  24 characters (360 px).
+- **Teile ordnen** (datenbank-anlegen): `ordering` of the parts of a statement.
+- **Zählen** (tabellenschema): `generated` from `src/data/tabellen.yaml`: how many records/fields; mistake "rows and
+  columns swapped", "header counted as a record".
+- Self-contained: no "oben", no "drück Prüfen"; a figure goes into the question as `material`.
 
 ## Figures
 
-<!-- FILL IN: figure kinds and images, for what; conventions (colours, labels, units, orientation, sizes); alt
-texts and captions; image origin and licence. -->
+- `DatenModell` (component, display only): boxes per entity, name in singular on top, attributes below, primary key
+  underlined, optional type mark: `#` Zahl blue #2f5fb3, `Abc` Text violet #6a4c93, `✓/✗` Wahrheitswert green
+  #23704a; error marks red #b3261e (colours of informatik-tabellen). Lines with a verb, `1` and `n` at the ends.
+  All texts as props. Stacked at 360 px.
+- `SqlFeld` (component, display only): the runtime's SqlQuery with a given query to run.
+- `src/images/klasse-9b.svg`: own drawing, CC BY 4.0, ~35 units free bottom right for the licence badge.
+- Caption says what to look at; `alt` what it shows.
 
 ## Sources
 
-<!-- FILL IN: sources linked or relied on (Lehrplan, second explanations, videos, articles), how verified, what
-is left out; the creator's material stays local, never committed. -->
+- Map, GI standards, Lehrpläne HE/BY/NRW as above, each opened and quoted in the plan
+  (`.vibe/plans/01-informatik-datenbanken.md`, Notes).
+- SQL facts only from DuckDB documentation (https://duckdb.org/docs/1.3/sql/constraints.html,
+  https://duckdb.org/docs/1.3/sql/data_types/numeric.html) or ISO/IEC 9075.
+- Data: invented, `scripts/datensaetze.mjs` (seed fixed), CC0; no real persons.
 
 ## Adding a chapter or round
 
-<!-- FILL IN: the steps for a new chapter (explainer) or round (quiz), in order, with the files: competencies,
-content, exercises from the patterns, entry topics, check, commit. -->
+1. Take the competency from the map, place it by `requires`; new page file in its chapter, listed in `chapter.yaml`.
+2. Need new tables or rows: change `scripts/datensaetze.mjs` (visible and hidden), run `npm run datensaetze`.
+3. Write the page: sections `einstieg`, `erklaerung`, `beispiel`, `uebung`, story line in the chat.
+4. Copy SQL tasks into the test list of `scripts/sql-eigenschaften.mjs` (it reads every `SqlUebung` block of the
+   pages) and run `npm run sql-eigenschaften`: no weak task, no typical mistake counted right.
+5. `npx --no -- lernapps check`, screenshots at 360 and 1280 px, commit.
 
 ## Rules learned from mistakes
 
-<!-- FILL IN: one line per rule with the mistake it came from. "None yet." until the first. -->
+- A hidden database needs boundary rows: `LIKE '9%'` passed as right until the hidden data had a class 9d;
+  `seiten > 300` needs books with exactly 300 and 301 pages.
