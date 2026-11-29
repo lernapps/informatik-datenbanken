@@ -223,13 +223,13 @@ da sind, wie Tabellen mit Schlüsseln aufgebaut sind und wie verknüpfte Tabelle
       what it finds. Then show the creator the page and ask whether the others may follow it. Stop and wait. A
       change: change the pattern first.
       Creator: Orchestrator: Musterseite abfragen ist angenommen, die übrigen Seiten folgen diesem Muster. Bild „Die Klasse 9b in der Schulbibliothek“ mit den Figuren wie beschrieben ist festgelegt.
-- [ ] Kapitel ordnen, Seite datenbanken (Figuren 9b, Karteikasten, Unplugged-Anleitung, SqlFeld zählt) de+en
-- [ ] Kapitel ordnen, Seite datenmodell (DatenModell Buch/Leser, Übungen) de+en
-- [ ] Kapitel ordnen, Recap datentypen und Seite tabellenschema (Typ-Marken, generated Zählaufgabe) de+en
-- [ ] Kapitel anlegen, Seite primaerschluessel (SqlUebung doppelter Schlüssel) de+en
-- [ ] Kapitel anlegen, Seiten anlegen (CREATE TABLE, INSERT) und aendern (UPDATE, DELETE) de+en
-- [ ] Kapitel anlegen, Recap bedingungen und Seite zaehlen (ORDER BY, COUNT) de+en
-- [ ] Kapitel verknuepfen, Seiten redundanz und beziehungen (Fremdschlüssel, JOIN) de+en
+- [x] Kapitel ordnen, Seite datenbanken (Figuren 9b, Karteikasten, Unplugged-Anleitung, SqlFeld zählt) de+en
+- [x] Kapitel ordnen, Seite datenmodell (DatenModell Buch/Leser, Übungen) de+en
+- [x] Kapitel ordnen, Recap datentypen und Seite tabellenschema (Typ-Marken, generated Zählaufgabe) de+en
+- [x] Kapitel anlegen, Seite primaerschluessel (SqlUebung doppelter Schlüssel) de+en
+- [x] Kapitel anlegen, Seiten anlegen (CREATE TABLE, INSERT) und aendern (UPDATE, DELETE) de+en
+- [x] Kapitel anlegen, Recap bedingungen und Seite zaehlen (ORDER BY, COUNT) de+en
+- [x] Kapitel verknuepfen, Seiten redundanz und beziehungen (Fremdschlüssel, JOIN) de+en
 - [ ] Prüferrunde: Lernende (9. Klasse) und Fachprüfer über die ganze App, Funde einarbeiten, Geschichte auf Widersprüche lesen
 <!-- tasks: pages (8 added): the other pages or screens, after the pattern -->
 - [ ] Update the content guide so that it describes the app as built (`app-content-matches`).
