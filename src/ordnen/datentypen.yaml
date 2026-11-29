@@ -1,0 +1,109 @@
+# yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
+title:
+  de: "Das brauchst du hier: Datentypen"
+  en: "What you need here: data types"
+description:
+  de: Die vier Datentypen ganze Zahl, Kommazahl, Text und Wahrheitswert, kurz wiederholt.
+  en: The four data types integer, decimal number, text and Boolean, repeated in short.
+recap: informatik/datentypen
+blocks:
+  - type: section
+    id: erklaerung
+    title:
+      de: Kannst du das schon?
+      en: Can you do this already?
+    blocks:
+      - type: text
+        text:
+          de: |
+            Auf der nächsten Seite bekommt jedes Attribut einen Datentyp. Dafür brauchst du die **Datentypen**: Ich
+            kann die Datentypen ganze Zahl, Kommazahl, Text und Wahrheitswert unterscheiden und für eine Angabe den
+            passenden Datentyp wählen.
+
+            Ein **Datentyp** legt fest, welche Art von Wert eine Angabe haben darf. In dieser App hat jeder Typ ein
+            Zeichen und eine Farbe:
+          en: |
+            On the next page every attribute gets a data type. For that you need **data types**: I can tell apart the
+            data types integer, decimal number, text and Boolean, and choose the right data type for a piece of
+            information.
+
+            A **data type** fixes what kind of value a piece of information may have. In this app each type has a sign and a colour:
+      - type: table
+        caption:
+          de: "Vier Angaben über ein Buch mit ihrem Datentyp, seinem Zeichen und seiner Farbe"
+          en: "Four pieces of information about a book with their data type, its sign and its colour"
+        header:
+          - { de: Angabe, en: Information }
+          - { de: Datentyp, en: Data type }
+          - { de: Zeichen, en: Sign }
+        rows:
+          - [
+              { de: "seiten: 212", en: "seiten (pages): 212" },
+              { de: ganze Zahl, en: integer },
+              { de: "Zeichen #, blau", en: "sign #, blue" },
+            ]
+          - [
+              { de: "preis: 12.95", en: "preis (price): 12.95" },
+              { de: Kommazahl, en: decimal number },
+              { de: "Zeichen #.#, blau", en: "sign #.#, blue" },
+            ]
+          - [
+              { de: "titel: Torjäger", en: "titel (title): Torjäger" },
+              { de: Text, en: text },
+              { de: "Zeichen Abc, violett", en: "sign Abc, violet" },
+            ]
+          - [
+              { de: "ausgeliehen: wahr", en: "ausgeliehen (on loan): true" },
+              { de: Wahrheitswert, en: Boolean },
+              { de: "Zeichen ✓/✗, grün", en: "sign ✓/✗, green" },
+            ]
+      - type: text
+        text:
+          de: |
+            Mit Zahlen kann man rechnen und sie der Größe nach vergleichen. Eine Kommazahl schreibt man in der
+            Informatik mit Punkt: 12.95. Ein Wahrheitswert ist nur wahr oder falsch.
+          en: |
+            You can calculate with numbers and compare them by size. In computing you write a decimal number with a
+            point: 12.95. A Boolean is only true or false.
+  - type: section
+    id: uebung
+    title:
+      de: Kurz prüfen
+      en: Quick check
+    blocks:
+      - type: matching
+        id: typ-zuordnen
+        text:
+          de: Welcher Datentyp passt zu jeder Angabe über ein Buch?
+          en: Which data type fits each piece of information about a book?
+        pairs:
+          - left:
+              de: Erscheinungsjahr, z. B. 2019
+              en: Year it came out, e.g. 2019
+            right:
+              de: ganze Zahl
+              en: integer
+          - left:
+              de: Preis, z. B. 8.50
+              en: Price, e.g. 8.50
+            right:
+              de: Kommazahl
+              en: decimal number
+          - left:
+              de: Name der Autorin
+              en: Name of the author
+            right:
+              de: Text
+              en: text
+          - left:
+              de: ist gerade ausgeliehen
+              en: is on loan right now
+            right:
+              de: Wahrheitswert
+              en: Boolean
+        explanation:
+          de: "Jahre sind ganze Zahlen, Preise Kommazahlen, Namen Text. „Ausgeliehen“ ist nur wahr oder falsch."
+          en: "Years are integers, prices decimal numbers, names text. “On loan” is only true or false."
+        hint:
+          de: Kann man damit rechnen? Hat es ein Komma? Ist es nur ja oder nein? Sonst ist es Text.
+          en: Can you calculate with it? Does it have a point? Is it only yes or no? Otherwise it is text.

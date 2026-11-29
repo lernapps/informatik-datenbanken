@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
+title:
+  de: Tabellen anlegen und abfragen
+  en: Creating and querying tables
+summary:
+  de: Die 9b legt Tabellen mit Schlüsseln an, ändert Datensätze und sucht mit SQL im Bestand der Bibliothek.
+  en: Class 9b creates tables with keys, changes records and searches the library's stock with SQL.
+pages: [primaerschluessel, anlegen, bedingungen, abfragen, zaehlen, aendern]
+selfAssessment:
+  pages:
+    - exercises:
+        - /anlegen/primaerschluessel/#schluessel-werte
+        - /anlegen/primaerschluessel/#schluessel-buch
+        - /anlegen/anlegen/#typ-und-wert
+    - exercises:
+        - /anlegen/anlegen/#insert-richtig
+        - /anlegen/abfragen/#oder-zaehlen
+        - /anlegen/abfragen/#teile-der-abfrage
+    - exercises:
+        - /anlegen/zaehlen/#count-zeilen
+        - /anlegen/zaehlen/#sortieren-vorhersagen
+        - /anlegen/aendern/#anweisungen
+        - /anlegen/aendern/#update-ohne-where

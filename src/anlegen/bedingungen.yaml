@@ -1,0 +1,129 @@
+# yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
+title:
+  de: "Das brauchst du hier: Vergleiche und UND, ODER"
+  en: "What you need here: comparisons and AND, OR"
+description:
+  de: Vergleichen und Bedingungen verknüpfen, kurz wiederholt, bevor du Abfragen schreibst.
+  en: Comparing values and joining conditions, repeated in short before you write queries.
+recap: [informatik/rechnen-und-vergleichen, informatik/logische-verknuepfungen]
+blocks:
+  - type: section
+    id: erklaerung
+    title:
+      de: Kannst du das schon?
+      en: Can you do this already?
+    blocks:
+      - type: text
+        text:
+          de: |
+            Auf den nächsten Seiten suchst du Bücher mit Bedingungen. Dafür brauchst du zwei Dinge, die du kennst:
+
+            - **Rechen- und Vergleichsoperatoren**: Ich kann Werte vergleichen, zum Beispiel mit < und =.
+            - **Logische Verknüpfungen**: Ich kann Bedingungen mit und, oder und nicht verknüpfen und den
+              Wahrheitswert des Ergebnisses bestimmen.
+          en: |
+            On the next pages you search for books with conditions. For that you need two things you know:
+
+            - **Arithmetic and comparison operators**: I can compare values, for example with < and =.
+            - **Logical operators**: I can join conditions with and, or and not, and work out whether the result is
+              true or false.
+      - type: table
+        caption:
+          de: Die Vergleiche in SQL. Jeder Vergleich ist für eine Zeile wahr oder falsch.
+          en: The comparisons in SQL. Each comparison is true or false for a row.
+        header:
+          - de: Zeichen
+            en: Sign
+          - de: Bedeutung
+            en: Meaning
+          - de: "wahr für 300 Seiten?"
+            en: "true for 300 pages?"
+        rows:
+          - - de: "seiten = 300"
+              en: "seiten = 300"
+            - de: gleich
+              en: equal to
+            - de: ja
+              en: "yes"
+          - - de: "seiten <> 300"
+              en: "seiten <> 300"
+            - de: ungleich
+              en: not equal to
+            - de: nein
+              en: "no"
+          - - de: "seiten > 300"
+              en: "seiten > 300"
+            - de: größer als
+              en: greater than
+            - de: nein
+              en: "no"
+          - - de: "seiten >= 300"
+              en: "seiten >= 300"
+            - de: größer oder gleich
+              en: greater than or equal to
+            - de: ja
+              en: "yes"
+          - - de: "seiten <= 300"
+              en: "seiten <= 300"
+            - de: kleiner oder gleich
+              en: less than or equal to
+            - de: ja
+              en: "yes"
+          - - de: "seiten < 300"
+              en: "seiten < 300"
+            - de: kleiner als
+              en: less than
+            - de: nein
+              en: "no"
+      - type: text
+        text:
+          de: |
+            In SQL heißen die Verknüpfungen **AND** (und), **OR** (oder) und **NOT** (nicht). **AND** ist wahr, wenn
+            beide Bedingungen wahr sind. **OR** ist wahr, wenn mindestens eine wahr ist. **NOT** dreht wahr und falsch
+            um.
+          en: |
+            In SQL the operators are called **AND**, **OR** and **NOT**. **AND** is true when both conditions are
+            true. **OR** is true when at least one is true. **NOT** turns true into false and false into true.
+  - type: section
+    id: uebung
+    title:
+      de: Kurz prüfen
+      en: Quick check
+    blocks:
+      - type: single-choice
+        id: und-oder-wahr
+        text:
+          de: "Ein Buch hat 250 Seiten und ist ein Krimi. Welche Bedingung ist für dieses Buch falsch?"
+          en: "A book has 250 pages and is a crime novel. Which condition is false for this book?"
+        options:
+          - text:
+              de: "seiten > 300 AND genre = 'Krimi'"
+              en: "seiten > 300 AND genre = 'Krimi'"
+            correct: true
+            info:
+              de: "250 ist nicht größer als 300. Bei AND müssen beide Teile wahr sein, also ist das Ganze falsch."
+              en: "250 is not greater than 300. With AND both parts must be true, so the whole is false."
+          - text:
+              de: "seiten > 300 OR genre = 'Krimi'"
+              en: "seiten > 300 OR genre = 'Krimi'"
+            correct: false
+            info:
+              de: "Der zweite Teil ist wahr. Bei OR reicht ein wahrer Teil, also ist das Ganze wahr."
+              en: "The second part is true. With OR one true part is enough, so the whole is true."
+          - text:
+              de: "NOT seiten > 300"
+              en: "NOT seiten > 300"
+            correct: false
+            info:
+              de: "seiten > 300 ist falsch. NOT dreht das um, also ist das Ganze wahr."
+              en: "seiten > 300 is false. NOT turns that round, so the whole is true."
+          - text:
+              de: "seiten < 300 AND genre = 'Krimi'"
+              en: "seiten < 300 AND genre = 'Krimi'"
+            correct: false
+            info:
+              de: "250 ist kleiner als 300, und es ist ein Krimi. Beide Teile sind wahr, also auch das Ganze."
+              en: "250 is less than 300, and it is a crime novel. Both parts are true, so the whole is true."
+        explanation:
+          de: "Bei AND entscheidet der falsche Teil: Ein einziger falscher Teil macht die ganze Bedingung falsch."
+          en: "With AND the false part decides: one single false part makes the whole condition false."

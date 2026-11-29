@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
+format: 2
+strand: informatik/daten
+title:
+  de: "Daten speichern und finden: Datenbanken"
+  en: "Storing and finding data: databases"
+intro:
+  de: >-
+    Die Klasse 9b bringt die Schulbibliothek vom Karteikasten in eine Datenbank. Du planst mit ihr das Datenmodell,
+    legst Tabellen an und suchst mit echten SQL-Abfragen im Bestand. Für die Klassen 9 und 10.
+  en: >-
+    Class 9b moves the school library from a card index into a database. With them, you plan the data model, create
+    tables and search the stock with real SQL queries. For years 9 and 10.
+languages: [de, en]
+chapters: [ordnen, anlegen, verknuepfen]
+engines: [sql]
+tasks: { start: first }
+sources:
+  - title:
+      de: "Gesellschaft für Informatik: Bildungsstandards Informatik für die Sekundarstufe I (2025)"
+      en: "German Informatics Society: educational standards for computing, lower secondary (2025, German)"
+    url: https://www.mnu.de/images/fachbereiche/Informatik/Bildungsstandards_Sek_I_2025__pdf-A_.pdf
+  - title:
+      de: SELECT (DuckDB-Dokumentation)
+      en: SELECT (DuckDB documentation)
+    url: https://duckdb.org/docs/1.4/sql/statements/select
+  - title:
+      de: Constraints (DuckDB-Dokumentation)
+      en: Constraints (DuckDB documentation)
+    url: https://duckdb.org/docs/1.4/sql/constraints

@@ -1,0 +1,334 @@
+# yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
+title:
+  de: Wozu Datenbanken?
+  en: What are databases for?
+description:
+  de: "Wo im Alltag Datenbanken große Datenbestände verwalten, und warum ein Karteikasten bei 3000 Büchern nicht mehr
+    reicht."
+  en: "Where databases look after large amounts of data in everyday life, and why a card index is not enough for 3000
+    books."
+competencies: [datenbanken-im-alltag]
+blocks:
+  - type: section
+    id: einstieg
+    title:
+      de: Die 9b in der Schulbibliothek
+      en: Class 9b in the school library
+    blocks:
+      - type: labelled-figure
+        image: images/klasse-9b.svg
+        alt:
+          de:
+            "Acht Personen vor Bücherregalen in einer Bibliothek: eine Lehrerin und sieben Jugendliche. Rechts steht ein
+            Holzkasten voller Karteikarten auf dem Tisch."
+          en:
+            "Eight people in front of bookshelves in a library: a teacher and seven teenagers. On the right, a wooden box full
+            of index cards stands on the table."
+        caption:
+          de: Die Klasse 9b mit Frau Berg in der Schulbibliothek. Die Zahlen gehören zu den Namen darunter.
+          en: Class 9b with Frau Berg in the school library. The numbers go with the names below.
+        source:
+          de: eigene Zeichnung
+          en: own drawing
+        licence: CC-BY-4.0
+        labels:
+          - { x: 8, y: 22, text: { de: Frau Berg, en: Frau Berg } }
+          - { x: 19, y: 27, text: { de: Jona, en: Jona } }
+          - { x: 29, y: 27, text: { de: Selin, en: Selin } }
+          - { x: 39, y: 27, text: { de: Mia, en: Mia } }
+          - { x: 50, y: 27, text: { de: Tom, en: Tom } }
+          - { x: 60, y: 27, text: { de: Ben, en: Ben } }
+          - { x: 67, y: 33, text: { de: Ali, en: Ali } }
+          - { x: 88, y: 27, text: { de: Lea, en: Lea } }
+          - { x: 79, y: 64, marker: "9", text: { de: der Karteikasten, en: the card index } }
+      - type: text
+        text:
+          de: |
+            Das ist die Klasse 9b: Jona, Selin, Mia, Tom, Ben, Ali und Lea sind 14 Jahre alt. Frau Berg ist ihre
+            Klassenlehrerin. Sie unterrichtet Informatik und betreut die Schulbibliothek. Die Bibliothek hat rund
+            3000 Bücher. Zu jedem Buch gibt es eine Karte im Karteikasten.
+
+            **Frau Berg:** Die Kartei ist voll, und keiner findet mehr etwas. Wer hilft mir, die Bibliothek in eine
+            Datenbank zu bringen?
+
+            **Ben:** Wozu? Die Karten sind doch nach Titeln sortiert.
+
+            **Lea:** Dann such mal alle Krimis!
+          en: |
+            This is class 9b: Jona, Selin, Mia, Tom, Ben, Ali and Lea are 14 years old. Frau Berg is their class
+            teacher. She teaches computing and looks after the school library. The library has about 3000 books.
+            For each book there is a card in the card index.
+
+            **Frau Berg:** The card index is full, and nobody can find anything any more. Who will help me move the
+            library into a database?
+
+            **Ben:** What for? The cards are sorted by title.
+
+            **Lea:** Then try to find all the crime novels!
+      - type: single-choice
+        id: krimis-suchen
+        text:
+          de:
+            "Ein Karteikasten hat 3000 Karten, nach Titel sortiert. Auf jeder Karte stehen Titel, Autor, Genre, Jahr und Seiten.
+            Wie findest du alle Krimis?"
+          en:
+            "A card index has 3000 cards, sorted by title. Each card shows the title, author, genre, year and pages. How do you
+            find all the crime novels?"
+        options:
+          - text:
+              de: Ich muss jede der 3000 Karten ansehen.
+              en: I have to look at every one of the 3000 cards.
+            correct: true
+            info:
+              de: "Genau. Die Karten sind nach Titel sortiert, nicht nach Genre. Ein Krimi kann überall stehen."
+              en: "Exactly. The cards are sorted by title, not by genre. A crime novel can be anywhere."
+          - text:
+              de: Ich schaue nur unter dem Buchstaben K nach.
+              en: I only look under the letter K (crime novel is Krimi in German).
+            correct: false
+            info:
+              de: "Unter K stehen Titel, die mit K anfangen. Ein Krimi kann aber jeden Titel haben."
+              en: "Under K you find titles that start with K. But a crime novel can have any title."
+          - text:
+              de: Ich nehme die ersten 100 Karten, dort stehen die Krimis.
+              en: I take the first 100 cards; the crime novels are there.
+            correct: false
+            info:
+              de: "Vorne stehen die Titel mit A. Die Sortierung nach Titel sagt nichts über das Genre."
+              en: "At the front are the titles starting with A. Sorting by title says nothing about the genre."
+        explanation:
+          de: "Ein Karteikasten hat nur eine Sortierung. Wer nach etwas anderem sucht, muss alle Karten durchgehen."
+          en: "A card index has only one order. If you search for something else, you have to go through all cards."
+  - type: section
+    id: erklaerung
+    title:
+      de: Was eine Datenbank kann
+      en: What a database can do
+    blocks:
+      - type: text
+        text:
+          de: |
+            Auf dieser Seite lernst du, wo Datenbanken im Alltag große Datenbestände verwalten und wozu man sie
+            braucht. Du kennst schon Tabellen als eine Form, Information darzustellen
+            ([Darstellungsformen von Information](https://lernapps.net/apps/map/informatik/c/darstellungsformen-von-information/)).
+          en: |
+            On this page you learn where databases look after large amounts of data in everyday life, and what they
+            are for. You already know tables as one way to show information
+            ([representing information](https://lernapps.net/apps/map/informatik/c/darstellungsformen-von-information/)).
+      - type: definition
+        term:
+          de: Datenbank
+          en: database
+        explanation:
+          de: Eine geordnete Sammlung von Daten, die zusammengehören, gespeichert in Tabellen.
+          en: An organised collection of data that belong together, stored in tables.
+      - type: definition
+        term:
+          de: Datenbanksystem
+          en: database management system (DBMS)
+        explanation:
+          de:
+            Das Programm, das Datenbanken speichert, prüft und darin sucht. Die Datenbank sind die Daten, das Datenbanksystem
+            ist das Programm.
+          en: The software that stores and checks databases and searches them. The database is the data; the DBMS is the software.
+      - type: text
+        text:
+          de: |
+            Ein Datenbanksystem findet in Sekunden, was du suchst: nach jedem Merkmal, nicht nur nach einem. Viele
+            Menschen können gleichzeitig damit arbeiten, und es prüft, ob die Daten zusammenpassen. Probiere es aus:
+            Der Befehl im Feld unten zählt alle Krimis im ganzen Bestand. Wie sie funktioniert, lernst du später.
+          en: |
+            A DBMS finds what you are looking for in seconds: by any feature, not only by one. Many people can work
+            with it at the same time, and it checks that the data fit together. Try it: the command in the field below counts all
+            crime novels (Krimi) in the whole stock. You will learn later how it works.
+      - type: vue-component
+        component: SqlFeld
+        props:
+          database: bibliothek-gross
+          query: "SELECT COUNT(*) AS anzahl FROM buch WHERE genre = 'Krimi';"
+          hint:
+            de: "Drück auf „Ausführen“. Zähle die Sekunden, bis die Zahl da ist."
+            en: "Press “Run”. Count the seconds until the number appears."
+        nojs:
+          de:
+            "Ein Feld für SQL-Abfragen auf dem ganzen Bestand der Bibliothek, mit einer Abfrage, die alle Krimis zählt. Das
+            Ergebnis ist 355: So viele Krimis hat die Bibliothek."
+          en:
+            "A field for SQL queries on the library's whole stock, with a query that counts all crime novels. The result is 355:
+            the library has that many crime novels."
+  - type: section
+    id: beispiel
+    title:
+      de: Karten von Hand suchen
+      en: Searching cards by hand
+    blocks:
+      - type: example
+        title:
+          de: Ohne Computer ausprobieren
+          en: Try it without a computer
+        blocks:
+          - type: text
+            text:
+              de: |
+                Ihr braucht 30 Karteikarten oder Zettel, zu zweit oder zu dritt.
+
+                1. Schreibt auf jede Karte einen erfundenen Buchtitel, ein Genre (Krimi, Fantasy, Sachbuch oder Comic)
+                   und eine Seitenzahl.
+                2. Sortiert die Karten nach dem Titel, von A bis Z.
+                3. Eine Person stoppt die Zeit. Die andere sucht alle Krimis mit mehr als 200 Seiten.
+                4. Sortiert dann nach Genre und sucht noch einmal. Was ist schneller? Was passiert, wenn ihr danach
+                   wieder nach Titeln suchen wollt?
+              en: |
+                You need 30 index cards or slips of paper, in pairs or threes.
+
+                1. On each card, write a made-up book title, a genre (crime, fantasy, non-fiction or comic) and a
+                   number of pages.
+                2. Sort the cards by title, from A to Z.
+                3. One person times it. The other finds all crime novels with more than 200 pages.
+                4. Then sort by genre and search again. Which is faster? What happens if you then want to search by
+                   title again?
+      - type: text
+        text:
+          de: |
+            **Ali:** 30 Karten gehen ja noch. Aber 3000? Das dauert hundertmal so lange.
+
+            **Selin:** Und Schulverwaltung, Fahrplan-App und Online-Shop haben noch viel mehr Daten. Die nutzen alle
+            Datenbanken.
+          en: |
+            **Ali:** 30 cards are fine. But 3000? That takes a hundred times as long.
+
+            **Selin:** And the school office, the timetable app and online shops have far more data. They all use
+            databases.
+  - type: section
+    id: uebung
+    title:
+      de: Übung
+      en: Exercise
+    blocks:
+      - type: matching
+        id: datenbanken-alltag
+        text:
+          de: Wo steckt eine Datenbank dahinter? Ordne zu, was dort gespeichert wird.
+          en: Where is there a database behind it? Match what is stored there.
+        pairs:
+          - left:
+              de: Schulverwaltung
+              en: School office
+            right:
+              de: Schüler und Klassen
+              en: students and classes
+          - left:
+              de: Fahrplan-App
+              en: Timetable app
+            right:
+              de: Haltestellen und Zeiten
+              en: stops and times
+          - left:
+              de: Online-Shop
+              en: Online shop
+            right:
+              de: Artikel und Preise
+              en: items and prices
+          - left:
+              de: Bibliothek
+              en: Library
+            right:
+              de: Bücher und Ausleihen
+              en: books and loans
+        explanation:
+          de: "Überall gibt es sehr viele Angaben derselben Art, die viele Menschen schnell finden wollen."
+          en: "Everywhere there is very much information of the same kind that many people want to find quickly."
+        hint:
+          de: "Frag dich bei jedem Ort: Was wird dort tausendfach gespeichert und gesucht?"
+          en: "For each place ask: what is stored and searched thousands of times there?"
+      - type: multiple-choice
+        id: wozu-datenbank
+        text:
+          de: Was kann ein Datenbanksystem besser als ein Karteikasten? Wähle alle passenden Antworten.
+          en: What can a DBMS do better than a card index? Choose all answers that fit.
+        options:
+          - text:
+              de: nach jedem Merkmal schnell suchen
+              en: search quickly by any feature
+            correct: true
+            info:
+              de: "Ja: Es ist egal, ob du nach Titel, Genre oder Seitenzahl suchst."
+              en: "Yes: it does not matter whether you search by title, genre or number of pages."
+          - text:
+              de: vielen Menschen gleichzeitig Zugriff geben
+              en: let many people use it at the same time
+            correct: true
+            info:
+              de: "Ja: Den Karteikasten kann immer nur eine Person durchsuchen."
+              en: "Yes: only one person at a time can search the card index."
+          - text:
+              de: Daten zählen und vergleichen
+              en: count and compare data
+            correct: true
+            info:
+              de: "Ja: Die Krimi-Abfrage hat in einem Augenblick alle Krimis gezählt."
+              en: "Yes: the crime-novel query counted all crime novels in a moment."
+          - text:
+              de: ohne Strom und Gerät funktionieren
+              en: work without power and a device
+            correct: false
+            info:
+              de: "Das kann der Karteikasten. Ein Datenbanksystem ist ein Programm und braucht einen Computer."
+              en: "The card index can do that. A DBMS is software and needs a computer."
+        explanation:
+          de: "Ein Datenbanksystem sucht, zählt und prüft große Datenbestände schnell, für viele Menschen zugleich."
+          en: "A DBMS searches, counts and checks large amounts of data quickly, for many people at once."
+      - type: single-choice
+        id: datenbank-oder-system
+        text:
+          de: "Ben sagt: „Die Datenbank ist das Programm auf dem Computer.“ Was stimmt?"
+          en: "Ben says: “The database is the software on the computer.” What is true?"
+        options:
+          - text:
+              de: Die Datenbank sind die Daten, das Programm ist das Datenbanksystem.
+              en: The database is the data; the software is the DBMS.
+            correct: true
+            info:
+              de: "Genau: Das Datenbanksystem verwaltet die Datenbank, also die gespeicherten Tabellen."
+              en: "Exactly: the DBMS looks after the database, that is, the stored tables."
+          - text:
+              de: Ben hat recht, Datenbank und Programm sind dasselbe.
+              en: Ben is right; database and software are the same.
+            correct: false
+            info:
+              de: "Das verwechseln viele. Die Daten können bleiben, auch wenn man das Programm wechselt."
+              en: "Many people mix them up. The data can stay even if you change the software."
+          - text:
+              de: Eine Datenbank ist eine einzelne Tabellendatei auf dem Computer.
+              en: A database is a single spreadsheet file on the computer.
+            correct: false
+            info:
+              de:
+                "Eine Tabellendatei ist keine Datenbank: Eine Datenbank hat oft viele Tabellen, die zusammengehören, und ein
+                Datenbanksystem prüft sie."
+              en:
+                "A spreadsheet file is not a database: a database often has many tables that belong together, and a DBMS checks
+                them."
+        explanation:
+          de: "Datenbank = die geordneten Daten in Tabellen. Datenbanksystem = das Programm, das mit ihnen arbeitet."
+          en: "Database = the organised data in tables. DBMS = the software that works with them."
+      - type: true-false
+        id: nur-firmen
+        text:
+          de: Nur große Firmen nutzen Datenbanken.
+          en: Only big companies use databases.
+        answer: false
+        explanation:
+          de: "Auch Schulen, Vereine, Bibliotheken und die Apps auf deinem Handy speichern ihre Daten in Datenbanken."
+          en: "Schools, clubs, libraries and the apps on your phone store their data in databases too."
+        hint:
+          de: Denk an deine Schule, deine Bibliothek und die Apps auf deinem Handy.
+          en: Think of your school, your library and the apps on your phone.
+      - type: text
+        text:
+          de: |
+            **Frau Berg:** Also, wir bauen eine Datenbank. Aber zuerst müssen wir planen: Was wollen wir über jedes
+            Buch speichern?
+          en: |
+            **Frau Berg:** So, we will build a database. But first we have to plan: what do we want to store about
+            each book?

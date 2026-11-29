@@ -1,0 +1,18 @@
+# yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
+title:
+  de: Daten ordnen
+  en: Organising data
+summary:
+  de: Die 9b plant, wie die Schulbibliothek vom Karteikasten in eine Datenbank kommt, mit Datenmodell und Tabellenschema.
+  en: Class 9b plans how the school library moves from a card index into a database, with a data model and a table schema.
+pages: [datenbanken, datenmodell, datentypen, tabellenschema]
+selfAssessment:
+  pages:
+    - exercises:
+        - /ordnen/datenbanken/#datenbanken-alltag
+        - /ordnen/datenbanken/#wozu-datenbank
+        - /ordnen/datenmodell/#begriffe-zuordnen
+    - exercises:
+        - /ordnen/datenmodell/#attribute-von-buch
+        - /ordnen/tabellenschema/#datensaetze-zaehlen
+        - /ordnen/tabellenschema/#typ-in-sql

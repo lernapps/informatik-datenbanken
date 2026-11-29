@@ -1,0 +1,279 @@
+# yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
+title:
+  de: Sortieren und zählen
+  en: Sorting and counting
+description:
+  de: "Das Ergebnis einer Abfrage mit ORDER BY sortieren und mit COUNT(*) Datensätze zählen, auch im großen Bestand."
+  en: "Sorting the result of a query with ORDER BY and counting records with COUNT(*), also in the large stock."
+competencies: [sql-abfrage]
+blocks:
+  - type: section
+    id: einstieg
+    title:
+      de: Wie viele Krimis haben wir?
+      en: How many crime novels do we have?
+    blocks:
+      - type: text
+        text:
+          de: |
+            **Frau Berg:** Für die Bestellung brauche ich zwei Dinge: Wie viele Krimis haben wir? Und eine Liste der
+            Krimis, die dicksten zuerst.
+
+            **Ali:** Zählen kann ich! Aber 3000 Karteikarten?
+
+            **Jona:** Das zählt die Datenbank für uns.
+          en: |
+            **Frau Berg:** For the order I need two things: how many crime novels do we have? And a list of the crime
+            novels, the thickest first.
+
+            **Ali:** I can count! But 3000 index cards?
+
+            **Jona:** The database counts them for us.
+      - type: text
+        text:
+          de: |
+            Du kennst schon **Abfragen** mit SELECT, FROM und WHERE. Sie geben eine **Ergebnistabelle** zurück. Auf
+            dieser Seite sortierst du sie und lässt die Datenbank Datensätze zählen.
+          en: |
+            You already know **queries** with SELECT, FROM and WHERE. They give back a **result table**. On this page
+            you sort it and let the database count records.
+      - type: number
+        id: count-zeilen
+        text:
+          de:
+            "Die Tabelle buch hat 3000 Datensätze. Die Abfrage SELECT COUNT(*) FROM buch; zählt sie. Wie viele Zeilen hat ihre
+            Ergebnistabelle?"
+          en:
+            "The table buch has 3000 records. The query SELECT COUNT(*) FROM buch; counts them. How many rows does its result
+            table have?"
+        answer: 1
+        tolerance: 0
+        mistakes:
+          - answer: 3000
+            message:
+              de: "3000 ist der Wert, der in der Ergebnistabelle steht. Die Ergebnistabelle hat nur eine Zeile mit dieser Zahl."
+              en: "3000 is the value in the result table. The result table has only one row with this number."
+        hint:
+          de: COUNT(*) gibt keine Bücher aus, sondern eine einzige Zahl.
+          en: COUNT(*) does not give out books, but one single number.
+        explanation:
+          de: "COUNT(*) zählt die Zeilen und gibt eine einzige Zahl aus: Die Ergebnistabelle hat eine Zeile, darin steht 3000."
+          en: "COUNT(*) counts the rows and gives out one single number: the result table has one row, and it says 3000."
+  - type: section
+    id: erklaerung
+    title:
+      de: ORDER BY und COUNT
+      en: ORDER BY and COUNT
+    blocks:
+      - type: code
+        language: sql
+        code: |
+          SELECT titel, seiten
+          FROM buch
+          WHERE genre = 'Krimi'
+          ORDER BY seiten DESC;
+        caption:
+          de: Alle Krimis, die dicksten zuerst
+          en: All crime novels, the thickest first
+      - type: text
+        text:
+          de: |
+            - **ORDER BY** sortiert die Ergebnistabelle nach einem Datenfeld, von klein nach groß. **DESC** dreht die
+              Reihenfolge um: von groß nach klein. ORDER BY steht ganz am Ende.
+            - **COUNT(*)** zählt die Zeilen, die WHERE übrig lässt. Die Ergebnistabelle hat dann nur eine Zeile mit der
+              Anzahl.
+
+            Ohne ORDER BY legt die Datenbank keine Reihenfolge fest.
+          en: |
+            - **ORDER BY** sorts the result table by a field, from small to large. **DESC** turns the order round: from
+              large to small. ORDER BY goes at the very end.
+            - **COUNT(*)** counts the rows that WHERE leaves. The result table then has only one row with the number.
+
+            Without ORDER BY the database does not fix any order.
+      - type: vue-component
+        component: SqlFeld
+        props:
+          database: bibliothek-gross
+          query: "SELECT COUNT(*)
+
+            FROM buch
+
+            WHERE genre = 'Krimi';"
+          hint:
+            de: "Führe die Abfrage aus: Sie zählt die Krimis unter 3000 Büchern. Zähle dann die Comics."
+            en: "Run the query: it counts the crime novels among 3000 books. Then count the comics."
+        nojs:
+          de: |
+            Ein Feld mit der Abfrage SELECT COUNT(*) FROM buch WHERE genre = 'Krimi'; auf dem ganzen Bestand. Ihre
+            Ergebnistabelle hat eine Zeile mit der Zahl 355.
+          en: |
+            A field with the query SELECT COUNT(*) FROM buch WHERE genre = 'Krimi'; on the whole stock. Its result table
+            has one row with the number 355.
+  - type: section
+    id: beispiel
+    title:
+      de: Sortieren vorhersagen
+      en: Predicting the order
+    blocks:
+      - type: ordering
+        id: sortieren-vorhersagen
+        text:
+          de: "In welcher Reihenfolge gibt die Abfrage SELECT titel FROM buch ORDER BY jahr DESC; diese vier Bücher aus?"
+          en: "In which order does the query SELECT titel FROM buch ORDER BY jahr DESC; give out these four books?"
+        items:
+          - { de: "Robo und Rita (2023)", en: "Robo und Rita (2023)" }
+          - { de: "Der Schatten am Kanal (2022)", en: "Der Schatten am Kanal (2022)" }
+          - { de: "Die Spur im Nebel (2019)", en: "Die Spur im Nebel (2019)" }
+          - { de: "Die Insel aus Glas (2010)", en: "Die Insel aus Glas (2010)" }
+        explanation:
+          de: "DESC sortiert von groß nach klein: das neueste Jahr zuerst, 2023, 2022, 2019, 2010."
+          en: "DESC sorts from large to small: the latest year first, 2023, 2022, 2019, 2010."
+        hint:
+          de: "DESC heißt absteigend: Das größte Jahr kommt zuerst."
+          en: "DESC means descending: the largest year comes first."
+      - type: true-false
+        id: ohne-order-by
+        text:
+          de: Ohne ORDER BY ist garantiert, dass die Zeilen einer Abfrage immer in derselben Reihenfolge kommen.
+          en: Without ORDER BY it is guaranteed that the rows of a query always come in the same order.
+        answer: false
+        explanation:
+          de:
+            "Ohne ORDER BY ist keine Reihenfolge garantiert. Oft bleibt sie gleich, sie kann sich aber ändern, zum Beispiel bei
+            großen Tabellen. Wer eine Reihenfolge braucht, schreibt ORDER BY."
+          en:
+            "Without ORDER BY no order is guaranteed. It often stays the same, but it can change, for example with large tables.
+            If you need an order, write ORDER BY."
+        hint:
+          de: Was verspricht die Datenbank, wenn du nicht sagst, wie sortiert werden soll?
+          en: What does the database promise if you do not say how to sort?
+  - type: section
+    id: uebung
+    title:
+      de: Übung
+      en: Exercise
+    blocks:
+      - type: text
+        text:
+          de: |
+            Zum Prüfen läuft deine Abfrage auch auf Büchern, die du nicht siehst. Wo eine Reihenfolge verlangt ist,
+            zählt sie mit.
+          en: |
+            To check it, your query also runs on books that you do not see. Where an order is asked for, it counts.
+      - type: vue-component
+        component: SqlUebung
+        props:
+          database: bibliothek
+          hidden: bibliothek-verdeckt
+          tasks:
+            - task:
+                de: Frau Berg will die Liste der Krimis. Gib Titel und Seiten aller Krimis aus, das dickste Buch zuerst.
+                en:
+                  Frau Berg wants the list of crime novels (Krimi). Give the title and pages (seiten) of all crime novels, the
+                  thickest book first.
+              solution: SELECT titel, seiten FROM buch WHERE genre = 'Krimi' ORDER BY seiten DESC;
+              order: exact
+              mistakes:
+                - sql: SELECT titel, seiten FROM buch WHERE genre = 'Krimi' ORDER BY seiten;
+                  message:
+                    de: "ORDER BY allein sortiert von klein nach groß. Das dickste Buch soll zuerst kommen: Setze DESC dahinter."
+                    en: "ORDER BY alone sorts from small to large. The thickest book should come first: add DESC."
+                - sql: SELECT titel, seiten FROM buch WHERE genre = 'Krimi' ORDER BY titel DESC;
+                  message:
+                    de: "Du sortierst nach dem Titel. „Das dickste zuerst“ heißt: nach den Seiten sortieren."
+                    en: "You sort by the title. “The thickest first” means: sort by the pages."
+            - task:
+                de: Mia liest alle Fantasy-Bücher der Reihe nach. Gib Titel und Jahr aller Fantasy-Bücher aus, das älteste zuerst.
+                en:
+                  Mia reads all fantasy books in order. Give the title and year (jahr) of all books with the genre Fantasy, the oldest
+                  first.
+              solution: SELECT titel, jahr FROM buch WHERE genre = 'Fantasy' ORDER BY jahr;
+              order: exact
+              mistakes:
+                - sql: SELECT titel, jahr FROM buch WHERE genre = 'Fantasy' ORDER BY jahr DESC;
+                  message:
+                    de: "DESC sortiert von groß nach klein, also das neueste zuerst. Das älteste Buch hat das kleinste Jahr: Lass DESC weg."
+                    en: "DESC sorts from large to small, so the newest first. The oldest book has the smallest year: leave out DESC."
+        examples:
+          accepted:
+            - seed: 1
+              answer: SELECT titel, seiten FROM buch WHERE genre = 'Krimi' ORDER BY seiten DESC
+            - seed: 2
+              answer: SELECT titel, jahr FROM buch WHERE genre = 'Fantasy' ORDER BY jahr ASC;
+          rejected:
+            - seed: 1
+              answer: SELECT titel, seiten FROM buch WHERE genre = 'Krimi';
+            - seed: 2
+              answer: SELECT titel, jahr FROM buch WHERE genre = 'Fantasy' ORDER BY jahr DESC;
+      - type: text
+        text:
+          de: |
+            **Ali:** Und jetzt zählen, im ganzen Bestand mit 3000 Büchern und 6000 Ausleihen. Die Ausleihen stehen in
+            der Tabelle ausleihe.
+          en: |
+            **Ali:** And now counting, in the whole stock with 3000 books and 6000 loans. The loans are in the table
+            ausleihe.
+      - type: vue-component
+        component: SqlUebung
+        props:
+          database: bibliothek-gross
+          hidden: bibliothek-gross-verdeckt
+          tasks:
+            - task:
+                de: Wie viele Krimis hat die Bibliothek? Gib die Anzahl der Bücher mit dem genre Krimi aus.
+                en: How many crime novels does the library have? Give the number of books with the genre Krimi.
+              solution: SELECT COUNT(*) FROM buch WHERE genre = 'Krimi';
+              mistakes:
+                - sql: SELECT COUNT(*) FROM buch;
+                  message:
+                    de: "Du zählst alle Bücher. Mit WHERE zählst du nur die Krimis."
+                    en: "You count all books. With WHERE you count only the crime novels."
+            - task:
+                de:
+                  "Wie viele Ausleihen sind noch offen? Zähle in der Tabelle ausleihe (Datenfelder ausleihe_id, leser_id, buch_id,
+                  zurueckgegeben) alle Ausleihen, die noch nicht zurückgegeben sind."
+                en:
+                  "How many loans are still open? In the table ausleihe (fields ausleihe_id, leser_id, buch_id, zurueckgegeben =
+                  returned), count all loans that have not been returned yet."
+              solution: SELECT COUNT(*) FROM ausleihe WHERE zurueckgegeben = false;
+              mistakes:
+                - sql: SELECT COUNT(*) FROM ausleihe WHERE zurueckgegeben = true;
+                  message:
+                    de: "Das sind die Bücher, die schon zurück sind. Noch ausgeliehen heißt: zurueckgegeben ist false."
+                    en: "Those are the books that are already back. Still on loan means: zurueckgegeben is false."
+                - sql: SELECT COUNT(*) FROM ausleihe;
+                  message:
+                    de: "Du zählst alle Ausleihen, auch die zurückgegebenen. Mit WHERE zählst du nur die offenen."
+                    en: "You count all loans, also the returned ones. With WHERE you count only the open ones."
+            - task:
+                de: Tom sucht kurze Comics für die Pause. Wie viele Comics haben weniger als 50 Seiten?
+                en: Tom is looking for short comics (Comic) for the break. How many comics have fewer than 50 pages (seiten)?
+              solution: SELECT COUNT(*) FROM buch WHERE genre = 'Comic' AND seiten < 50;
+              mistakes:
+                - sql: SELECT COUNT(*) FROM buch WHERE genre = 'Comic' OR seiten < 50;
+                  message:
+                    de: "Mit OR zählst du alle Comics und dazu alle kurzen Bücher. Gesucht ist beides zugleich: AND."
+                    en: "With OR you count all comics and all short books as well. Both at once are asked for: AND."
+                - sql: SELECT COUNT(*) FROM buch WHERE genre = 'Comic' AND seiten <= 50;
+                  message:
+                    de: "„Weniger als 50“ heißt < 50. Mit <= zählen Comics mit genau 50 Seiten mit."
+                    en: "“Fewer than 50” means < 50. With <= comics with exactly 50 pages count too."
+        examples:
+          accepted:
+            - seed: 1
+              answer: SELECT COUNT(titel) FROM buch WHERE genre = 'Krimi';
+            - seed: 2
+              answer: SELECT COUNT(*) FROM ausleihe WHERE NOT zurueckgegeben;
+          rejected:
+            - seed: 1
+              answer: SELECT COUNT(*) FROM buch;
+            - seed: 3
+              answer: SELECT COUNT(*) FROM buch WHERE genre = 'Comic' OR seiten < 50;
+      - type: text
+        text:
+          de: |
+            **Lea:** Super, jetzt finden und zählen wir alles. Aber was, wenn sich etwas ändert? Wenn zum Beispiel jemand
+            die Klasse wechselt?
+          en: |
+            **Lea:** Great, now we can find and count everything. But what if something changes? If somebody changes
+            class, for example?

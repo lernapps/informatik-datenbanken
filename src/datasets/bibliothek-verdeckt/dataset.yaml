@@ -1,0 +1,9 @@
+# Erzeugt von scripts/datensaetze.mjs (festes Seed); nicht von Hand ändern.
+# Zeilen: buch 16, leser 7, ausleihe 14, ausleihliste 8
+title:
+  de: Weitere Bücher, für die Prüfung der Abfragen
+  en: More books, to check the queries
+source:
+  de: Erfundene Daten, mit scripts/datensaetze.mjs für diese App erzeugt
+  en: Made-up data, generated for this app with scripts/datensaetze.mjs
+licence: CC0-1.0
