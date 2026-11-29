@@ -1,0 +1,350 @@
+# yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
+title:
+  de: Tabellen verknüpfen mit Fremdschlüsseln
+  en: Linking tables with foreign keys
+description:
+  de: "Beziehungen zwischen Objekttypen modellieren und mit Fremdschlüsseln in verknüpften Tabellen umsetzen; für Profis: JOIN."
+  en: "Modelling relationships between entities and putting them into linked tables with foreign keys; going further: JOIN."
+competencies: [beziehungen-und-fremdschluessel]
+blocks:
+  - type: section
+    id: einstieg
+    title:
+      de: Wer hat welches Buch?
+      en: Who has which book?
+    blocks:
+      - type: text
+        text:
+          de: |
+            **Jona:** In der Tabelle ausleihe steht nur: Ausleihe 12, leser_id 7, buch_id 9. Wer ist 7?
+
+            **Lea:** Das bin ich! Schau in der Tabelle leser nach.
+          en: |
+            **Jona:** The table ausleihe only says: loan 12, leser_id 7, buch_id 9. Who is 7?
+
+            **Lea:** That's me! Look it up in the table leser.
+      - type: text
+        text:
+          de: |
+            Jede Tabelle hat einen **Primärschlüssel**: ein Datenfeld, dessen Wert jeden Datensatz eindeutig macht,
+            zum Beispiel leser_id in leser. Auf dieser Seite verbindest du Tabellen über diese Schlüssel. So bleibt
+            jede Angabe nur einmal gespeichert, wie auf der Seite davor.
+          en: |
+            Each table has a **primary key**: a field whose value makes each record unique, for example leser_id in
+            leser. On this page you link tables through these keys. That way each fact is still stored only once, as
+            on the page before.
+      - type: number
+        id: ausleihen-selin
+        text:
+          de: "Selin hat die leser_id 2. Wie viele Ausleihen gehören zu Selin?"
+          en: "Selin has the leser_id 2. How many loans belong to Selin?"
+        material:
+          - type: table
+            caption:
+              de: "Die Tabelle ausleihe, Ausleihe 1 bis 8 und 15"
+              en: "The table ausleihe, loans 1 to 8 and 15"
+            header:
+              - { de: ausleihe_id, en: ausleihe_id }
+              - { de: leser_id, en: leser_id }
+              - { de: buch_id, en: buch_id }
+            rows:
+              - [{ de: "1", en: "1" }, { de: "1", en: "1" }, { de: "1", en: "1" }]
+              - [{ de: "2", en: "2" }, { de: "1", en: "1" }, { de: "7", en: "7" }]
+              - [{ de: "3", en: "3" }, { de: "2", en: "2" }, { de: "2", en: "2" }]
+              - [{ de: "4", en: "4" }, { de: "2", en: "2" }, { de: "12", en: "12" }]
+              - [{ de: "5", en: "5" }, { de: "3", en: "3" }, { de: "3", en: "3" }]
+              - [{ de: "6", en: "6" }, { de: "3", en: "3" }, { de: "10", en: "10" }]
+              - [{ de: "7", en: "7" }, { de: "4", en: "4" }, { de: "8", en: "8" }]
+              - [{ de: "8", en: "8" }, { de: "5", en: "5" }, { de: "6", en: "6" }]
+              - [{ de: "15", en: "15" }, { de: "2", en: "2" }, { de: "7", en: "7" }]
+        answer: 3
+        tolerance: 0
+        mistakes:
+          - answer: 1
+            message:
+              de: "Selin steht in der Tabelle leser einmal. In der Tabelle ausleihe kann ihre Nummer aber öfter stehen."
+              en: "Selin is in the table leser once. But her number can be in the table ausleihe more than once."
+          - answer: 2
+            message:
+              de: "Sieh dir auch die letzte Zeile an: Ausleihe 15 hat ebenfalls die leser_id 2."
+              en: "Look at the last row too: loan 15 also has the leser_id 2."
+        hint:
+          de: Zähle die Zeilen, in denen in der Spalte leser_id eine 2 steht.
+          en: Count the rows with a 2 in the column leser_id.
+        explanation:
+          de: "Die Ausleihen 3, 4 und 15 haben die leser_id 2. Ein Leser kann viele Ausleihen haben."
+          en: "Loans 3, 4 and 15 have the leser_id 2. One reader can have many loans."
+  - type: section
+    id: erklaerung
+    title:
+      de: Beziehung und Fremdschlüssel
+      en: Relationship and foreign key
+    blocks:
+      - type: vue-component
+        component: DatenModell
+        props:
+          boxes:
+            - name: { de: leser, en: leser }
+              attributes:
+                - { name: { de: leser_id, en: leser_id }, type: zahl, key: true }
+                - { name: { de: vorname, en: vorname }, type: text }
+                - { name: { de: klasse, en: klasse }, type: text }
+            - name: { de: ausleihe, en: ausleihe }
+              attributes:
+                - { name: { de: ausleihe_id, en: ausleihe_id }, type: zahl, key: true }
+                - { name: { de: leser_id, en: leser_id }, type: zahl, foreign: true }
+                - { name: { de: buch_id, en: buch_id }, type: zahl, foreign: true }
+                - { name: { de: zurueckgegeben, en: zurueckgegeben }, type: wahrheitswert }
+            - name: { de: buch, en: buch }
+              attributes:
+                - { name: { de: buch_id, en: buch_id }, type: zahl, key: true }
+                - { name: { de: titel, en: titel }, type: text }
+                - { name: { de: autor, en: autor }, type: text }
+          links:
+            - { verb: { de: leiht aus, en: borrows }, left: "1", right: "n" }
+            - { verb: { de: betrifft, en: is for }, left: "n", right: "1" }
+          words:
+            key: { de: Primärschlüssel, en: primary key }
+            foreign: { de: Fremdschlüssel, en: foreign key }
+            zahl: { de: ganze Zahl, en: integer }
+            kommazahl: { de: Kommazahl, en: decimal number }
+            text: { de: Text, en: text }
+            wahrheitswert: { de: Wahrheitswert, en: Boolean }
+        nojs:
+          de: |
+            Das Datenbankschema der Bibliothek mit drei Tabellen. leser: leser_id (Primärschlüssel), vorname, klasse.
+            ausleihe: ausleihe_id (Primärschlüssel), leser_id (Fremdschlüssel), buch_id (Fremdschlüssel),
+            zurueckgegeben. buch: buch_id (Primärschlüssel), titel, autor. Ein Leser leiht viele Ausleihen aus (1:n),
+            viele Ausleihen betreffen ein Buch (n:1).
+          en: |
+            The database schema of the library with three tables. leser: leser_id (primary key), vorname, klasse.
+            ausleihe: ausleihe_id (primary key), leser_id (foreign key), buch_id (foreign key), zurueckgegeben. buch:
+            buch_id (primary key), titel, autor. One reader borrows many loans (1:n), many loans are for one book (n:1).
+      - type: text
+        text:
+          de: |
+            Das Bild zeigt das **Datenbankschema**: alle Tabellen mit ihren Datenfeldern. Unterstrichen ist der
+            Primärschlüssel, ein Pfeil → markiert einen Fremdschlüssel. Die Linie ist eine **Beziehung**. Die 1 und das
+            n sagen: Ein Leser kann viele Ausleihen haben, jede Ausleihe gehört zu genau einem Leser.
+          en: |
+            The picture shows the **database schema**: all tables with their fields. The primary key is underlined, an
+            arrow → marks a foreign key. The line is a **relationship**. The 1 and the n say: one reader can have many
+            loans, each loan belongs to exactly one reader.
+      - type: definition
+        term:
+          de: Fremdschlüssel
+          en: foreign key
+        explanation:
+          de: Ein Datenfeld, das auf den Primärschlüssel einer anderen Tabelle zeigt, zum Beispiel leser_id in ausleihe.
+          en: A field that refers to the primary key of another table, for example leser_id in ausleihe.
+      - type: definition
+        term:
+          de: 1:n-Beziehung
+          en: one-to-many relationship
+        explanation:
+          de: Zu einem Datensatz der einen Tabelle gehören viele Datensätze der anderen, aber nicht umgekehrt.
+          en: One record of one table belongs to many records of the other, but not the other way round.
+      - type: note
+        title:
+          de: Merke
+          en: Remember
+        blocks:
+          - type: text
+            text:
+              de: |
+                Der Fremdschlüssel steht auf der n-Seite: in ausleihe, nicht in leser. Er enthält die Nummer, nicht den
+                Namen, denn nur die Nummer ist eindeutig.
+              en: |
+                The foreign key is on the many side: in ausleihe, not in leser. It holds the number, not the name,
+                because only the number is unique.
+      - type: vue-component
+        component: SqlFeld
+        props:
+          database: bibliothek
+          query: "CREATE TABLE leser2 (leser_id INTEGER PRIMARY KEY, vorname VARCHAR);\nCREATE TABLE ausleihe2 (ausleihe_id INTEGER PRIMARY KEY,\n  leser_id INTEGER REFERENCES leser2(leser_id));\nINSERT INTO leser2 VALUES (7, 'Lea');\nINSERT INTO ausleihe2 VALUES (1, 7);\nSELECT * FROM ausleihe2;"
+          hint:
+            de: "REFERENCES macht leser_id zum Fremdschlüssel. Führe die Anweisungen aus. Ändere dann die 7 in der Ausleihe in 99: Einen Leser 99 gibt es nicht. Jede Ausführung beginnt neu."
+            en: "REFERENCES makes leser_id a foreign key. Run the statements. Then change the 7 in the loan to 99: there is no reader 99. Every run starts afresh."
+        nojs:
+          de: |
+            Ein Feld für SQL. Es legt die Tabellen leser2 und ausleihe2 an; REFERENCES macht leser_id in ausleihe2 zum
+            Fremdschlüssel. Die Ausleihe für Leser 7 klappt. Eine Ausleihe für Leser 99 lehnt die Datenbank ab, weil es
+            diesen Leser nicht gibt.
+          en: |
+            A field for SQL. It creates the tables leser2 and ausleihe2; REFERENCES makes leser_id in ausleihe2 a
+            foreign key. The loan for reader 7 works. The database refuses a loan for reader 99, because that reader
+            does not exist.
+  - type: section
+    id: beispiel
+    title:
+      de: "Für Profis: Tabellen in einer Abfrage verbinden"
+      en: "Going further: linking tables in one query"
+    blocks:
+      - type: text
+        text:
+          de: |
+            Mit **JOIN** verbindest du zwei Tabellen in einer Abfrage. Hinter **ON** steht, welche Datenfelder
+            zusammenpassen müssen: der Fremdschlüssel und der Primärschlüssel. Vor jedem Datenfeld steht seine
+            Tabelle, mit Punkt. Das ist ein Zusatz: Nicht jeder Lehrplan verlangt es.
+          en: |
+            With **JOIN** you link two tables in one query. After **ON** you say which fields must match: the foreign
+            key and the primary key. Each field has its table in front, with a dot. This is extra: not every curriculum asks for it.
+      - type: code
+        language: sql
+        code: |
+          SELECT ausleihe.ausleihe_id,
+                 leser.vorname
+          FROM ausleihe
+          JOIN leser
+            ON ausleihe.leser_id = leser.leser_id;
+        caption:
+          de: Zu jeder Ausleihe der Vorname der Leserin oder des Lesers
+          en: For each loan, the first name of the reader
+  - type: section
+    id: uebung
+    title:
+      de: Übung
+      en: Exercise
+    blocks:
+      - type: single-choice
+        id: wo-fremdschluessel
+        text:
+          de: "Ein Leser hat viele Ausleihen. In welche Tabelle gehört das Datenfeld, das beide verbindet?"
+          en: "One reader has many loans. Which table gets the field that links the two?"
+        options:
+          - text: { de: "In ausleihe, als leser_id", en: "In ausleihe, as leser_id" }
+            correct: true
+            info:
+              de: "Richtig: Jede Ausleihe hat genau einen Leser, also passt eine Nummer in jede Zeile von ausleihe."
+              en: "Right: each loan has exactly one reader, so one number fits in each row of ausleihe."
+          - text: { de: "In leser, als ausleihe_id", en: "In leser, as ausleihe_id" }
+            correct: false
+            info:
+              de: "Ein Leser hat viele Ausleihen. In eine Zeile von leser passt aber nur eine Nummer."
+              en: "A reader has many loans. But only one number fits in one row of leser."
+          - text: { de: "In ausleihe, als vorname", en: "In ausleihe, as vorname" }
+            correct: false
+            info:
+              de: "Ein Vorname ist nicht eindeutig: Es kann zwei Leas geben. Der Fremdschlüssel enthält die Nummer."
+              en: "A first name is not unique: there can be two Leas. The foreign key holds the number."
+          - text:
+              { de: "In beide Tabellen, als zweiter Primärschlüssel", en: "In both tables, as a second primary key" }
+            correct: false
+            info:
+              de: "Ein Fremdschlüssel ist kein Primärschlüssel: In ausleihe darf dieselbe leser_id oft vorkommen."
+              en: "A foreign key is not a primary key: the same leser_id may appear many times in ausleihe."
+        explanation:
+          de: "Bei einer 1:n-Beziehung steht der Fremdschlüssel auf der n-Seite und zeigt auf den Primärschlüssel der 1-Seite."
+          en: "In a one-to-many relationship the foreign key is on the many side and refers to the primary key of the one side."
+      - type: multiple-choice
+        id: welche-fremdschluessel
+        text:
+          de: "Welche Datenfelder der Tabelle ausleihe (ausleihe_id, leser_id, buch_id, zurueckgegeben) sind Fremdschlüssel?"
+          en: "Which fields of the table ausleihe (ausleihe_id, leser_id, buch_id, zurueckgegeben) are foreign keys?"
+        options:
+          - text: { de: leser_id, en: leser_id }
+            correct: true
+            info:
+              de: "leser_id zeigt auf den Primärschlüssel der Tabelle leser."
+              en: "leser_id refers to the primary key of the table leser."
+          - text: { de: buch_id, en: buch_id }
+            correct: true
+            info:
+              de: "buch_id zeigt auf den Primärschlüssel der Tabelle buch."
+              en: "buch_id refers to the primary key of the table buch."
+          - text: { de: ausleihe_id, en: ausleihe_id }
+            correct: false
+            info:
+              de: "ausleihe_id ist der Primärschlüssel von ausleihe selbst. Er zeigt auf keine andere Tabelle."
+              en: "ausleihe_id is the primary key of ausleihe itself. It refers to no other table."
+          - text: { de: zurueckgegeben, en: zurueckgegeben }
+            correct: false
+            info:
+              de: "zurueckgegeben ist ein Wahrheitswert über die Ausleihe. Er zeigt auf keine Tabelle."
+              en: "zurueckgegeben is a Boolean about the loan. It refers to no table."
+        explanation:
+          de: "Ein Fremdschlüssel trägt die Nummer eines Datensatzes aus einer anderen Tabelle."
+          en: "A foreign key holds the number of a record from another table."
+      - type: matching
+        id: begriffe-beziehung
+        text:
+          de: Ordne jedem Begriff zu, was er bedeutet.
+          en: Match each term to what it means.
+        pairs:
+          - left: { de: Primärschlüssel, en: primary key }
+            right: { de: macht Datensatz eindeutig, en: makes a record unique }
+          - left: { de: Fremdschlüssel, en: foreign key }
+            right: { de: zeigt auf andere Tabelle, en: refers to another table }
+          - left: { de: 1:n-Beziehung, en: one-to-many }
+            right: { de: einer zu vielen, en: one to many }
+        explanation:
+          de: "Der Primärschlüssel macht jeden Datensatz eindeutig; der Fremdschlüssel nutzt ihn, um Tabellen zu verbinden."
+          en: "The primary key makes each record unique; the foreign key uses it to link tables."
+      - type: vue-component
+        component: SqlUebung
+        props:
+          database: bibliothek
+          hidden: bibliothek-verdeckt
+          tasks:
+            - task:
+                de: "Für Profis: Gib zu jeder Ausleihe die ausleihe_id und den Vornamen der Leserin oder des Lesers aus. Verbinde ausleihe und leser mit JOIN."
+                en: "Going further: give, for each loan, the ausleihe_id and the first name (vorname) of the reader. Link ausleihe and leser with JOIN."
+              solution: SELECT ausleihe.ausleihe_id, leser.vorname FROM ausleihe JOIN leser ON ausleihe.leser_id = leser.leser_id;
+              mistakes:
+                - sql: SELECT ausleihe.ausleihe_id, leser.vorname FROM ausleihe, leser;
+                  message:
+                    de: "Ohne Bedingung verbindet die Datenbank jede Ausleihe mit jedem Leser. Sag mit JOIN … ON, welche Nummern zusammenpassen."
+                    en: "Without a condition the database pairs every loan with every reader. Say with JOIN … ON which numbers must match."
+                - sql: SELECT ausleihe.ausleihe_id, leser.vorname FROM ausleihe JOIN leser ON ausleihe.ausleihe_id = leser.leser_id;
+                  message:
+                    de: "Du verbindest die falschen Datenfelder. Der Fremdschlüssel in ausleihe, der auf leser zeigt, ist leser_id."
+                    en: "You link the wrong fields. The foreign key in ausleihe that refers to leser is leser_id."
+            - task:
+                de: "Für Profis: Welche Bücher sind noch nicht zurückgegeben? Gib die Titel aus. Verbinde ausleihe und buch mit JOIN und prüfe zurueckgegeben."
+                en: "Going further: which books have not been returned yet? Give the titles. Link ausleihe and buch with JOIN and check zurueckgegeben."
+              solution: SELECT buch.titel FROM ausleihe JOIN buch ON ausleihe.buch_id = buch.buch_id WHERE ausleihe.zurueckgegeben = false;
+              mistakes:
+                - sql: SELECT buch.titel FROM ausleihe JOIN buch ON ausleihe.buch_id = buch.buch_id WHERE ausleihe.zurueckgegeben = true;
+                  message:
+                    de: "Das sind die Bücher, die schon zurück sind. Gesucht sind die anderen: zurueckgegeben = false."
+                    en: "Those are the books that are already back. The others are asked for: zurueckgegeben = false."
+                - sql: SELECT buch.titel FROM ausleihe JOIN buch ON ausleihe.ausleihe_id = buch.buch_id WHERE ausleihe.zurueckgegeben = false;
+                  message:
+                    de: "Du verbindest die falschen Datenfelder. Der Fremdschlüssel in ausleihe, der auf buch zeigt, ist buch_id."
+                    en: "You link the wrong fields. The foreign key in ausleihe that refers to buch is buch_id."
+            - task:
+                de: "Für Profis: Gib die buch_id aller Bücher aus, die Lea ausgeliehen hat. Lea findest du über ihren Vornamen in der Tabelle leser."
+                en: "Going further: give the buch_id of all books Lea has borrowed. You find Lea by her first name (vorname) in the table leser."
+              solution: SELECT ausleihe.buch_id FROM ausleihe JOIN leser ON ausleihe.leser_id = leser.leser_id WHERE leser.vorname = 'Lea';
+              mistakes:
+                - sql: SELECT ausleihe.buch_id FROM ausleihe WHERE ausleihe.leser_id = 7;
+                  message:
+                    de: "Hier stimmt Leas Nummer 7, in anderen Daten hat Lea eine andere. Suche sie über den Vornamen: mit JOIN auf leser."
+                    en: "Here Lea's number 7 is right, but in other data Lea has another one. Find her by her first name: with JOIN on leser."
+                - sql: SELECT ausleihe.buch_id FROM ausleihe JOIN leser ON ausleihe.buch_id = leser.leser_id WHERE leser.vorname = 'Lea';
+                  message:
+                    de: "Du verbindest buch_id mit leser_id. Zu leser passt der Fremdschlüssel leser_id."
+                    en: "You link buch_id with leser_id. The foreign key that matches leser is leser_id."
+        examples:
+          accepted:
+            - seed: 1
+              answer: SELECT ausleihe.ausleihe_id, leser.vorname FROM leser JOIN ausleihe ON leser.leser_id = ausleihe.leser_id;
+            - seed: 2
+              answer: SELECT buch.titel FROM ausleihe JOIN buch ON ausleihe.buch_id = buch.buch_id WHERE NOT ausleihe.zurueckgegeben;
+          rejected:
+            - seed: 1
+              answer: SELECT ausleihe.ausleihe_id, leser.vorname FROM ausleihe, leser;
+            - seed: 3
+              answer: SELECT ausleihe.buch_id FROM ausleihe WHERE ausleihe.leser_id = 7;
+      - type: text
+        text:
+          de: |
+            **Frau Berg:** Ihr habt die Bibliothek umgezogen: vom Karteikasten zum Datenmodell, dann Tabellen mit
+            Schlüsseln, Abfragen über 3000 Bücher und zum Schluss verknüpfte Tabellen ohne Widersprüche. Danke, 9b!
+
+            **Tom:** Und ich weiß jetzt endlich, welche Bücher noch fehlen.
+          en: |
+            **Frau Berg:** You have moved the library: from the card index to the data model, then tables with keys,
+            queries over 3000 books and finally linked tables without contradictions. Thank you, 9b!
+
+            **Tom:** And now I finally know which books are still missing.

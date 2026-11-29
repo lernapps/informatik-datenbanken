@@ -230,6 +230,7 @@ const KLEIN_VERDECKT = {
     [14, "Finn", "9b"],
     [15, "Rania", "8a"],
     [16, "Oskar", "9c"],
+    [17, "Lea", "9c"],
   ],
   ausleihe: [
     [31, 11, 21, false],
@@ -243,6 +244,9 @@ const KLEIN_VERDECKT = {
     [39, 12, 30, true],
     [40, 14, 27, false],
     [41, 11, 30, false],
+    [42, 17, 26, false],
+    [43, 17, 23, true],
+    [44, 17, 30, false],
   ],
   ausleihliste: [
     [1, "Hanna", "9c", "Das Tor im Turm", "Pia Riedel"],
@@ -251,6 +255,8 @@ const KLEIN_VERDECKT = {
     [4, "Yara", "10a", "Die Nacht der Füchse", "Jonas Imhoff"],
     [5, "Finn", "9b", "Pässe und Paraden", "Kemal Sander"],
     [6, "Oskar", "9c", "Der Sturm am Meer", "Omar Thiele"],
+    [7, "Lea", "9c", "Die Spur aus Glas", "Mira Falkner"],
+    [8, "Lea", "9c", "Die Reise unter dem Eis", "Nina Wendland"],
   ],
 };
 

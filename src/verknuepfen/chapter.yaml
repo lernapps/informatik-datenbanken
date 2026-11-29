@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
+title:
+  de: Tabellen verknüpfen
+  en: Linking tables
+summary:
+  de: Die 9b räumt Widersprüche in der alten Ausleihliste auf und verbindet die Tabellen mit Fremdschlüsseln.
+  en: Class 9b clears up contradictions in the old loan list and links the tables with foreign keys.
+pages: [redundanz, beziehungen]

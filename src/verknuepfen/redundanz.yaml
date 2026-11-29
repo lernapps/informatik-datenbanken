@@ -1,0 +1,316 @@
+# yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
+title:
+  de: Doppelt gespeichert, schnell widersprüchlich
+  en: Stored twice, soon contradictory
+description:
+  de: "Warum doppelt gespeicherte Daten (Redundanz) zu Widersprüchen führen und wie getrennte Tabellen das vermeiden."
+  en: "Why data stored more than once (redundancy) leads to contradictions, and how separate tables avoid it."
+competencies: [redundanz-und-konsistenz]
+ahead: [beziehungen-und-fremdschluessel]
+blocks:
+  - type: section
+    id: einstieg
+    title:
+      de: In welche Klasse geht Lea?
+      en: Which class is Lea in?
+    blocks:
+      - type: text
+        text:
+          de: |
+            **Ben:** Frau Berg hat noch die alte Ausleihliste gefunden. Da steht alles in einer Tabelle.
+
+            **Mia:** Komisch. Einmal steht Lea in der 9b, einmal in der 8b.
+
+            **Lea:** Ich war letztes Jahr in der 8b. Irgendwer hat nur eine Zeile geändert.
+          en: |
+            **Ben:** Frau Berg has found the old loan list. Everything is in one table.
+
+            **Mia:** Strange. Once Lea is in 9b, once in 8b.
+
+            **Lea:** I was in 8b last year. Somebody only changed one row.
+      - type: text
+        text:
+          de: |
+            Eine **Tabelle** speichert Daten in Zeilen und Spalten. Jede Zeile ist ein **Datensatz**. Auf dieser Seite
+            siehst du, warum es schadet, wenn dieselbe Angabe in vielen Datensätzen steht, und wie die 9b die Liste
+            aufteilt.
+          en: |
+            A **table** stores data in rows and columns. Each row is a **record**. On this page you see why it does
+            harm when the same fact is in many records, and how class 9b splits the list.
+      - type: table
+        caption:
+          de: "Ein Teil der alten Tabelle ausleihliste (nr, vorname, klasse, titel)"
+          en: "Part of the old table ausleihliste (loan list): nr, vorname = first name, klasse = class, titel = title"
+        header:
+          - { de: nr, en: nr }
+          - { de: vorname, en: vorname }
+          - { de: klasse, en: klasse }
+          - { de: titel, en: titel }
+        rows:
+          - - { de: "1", en: "1" }
+            - { de: Jona, en: Jona }
+            - { de: 9b, en: 9b }
+            - { de: Die Spur im Nebel, en: Die Spur im Nebel }
+          - - { de: "3", en: "3" }
+            - { de: Lea, en: Lea }
+            - { de: 9b, en: 9b }
+            - { de: Das Rätsel des Uhrmachers, en: Das Rätsel des Uhrmachers }
+          - - { de: "4", en: "4" }
+            - { de: Jona, en: Jona }
+            - { de: 9b, en: 9b }
+            - { de: Die Stadt der Kometen, en: Die Stadt der Kometen }
+          - - { de: "6", en: "6" }
+            - { de: Lea, en: Lea }
+            - { de: 8b, en: 8b }
+            - { de: Die Spur im Nebel, en: Die Spur im Nebel }
+      - type: single-choice
+        id: welche-klasse-stimmt
+        text:
+          de: "In der Tabelle steht Lea zweimal, einmal mit 9b, einmal mit 8b. Was kann die Datenbank allein daraus sagen?"
+          en: "In the table, Lea is there twice, once with 9b, once with 8b. What can the database tell from that alone?"
+        options:
+          - text:
+              de: Nichts Sicheres. Beide Angaben stehen gleichberechtigt da.
+              en: Nothing for sure. Both facts are there with the same right.
+            correct: true
+            info:
+              de: "Genau: Die Datenbank weiß nicht, welche Zeile neuer ist. Die Daten widersprechen sich."
+              en: "Exactly: the database does not know which row is newer. The data contradict each other."
+          - text:
+              de: Lea ist in der 9b, weil die 9b zuerst steht.
+              en: Lea is in 9b, because 9b comes first.
+            correct: false
+            info:
+              de: "Die Reihenfolge der Zeilen sagt nichts darüber, welche Angabe stimmt."
+              en: "The order of the rows says nothing about which fact is right."
+          - text:
+              de: Lea ist in der 8b, weil das die Zeile mit der größeren Nummer ist.
+              en: Lea is in 8b, because that row has the higher number.
+            correct: false
+            info:
+              de: "Die Nummer nr zählt nur die Ausleihen. Lea ist inzwischen in der 9b, aber das steht nirgends."
+              en: "The number nr only counts the loans. Lea is in 9b now, but that is stored nowhere."
+          - text:
+              de: Es gibt zwei verschiedene Leas.
+              en: There are two different people called Lea.
+            correct: false
+            info:
+              de: "Das kann die Datenbank nicht ausschließen, sie weiß es aber auch nicht. Genau das ist das Problem."
+              en: "The database cannot rule it out, but it does not know it either. That is exactly the problem."
+        explanation:
+          de: "Wenn eine Angabe mehrfach gespeichert ist und sich die Kopien unterscheiden, weiß niemand mehr, welche stimmt."
+          en: "When a fact is stored several times and the copies differ, nobody knows any more which one is right."
+  - type: section
+    id: erklaerung
+    title:
+      de: Redundanz und Inkonsistenz
+      en: Redundancy and inconsistency
+    blocks:
+      - type: definition
+        term:
+          de: Redundanz
+          en: data redundancy
+        explanation:
+          de: Dieselbe Angabe ist mehrfach gespeichert, zum Beispiel Leas Klasse in jeder Zeile, in der sie ein Buch ausleiht.
+          en: The same fact is stored more than once, for example Lea's class in every row where she borrows a book.
+      - type: definition
+        term:
+          de: Inkonsistenz
+          en: data inconsistency
+        explanation:
+          de: Gespeicherte Daten widersprechen sich, zum Beispiel zwei verschiedene Klassen für Lea. Man sagt auch Anomalie.
+          en: Stored data contradict each other, for example two different classes for Lea.
+      - type: text
+        text:
+          de: |
+            Redundanz heißt nicht, dass eine ganze Zeile doppelt da ist. Jede Zeile der Liste ist eine andere
+            Ausleihe. Doppelt ist eine einzelne Angabe: Leas Klasse. Ändert sich die Angabe, muss man jede Kopie
+            ändern. Vergisst man eine, ist die Datenbank inkonsistent. Das ist kein Tippfehler: Jede Zeile war einmal
+            richtig.
+
+            Doppelt ist auch nicht sicherer. Eine Sicherungskopie liegt woanders und ersetzt die Daten, wenn sie
+            verloren gehen. Redundanz in einer Tabelle schützt vor nichts.
+          en: |
+            Redundancy does not mean that a whole row is there twice. Each row of the list is a different loan. What
+            is there twice is a single fact: Lea's class. When the fact changes, you have to change every copy. If you
+            forget one, the database is inconsistent. That is not a typing error: each row was right once.
+
+            Storing twice is not safer either. A backup is kept somewhere else and replaces the data when they get
+            lost. Redundancy inside one table protects nothing.
+  - type: section
+    id: beispiel
+    title:
+      de: Die Liste aufteilen
+      en: Splitting the list
+    blocks:
+      - type: text
+        text:
+          de: |
+            **Selin:** Wir speichern jede Angabe nur einmal. Die Klasse steht in der Tabelle leser, der Titel in der
+            Tabelle buch.
+
+            **Ali:** Und die Tabelle ausleihe merkt sich nur, wer welches Buch hat: mit der Nummer des Lesers und der
+            Nummer des Buchs.
+          en: |
+            **Selin:** We store each fact only once. The class goes in the table leser, the title in the table buch.
+
+            **Ali:** And the table ausleihe only remembers who has which book: with the reader's number and the
+            book's number.
+      - type: table
+        caption:
+          de: "Aufgeteilt: Leas Klasse steht nur noch einmal, in der Tabelle leser."
+          en: "Split: Lea's class is now stored only once, in the table leser."
+        header:
+          - { de: Tabelle, en: Table }
+          - { de: speichert einmal, en: stores once }
+        rows:
+          - - { de: leser, en: leser }
+            - { de: "leser_id, vorname, klasse", en: "leser_id, vorname, klasse" }
+          - - { de: buch, en: buch }
+            - { de: "buch_id, titel, autor, …", en: "buch_id, titel, autor, …" }
+          - - { de: ausleihe, en: ausleihe }
+            - { de: "ausleihe_id, leser_id, buch_id", en: "ausleihe_id, leser_id, buch_id" }
+      - type: text
+        text:
+          de: |
+            Beim Aufteilen geht nichts verloren: Über die Nummern findet die Datenbank alles wieder zusammen. Zieht
+            Lea um, ändert man genau eine Zeile in leser. Wie die Nummern Tabellen verbinden, zeigt die nächste Seite.
+          en: |
+            Nothing is lost when you split: with the numbers, the database finds everything again. If Lea moves to
+            another class, you change exactly one row in leser. The next page shows how the numbers link the tables.
+  - type: section
+    id: uebung
+    title:
+      de: Übung
+      en: Exercise
+    blocks:
+      - type: matching
+        id: begriffe-redundanz
+        text:
+          de: Ordne jedem Begriff zu, was er bedeutet.
+          en: Match each term to what it means.
+        pairs:
+          - left: { de: Redundanz, en: redundancy }
+            right: { de: eine Angabe mehrfach, en: one fact stored twice }
+          - left: { de: Inkonsistenz, en: inconsistency }
+            right: { de: Angaben widersprechen sich, en: facts contradict }
+          - left: { de: Sicherungskopie, en: backup }
+            right: { de: Kopie an anderem Ort, en: copy kept elsewhere }
+        explanation:
+          de: "Redundanz macht Inkonsistenz möglich. Eine Sicherungskopie ist etwas anderes: Sie liegt außerhalb der Datenbank."
+          en: "Redundancy makes inconsistency possible. A backup is something else: it is kept outside the database."
+      - type: text
+        text:
+          de: |
+            Untersuche die alte Liste selbst. Jede Ausführung beginnt wieder mit den Starttabellen. Zum Prüfen läuft
+            deine Abfrage auch auf einer anderen Liste, die du nicht siehst.
+          en: |
+            Look at the old list yourself. Every run starts again with the start tables. To check it, your query also
+            runs on another list that you do not see.
+      - type: vue-component
+        component: SqlUebung
+        props:
+          database: bibliothek
+          hidden: bibliothek-verdeckt
+          tasks:
+            - task:
+                de: Gib nr und klasse aller Zeilen der Tabelle ausleihliste aus, in denen der Vorname Lea steht.
+                en: Give nr and klasse (class) of all rows of the table ausleihliste in which the first name (vorname) is Lea.
+              solution: SELECT nr, klasse FROM ausleihliste WHERE vorname = 'Lea';
+              mistakes:
+                - sql: SELECT nr, klasse FROM ausleihliste WHERE klasse = '9b';
+                  message:
+                    de: "Das sind alle Zeilen der 9b. Gesucht sind die Zeilen von Lea: Die Bedingung gehört an vorname."
+                    en: "Those are all rows of class 9b. The rows of Lea are asked for: the condition is about vorname."
+                - sql: SELECT * FROM ausleihliste WHERE vorname = 'Lea';
+                  message:
+                    de: "Die Zeilen stimmen, aber du zeigst alle Spalten. Gesucht sind nur zwei Datenfelder."
+                    en: "The rows are right, but you show all columns. Only two fields are asked for."
+                - sql: SELECT klasse, nr FROM ausleihliste WHERE vorname = 'Lea';
+                  message:
+                    de: "Die richtigen Spalten, aber in anderer Reihenfolge. Nenne sie so, wie die Aufgabe sie nennt: erst nr, dann klasse."
+                    en: "The right columns, but in another order. Name them as the task does: first nr, then klasse."
+            - task:
+                de: In wie vielen Zeilen ist der Autor Jonas Imhoff gespeichert? Gib nr und titel dieser Zeilen der Tabelle ausleihliste aus.
+                en: In how many rows is the author (autor) Jonas Imhoff stored? Give nr and titel of these rows of the table ausleihliste.
+              solution: SELECT nr, titel FROM ausleihliste WHERE autor = 'Jonas Imhoff';
+              mistakes:
+                - sql: SELECT nr, titel FROM ausleihliste WHERE autor = 'Imhoff';
+                  message:
+                    de: "Deine Abfrage findet keine Zeile. Mit = muss der ganze Text stimmen: Vorname und Nachname."
+                    en: "Your query finds no row. With = the whole text must match: first name and surname."
+                - sql: SELECT nr, autor FROM ausleihliste WHERE autor = 'Jonas Imhoff';
+                  message:
+                    de: "Die Zeilen stimmen. Gesucht ist aber der Titel, nicht noch einmal der Autor."
+                    en: "The rows are right. But the title is asked for, not the author again."
+            - task:
+                de: In der neuen Tabelle leser steht jede Person nur einmal. Gib vorname und klasse von Lea aus der Tabelle leser aus.
+                en: In the new table leser, each person is there only once. Give vorname and klasse of Lea from the table leser.
+              solution: SELECT vorname, klasse FROM leser WHERE vorname = 'Lea';
+              mistakes:
+                - sql: SELECT vorname, klasse FROM ausleihliste WHERE vorname = 'Lea';
+                  message:
+                    de: "Das ist die alte Liste, in der Lea mehrfach steht. Frage die Tabelle leser."
+                    en: "That is the old list, where Lea is stored several times. Ask the table leser."
+                - sql: SELECT * FROM leser WHERE vorname = 'Lea';
+                  message:
+                    de: "Die Zeile stimmt, aber du zeigst alle Spalten. Gesucht sind vorname und klasse."
+                    en: "The row is right, but you show all columns. vorname and klasse are asked for."
+        examples:
+          accepted:
+            - seed: 1
+              answer: "select nr, klasse from ausleihliste where vorname = 'Lea'"
+            - seed: 3
+              answer: SELECT vorname, klasse FROM leser WHERE vorname = 'Lea' AND leser_id > 0;
+          rejected:
+            - seed: 1
+              answer: SELECT nr, klasse FROM ausleihliste WHERE nr = 3 OR nr = 6;
+            - seed: 2
+              answer: SELECT nr, titel FROM ausleihliste WHERE nr = 2 OR nr = 4;
+      - type: true-false
+        id: aufteilen-verliert
+        text:
+          de: Wenn man die Ausleihliste auf die Tabellen leser, buch und ausleihe aufteilt, gehen Angaben verloren.
+          en: If you split the loan list into the tables leser, buch and ausleihe, facts get lost.
+        answer: false
+        explanation:
+          de: "Jede Angabe steht danach genau einmal da. Über die Nummern leser_id und buch_id gehört alles wieder zusammen."
+          en: "Afterwards each fact is there exactly once. With the numbers leser_id and buch_id, everything belongs together again."
+      - type: single-choice
+        id: kopie-sicherer
+        text:
+          de: "Tom meint: „Wenn Leas Klasse in vielen Zeilen steht, ist das doch sicherer.“ Was stimmt?"
+          en: "Tom says: “If Lea's class is in many rows, that is safer.” What is right?"
+        options:
+          - text:
+              de: Nein. Jede Kopie muss man bei einer Änderung mitändern, sonst widersprechen sich die Daten.
+              en: No. You have to change every copy when something changes, or the data contradict each other.
+            correct: true
+            info:
+              de: "Genau: Mehr Kopien heißt mehr Stellen, an denen man eine Änderung vergessen kann."
+              en: "Exactly: more copies means more places where you can forget a change."
+          - text:
+              de: Ja. Geht eine Zeile verloren, steht die Klasse noch in einer anderen.
+              en: Yes. If a row gets lost, the class is still in another one.
+            correct: false
+            info:
+              de: "Gegen Verlust hilft eine Sicherungskopie an einem anderen Ort, nicht eine Kopie in derselben Tabelle."
+              en: "A backup in another place helps against loss, not a copy in the same table."
+          - text:
+              de: Ja. Dann findet eine Abfrage die Klasse schneller.
+              en: Yes. Then a query finds the class faster.
+            correct: false
+            info:
+              de: "Eine Abfrage findet Leas Klasse in der Tabelle leser genauso schnell: Dort steht sie einmal."
+              en: "A query finds Lea's class in the table leser just as fast: it is stored there once."
+        explanation:
+          de: "Redundanz macht Daten nicht sicherer, sondern anfällig für Widersprüche."
+          en: "Redundancy does not make data safer; it makes them open to contradictions."
+      - type: text
+        text:
+          de: |
+            **Jona:** Aufgeteilt ist gut. Aber wie weiß die Datenbank, welche Ausleihe zu welchem Leser gehört? Das
+            klären wir als Nächstes.
+          en: |
+            **Jona:** Splitting is good. But how does the database know which loan belongs to which reader? We sort
+            that out next.
