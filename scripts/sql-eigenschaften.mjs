@@ -91,6 +91,12 @@ function ableiten(sql, sichtbar) {
       );
     if (treffer.length > 1) varianten.add(sql.replace(muster, ersatz));
   }
+  // eine Gruppe in Klammern ohne Klammern nach vorn: X AND (Y) -> Y AND X
+  for (const t of sql.matchAll(/WHERE (.+?) (AND|OR) \((.+)\)/g))
+    varianten.add(sql.replace(t[0], `WHERE ${t[3]} ${t[2]} ${t[1]}`));
+  // zwei Spalten hinter SELECT getauscht
+  const spalten = /^SELECT ([a-z_]+), ([a-z_]+) /.exec(sql);
+  if (spalten) varianten.add(sql.replace(spalten[0], `SELECT ${spalten[2]}, ${spalten[1]} `));
   // Zahlen um eins verschoben
   for (const t of sql.matchAll(/\b\d+\b/g))
     for (const d of [-1, 1])

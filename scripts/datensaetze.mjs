@@ -157,7 +157,7 @@ const KLEIN = {
     [8, "Torjäger", "Kemal Sander", "Sport", 2020, 180],
     [9, "Das Rätsel des Uhrmachers", "Anna Grothe", "Krimi", 2012, 288],
     [10, "Bienen verstehen", "Elif Dahlke", "Sachbuch", 2017, 128],
-    [11, "Die Rückkehr der Wölfe", "Tarek Mertens", "Abenteuer", 2024, 342],
+    [11, "Die Rückkehr der Wölfe", "Tarek Mertens", "Abenteuer", 2024, 242],
     [12, "Der Ruf der Sterne", "Lene Voss", "Fantasy", 2009, 520],
   ],
   leser: [
@@ -218,6 +218,7 @@ const KLEIN_VERDECKT = {
     [30, "Die Spur aus Glas", "Mira Falkner", "Krimi", 2025, 276],
     [31, "Die Insel im Moor", "Nina Wendland", "Abenteuer", 2012, 300],
     [32, "Der Ruf der Füchse", "Pia Riedel", "Fantasy", 2022, 301],
+    [33, "Das Tor aus Papier", "Nina Wendland", "Fantasy", 2018, 250],
   ],
   leser: [
     [11, "Hanna", "9c"],

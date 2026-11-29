@@ -137,14 +137,14 @@ blocks:
       - type: text
         text:
           de: |
-            - **SELECT** nennt die Spalten, die du sehen willst. Ein Stern statt der Namen zeigt alle Spalten.
+            - **SELECT** nennt die Spalten, die du sehen willst. Ein Sternchen (*) statt der Namen zeigt alle Spalten.
             - **FROM** nennt die Tabelle.
             - **WHERE** nennt eine Bedingung. Die Datenbank prüft sie für jede Zeile und behält nur die Zeilen, für die
               sie wahr ist.
 
-            Text steht in einfachen Anführungszeichen: **'Krimi'**. Am Ende steht ein Semikolon.
+            Text steht in einfachen Anführungszeichen: **'Krimi'**. Am Ende steht ein Semikolon. Es schließt die Abfrage ab.
           en: |
-            - **SELECT** names the columns you want to see. A star instead of the names shows all columns.
+            - **SELECT** names the columns you want to see. An asterisk (*) instead of the names shows all columns.
             - **FROM** names the table.
             - **WHERE** names a condition. The database checks it for every row and keeps only the rows for which it
               is true.
@@ -205,16 +205,17 @@ blocks:
       - type: text
         text:
           de: |
-            Die Klammern sagen: Erst wird OR geprüft, dann AND. Ohne Klammern prüft die Datenbank zuerst AND. Dann
-            kämen auch dünne Abenteuer-Bücher ins Ergebnis. **NOT** dreht eine Bedingung um: **NOT genre = 'Krimi'**.
+            Die Klammern fassen die beiden Teile mit OR zusammen. Ohne Klammern gehört AND enger zusammen als OR. Die
+            Datenbank läse dann (seiten > 300 AND genre = 'Fantasy') OR genre = 'Abenteuer', und auch dünne
+            Abenteuer-Bücher kämen ins Ergebnis. **NOT** dreht eine Bedingung um: **NOT genre = 'Krimi'**.
 
-            Mit **LIKE** suchst du einen Teil eines Textes. Das Zeichen % steht für beliebig viele Zeichen:
+            Mit **LIKE** suchst du einen Teil eines Textes. Das Zeichen % steht für beliebig viele Zeichen, auch für gar keins:
             **titel LIKE '%Spur%'** findet jeden Titel, in dem „Spur“ vorkommt.
           en: |
             The brackets say: check OR first, then AND. Without brackets the database checks AND first. Then thin
             adventure books would be in the result too. **NOT** turns a condition round: **NOT genre = 'Krimi'**.
 
-            With **LIKE** you search for part of a text. The sign % stands for any number of characters:
+            With **LIKE** you search for part of a text. The sign % stands for any number of characters, or none:
             **titel LIKE '%Spur%'** finds every title that contains "Spur".
       - type: note
         title:
@@ -274,7 +275,7 @@ blocks:
               de:
                 "Prüfe jede Zeile einzeln: Ist es ein Krimi? Hat es über 300 Seiten? Zähle die Zeilen, für die mindestens eins
                 stimmt."
-              en: "Check each row on its own: is it a crime novel? Has it over 300 pages? Count the rows where at least one is true."
+              en: "Check each row on its own: is it a crime novel? Does it have more than 300 pages? Count the rows where at least one is true."
         hint:
           de: Gehe die 6 Zeilen durch und mach bei jeder einen Haken, wenn mindestens eine Bedingung stimmt.
           en: Go through the 6 rows and tick each one where at least one condition is true.
@@ -335,8 +336,8 @@ blocks:
               mistakes:
                 - sql: SELECT * FROM buch WHERE genre = 'Krimi';
                   message:
-                    de: "Die Zeilen stimmen, aber du zeigst alle Spalten. Schreibe hinter SELECT nur titel."
-                    en: "The rows are right, but you show all columns. Write only titel after SELECT."
+                    de: "Die Zeilen stimmen, aber du zeigst alle Spalten. Schreibe hinter SELECT nur das Datenfeld, das Lea braucht."
+                    en: "The rows are right, but you show all columns. After SELECT, write only the field that Lea needs."
                 - sql: SELECT titel FROM buch WHERE genre = 'krimi';
                   message:
                     de: "Bei Text zählt die Groß- und Kleinschreibung: In der Tabelle steht Krimi mit großem K."
@@ -354,6 +355,10 @@ blocks:
                   message:
                     de: "Die Zeilen stimmen. Gesucht sind aber zwei Spalten: titel und jahr, durch ein Komma getrennt."
                     en: "The rows are right. But two columns are asked for: titel and jahr, separated by a comma."
+                - sql: SELECT jahr, titel FROM buch WHERE jahr > 2019;
+                  message:
+                    de: "Die richtigen Spalten, aber in anderer Reihenfolge. Nenne sie so, wie die Aufgabe sie nennt: erst titel, dann jahr."
+                    en: "The right columns, but in another order. Name them as the task does: first titel, then jahr."
             - task:
                 de: Tom will Fantasy oder Abenteuer mit mehr als 300 Seiten. Gib die Titel dieser Bücher aus.
                 en: Tom wants fantasy or adventure (Abenteuer) with more than 300 pages (seiten). Give the titles of these books.
@@ -361,12 +366,16 @@ blocks:
               mistakes:
                 - sql: SELECT titel FROM buch WHERE seiten > 300 AND genre = 'Fantasy' OR genre = 'Abenteuer';
                   message:
-                    de:
-                      "Ohne Klammern prüft die Datenbank zuerst AND. Dann kommen auch dünne Abenteuer-Bücher dazu. Setze Klammern um den
-                      Teil mit OR."
-                    en:
-                      "Without brackets the database checks AND first. Then thin adventure books come in too. Put brackets round the part
-                      with OR."
+                    de: "Ohne Klammern gehört AND enger zusammen als OR. So kommen auch dünne Abenteuer-Bücher dazu. Setze Klammern um den Teil mit OR."
+                    en: "Without brackets, AND binds more tightly than OR. So thin adventure books come in too. Put brackets round the part with OR."
+                - sql: SELECT titel FROM buch WHERE genre = 'Fantasy' OR genre = 'Abenteuer' AND seiten > 300;
+                  message:
+                    de: "Hier gilt seiten > 300 nur für Abenteuer, denn AND gehört enger zusammen als OR. So kommen auch dünne Fantasy-Bücher dazu. Setze Klammern um den Teil mit OR."
+                    en: "Here seiten > 300 only applies to adventure books, because AND binds more tightly than OR. So thin fantasy books come in too. Put brackets round the part with OR."
+                - sql: SELECT titel FROM buch WHERE seiten >= 300 AND (genre = 'Fantasy' OR genre = 'Abenteuer');
+                  message:
+                    de: "„Mehr als 300“ heißt > 300. Mit >= zählt ein Buch mit genau 300 Seiten mit."
+                    en: "“More than 300” means > 300. With >= a book with exactly 300 pages counts too."
                 - sql: SELECT titel FROM buch WHERE seiten > 300 AND genre = 'Fantasy' AND genre = 'Abenteuer';
                   message:
                     de: "Kein Buch ist zugleich Fantasy und Abenteuer. Für „das eine oder das andere“ brauchst du OR."
@@ -386,8 +395,12 @@ blocks:
                     en: "With = the whole title must be exactly Spur. For part of the text you need LIKE and %."
                 - sql: SELECT titel, autor FROM buch WHERE titel LIKE 'Spur%';
                   message:
-                    de: "'Spur%' findet nur Titel, die mit Spur anfangen. Das Wort kann auch in der Mitte stehen: Setze % auch davor."
-                    en: "'Spur%' only finds titles that start with Spur. The word can be in the middle too: put % in front as well."
+                    de: "'Spur%' findet nur Titel, die mit Spur anfangen. Das Wort kann auch in der Mitte stehen. Was muss vor Spur stehen dürfen?"
+                    en: "'Spur%' only finds titles that start with Spur. The word can be in the middle too. What must be allowed in front of Spur?"
+                - sql: SELECT autor, titel FROM buch WHERE titel LIKE '%Spur%';
+                  message:
+                    de: "Die richtigen Spalten, aber in anderer Reihenfolge. Nenne sie so, wie die Aufgabe sie nennt: erst titel, dann autor."
+                    en: "The right columns, but in another order. Name them as the task does: first titel, then autor."
             - task:
                 de:
                   Ali will etwas Kurzes, aber keinen Krimi. Gib die Titel aller Bücher mit weniger als 200 Seiten aus, die keine
@@ -399,8 +412,8 @@ blocks:
               mistakes:
                 - sql: SELECT titel FROM buch WHERE genre = 'Krimi' AND seiten < 200;
                   message:
-                    de: "Das sind die kurzen Krimis. Ali will gerade keine Krimis: Setze NOT vor die Bedingung."
-                    en: "Those are the short crime novels. Ali wants no crime novels: put NOT in front of the condition."
+                    de: "Das sind die kurzen Krimis. Ali will gerade keine Krimis: Setze NOT direkt vor genre = 'Krimi'."
+                    en: "Those are the short crime novels. Ali wants no crime novels: put NOT directly in front of genre = 'Krimi'."
                 - sql: SELECT titel FROM buch WHERE NOT genre = 'Krimi' AND seiten <= 200;
                   message:
                     de: "„Weniger als 200“ heißt < 200. Mit <= zählt ein Buch mit genau 200 Seiten mit."
@@ -449,6 +462,10 @@ blocks:
                   message:
                     de: "Mit OR kommen alle Sachbücher und alle Bücher von 2025. Gesucht ist beides zugleich: AND."
                     en: "With OR you get all non-fiction books and all books from 2025. Both at once are asked for: AND."
+                - sql: SELECT autor, titel FROM buch WHERE genre = 'Sachbuch' AND jahr = 2025;
+                  message:
+                    de: "Die richtigen Spalten, aber in anderer Reihenfolge. Nenne sie so, wie die Aufgabe sie nennt: erst titel, dann autor."
+                    en: "The right columns, but in another order. Name them as the task does: first titel, then autor."
             - task:
                 de:
                   "Die Klassen 9a, 9b und 9c machen einen Lesewettbewerb. Gib Vorname und Klasse aller Leserinnen und Leser dieser
@@ -466,6 +483,14 @@ blocks:
                   message:
                     de: "LIKE '9%' findet alle 9. Klassen, auch eine 9d. Gesucht sind nur 9a, 9b und 9c."
                     en: "LIKE '9%' finds all year-9 classes, a 9d too. Only 9a, 9b and 9c are asked for."
+                - sql: SELECT vorname, klasse FROM leser WHERE klasse = '9A' OR klasse = '9B' OR klasse = '9C';
+                  message:
+                    de: "Bei Text zählt die Groß- und Kleinschreibung: In der Tabelle stehen die Klassen klein, also '9a'."
+                    en: "In text, capital letters count: the table writes the classes in small letters, so '9a'."
+                - sql: SELECT klasse, vorname FROM leser WHERE klasse = '9a' OR klasse = '9b' OR klasse = '9c';
+                  message:
+                    de: "Die richtigen Spalten, aber in anderer Reihenfolge. Nenne sie so, wie die Aufgabe sie nennt: erst vorname, dann klasse."
+                    en: "The right columns, but in another order. Name them as the task does: first vorname, then klasse."
         examples:
           accepted:
             - seed: 1

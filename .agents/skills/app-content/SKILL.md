@@ -134,3 +134,11 @@ description: Use for any content work in this app - researching, writing, extend
 
 - A hidden database needs boundary rows: `LIKE '9%'` passed as right until the hidden data had a class 9d;
   `seiten > 300` needs books with exactly 300 and 301 pages.
+- `genre = 'Fantasy' OR genre = 'Abenteuer' AND seiten > 300` passed as right while every fantasy book had more than
+  300 pages: each part of a condition needs a row in the hidden data where only that part fails (subject review of
+  the pattern page). The property test now also moves a bracketed group to the front without brackets and swaps the
+  columns after SELECT.
+- Column order counts in the result: a task names its columns in the order the solution has them, and swapped
+  columns get their own message.
+- Database errors cannot carry a message of the app (a mistake must run): double quotes and `klasse = '9a' OR '9b'`
+  are explained in a "Merke" box instead.
