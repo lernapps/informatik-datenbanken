@@ -4,7 +4,6 @@
 // draws "Prüfen", checks the answer and gives the feedback, the task number and "Neue Aufgabe".
 import { computed } from "vue";
 import { SqlQuery, type SqlAnswer } from "@lernapps/app-templates/explainer/engines/sql";
-import { eigeneIds } from "./SqlKennung.ts";
 import { generate } from "./SqlUebung.ts";
 
 const props = defineProps<{
@@ -32,13 +31,23 @@ const props = defineProps<{
      * @verbatim
      */
     order?: "any" | "exact";
-    /** The typical mistakes, each a query with the app's message. */
+    /**
+     * The tables the field lists, when the task needs only some.
+     * @verbatim
+     */
+    tables?: string[];
+    /** The typical mistakes, each a query or a pattern of the engine's error, with the app's message. */
     mistakes?: {
       /**
        * The query of the mistake.
        * @verbatim
        */
-      sql: string;
+      sql?: string;
+      /**
+       * A pattern of the engine's error for a mistake that does not run (a regular expression, case ignored).
+       * @verbatim
+       */
+      error?: string;
       /** The app's message for it. */
       message: string;
     }[];
@@ -52,9 +61,6 @@ const props = defineProps<{
 }>();
 const emit = defineEmits<{ answer: [SqlAnswer | undefined] }>();
 
-// eigene ids für diese Abfrage, auch wenn die Seite mehrere hat
-eigeneIds(`${props.database} ${props.hidden} ${props.tasks.map((t) => t.solution).join(" ")}`);
-
 // the task of the number the explainer gives; "Neue Aufgabe" mounts the component afresh with another
 const task = computed(() => props.tasks[generate(props.seed, props).index]);
 </script>
@@ -67,6 +73,7 @@ const task = computed(() => props.tasks[generate(props.seed, props).index]);
       :hidden="hidden"
       :lang="lang"
       :checked="checked"
+      :tables="task?.tables"
       @answer="(answer: SqlAnswer | undefined) => emit('answer', answer)"
     />
   </div>

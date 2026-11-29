@@ -72,11 +72,11 @@ blocks:
           SET klasse = '9c'
           WHERE leser_id = 7;
 
-          DELETE FROM buch
-          WHERE buch_id = 8;
+          DELETE FROM ausleihe
+          WHERE ausleihe_id = 8;
         caption:
-          de: Leas Klasse ändern (sie hat die leser_id 7) und das Buch 8 löschen
-          en: Changing Lea's class (her leser_id is 7) and deleting book 8
+          de: Leas Klasse ändern (sie hat die leser_id 7) und die Ausleihe 8 löschen
+          en: Changing Lea's class (her leser_id is 7) and deleting loan 8
       - type: text
         text:
           de: |
@@ -99,23 +99,23 @@ blocks:
         component: SqlFeld
         props:
           database: bibliothek
-          query: "DELETE FROM buch;
+          query: "DELETE FROM ausleihe;
 
-            SELECT COUNT(*) FROM buch;"
+            SELECT COUNT(*) AS anzahl FROM ausleihe;"
           hint:
             de:
-              "Führe die Anweisungen aus: DELETE ohne WHERE löscht alle 12 Bücher. Lösche dann die erste Zeile und führe nur
-              SELECT COUNT(*) FROM buch; aus."
+              "Führe die Anweisungen aus: DELETE ohne WHERE löscht alle 15 Ausleihen. Lösche dann die erste Zeile und führe nur
+              SELECT COUNT(*) AS anzahl FROM ausleihe; aus."
             en:
-              "Run the statements: DELETE without WHERE deletes all 12 books. Then delete the first line and run only SELECT
-              COUNT(*) FROM buch;."
+              "Run the statements: DELETE without WHERE deletes all 15 loans. Then delete the first line and run only SELECT
+              COUNT(*) AS anzahl FROM ausleihe;."
         nojs:
           de: |
-            Ein Feld mit DELETE FROM buch; und SELECT COUNT(*) FROM buch;. Die Ergebnistabelle zeigt 0: Ohne WHERE sind
-            alle 12 Bücher gelöscht. Bei der nächsten Ausführung sind sie wieder da.
+            Ein Feld mit DELETE FROM ausleihe; und SELECT COUNT(*) AS anzahl FROM ausleihe;. Die Ergebnistabelle zeigt
+            0: Ohne WHERE sind alle 15 Ausleihen gelöscht. Bei der nächsten Ausführung sind sie wieder da.
           en: |
-            A field with DELETE FROM buch; and SELECT COUNT(*) FROM buch;. The result table shows 0: without WHERE all 12
-            books are deleted. On the next run they are back.
+            A field with DELETE FROM ausleihe; and SELECT COUNT(*) AS anzahl FROM ausleihe;. The result table shows 0:
+            without WHERE all 15 loans are deleted. On the next run they are back.
   - type: section
     id: beispiel
     title:
@@ -165,8 +165,12 @@ blocks:
       - type: true-false
         id: delete-ganzer-datensatz
         text:
-          de: "DELETE FROM buch WHERE buch_id = 3; löscht nur den Wert im Datenfeld buch_id. Titel und Autor bleiben stehen."
-          en: "DELETE FROM buch WHERE buch_id = 3; deletes only the value in the field buch_id. Title and author stay."
+          de:
+            "DELETE FROM ausleihe WHERE ausleihe_id = 3; löscht nur den Wert im Datenfeld ausleihe_id. Leser und Buch der
+            Ausleihe bleiben stehen."
+          en:
+            "DELETE FROM ausleihe WHERE ausleihe_id = 3; deletes only the value in the field ausleihe_id. The reader and book of
+            the loan stay."
         answer: false
         explanation:
           de: "DELETE löscht immer den ganzen Datensatz, also die ganze Zeile mit allen Datenfeldern."
@@ -209,6 +213,15 @@ blocks:
                   message:
                     de: "Die Abfrage zeigt die Tabelle, aber Lea ist noch in der 9b. Ändere zuerst ihre Klasse mit UPDATE."
                     en: "The query shows the table, but Lea is still in 9b. First change her class with UPDATE."
+                - error: Referenced column "
+                  message:
+                    de:
+                      "Die Datenbank sucht eine Spalte mit diesem Namen und findet keine. Steht ein Text in doppelten oder in gar keinen
+                      Anführungszeichen? Text gehört in einfache: '…'. Oder ist ein Spaltenname falsch geschrieben?"
+                    en:
+                      "The database looks for a column with this name and finds none. Is a text in double quotes or in no quotes at all?
+                      Text goes in single quotes: '…'. Or is a column name spelt wrong?"
+              tables: [leser]
             - task:
                 de:
                   "Die Bibliothek nennt das genre Science-Fiction ab jetzt SciFi. Ändere das bei allen Büchern. Zeige danach Titel und
@@ -228,30 +241,54 @@ blocks:
                     en:
                       "Now every book is SciFi: without WHERE, UPDATE changes all records. Change only those with the genre
                       Science-Fiction."
+                - error: Referenced column "
+                  message:
+                    de:
+                      "Die Datenbank sucht eine Spalte mit diesem Namen und findet keine. Steht ein Text in doppelten oder in gar keinen
+                      Anführungszeichen? Text gehört in einfache: '…'. Oder ist ein Spaltenname falsch geschrieben?"
+                    en:
+                      "The database looks for a column with this name and finds none. Is a text in double quotes or in no quotes at all?
+                      Text goes in single quotes: '…'. Or is a column name spelt wrong?"
+              tables: [buch]
             - task:
-                de: "Alle Comics werden aussortiert. Lösche alle Bücher mit dem genre Comic. Zeige danach, wie viele Bücher übrig sind."
-                en: "All comics (Comic) are taken out. Delete all books with the genre Comic. Then show how many books are left."
-              solution: "DELETE FROM buch WHERE genre = 'Comic'; SELECT COUNT(*) FROM buch;"
+                de:
+                  "Die Bibliothek räumt auf: Lösche alle Ausleihen, die schon zurückgegeben sind (Tabelle ausleihe, Datenfeld
+                  zurueckgegeben). Zeige danach, wie viele Ausleihen übrig sind."
+                en:
+                  "The library tidies up: delete all loans that have already been returned (table ausleihe, field zurueckgegeben).
+                  Then show how many loans are left."
+              tables: [ausleihe]
+              solution: "DELETE FROM ausleihe WHERE zurueckgegeben = true; SELECT COUNT(*) FROM ausleihe;"
               mistakes:
-                - sql: "DELETE FROM buch; SELECT COUNT(*) FROM buch;"
+                - sql: "DELETE FROM ausleihe; SELECT COUNT(*) FROM ausleihe;"
                   message:
-                    de: "Es ist kein Buch mehr übrig: Ohne WHERE löscht DELETE alle Datensätze. Lösche nur die Comics."
-                    en: "No book is left: without WHERE, DELETE deletes all records. Delete only the comics."
-                - sql: "DELETE FROM buch WHERE genre <> 'Comic'; SELECT COUNT(*) FROM buch;"
+                    de: "Es ist keine Ausleihe mehr übrig: Ohne WHERE löscht DELETE alle Datensätze. Lösche nur die zurückgegebenen."
+                    en: "No loan is left: without WHERE, DELETE deletes all records. Delete only the returned ones."
+                - sql: "DELETE FROM ausleihe WHERE zurueckgegeben = false; SELECT COUNT(*) FROM ausleihe;"
                   message:
-                    de: "Du hast alle Bücher außer den Comics gelöscht. Gelöscht werden sollen die Comics: genre = 'Comic'."
-                    en: "You deleted all books except the comics. The comics are the ones to delete: genre = 'Comic'."
+                    de:
+                      "Du hast die Ausleihen gelöscht, die noch offen sind. Gelöscht werden sollen die zurückgegebenen: zurueckgegeben =
+                      true."
+                    en: "You deleted the loans that are still open. The returned ones are to be deleted: zurueckgegeben = true."
+                - error: Referenced column "
+                  message:
+                    de:
+                      "Die Datenbank sucht eine Spalte mit diesem Namen und findet keine. Steht ein Text in doppelten oder in gar keinen
+                      Anführungszeichen? Text gehört in einfache: '…'. Oder ist ein Spaltenname falsch geschrieben?"
+                    en:
+                      "The database looks for a column with this name and finds none. Is a text in double quotes or in no quotes at all?
+                      Text goes in single quotes: '…'. Or is a column name spelt wrong?"
         examples:
           accepted:
             - seed: 1
               answer: "UPDATE leser SET klasse = '9c' WHERE vorname = 'Lea'; SELECT vorname, klasse FROM leser;"
             - seed: 3
-              answer: "DELETE FROM buch WHERE genre = 'Comic'; SELECT COUNT(buch_id) FROM buch"
+              answer: "DELETE FROM ausleihe WHERE zurueckgegeben; SELECT COUNT(ausleihe_id) FROM ausleihe"
           rejected:
             - seed: 1
               answer: "UPDATE leser SET klasse = '9c'; SELECT vorname, klasse FROM leser;"
             - seed: 3
-              answer: "DELETE FROM buch; SELECT COUNT(*) FROM buch;"
+              answer: "DELETE FROM ausleihe; SELECT COUNT(*) FROM ausleihe;"
       - type: text
         text:
           de: |

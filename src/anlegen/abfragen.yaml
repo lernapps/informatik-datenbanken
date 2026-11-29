@@ -356,6 +356,15 @@ blocks:
                   message:
                     de: "Bei Text zählt die Groß- und Kleinschreibung: In der Tabelle steht Krimi mit großem K."
                     en: "In text, capital letters count: the table says Krimi with a capital K."
+                - error: Referenced column "
+                  message:
+                    de:
+                      "Die Datenbank sucht eine Spalte mit diesem Namen und findet keine. Steht ein Text in doppelten oder in gar keinen
+                      Anführungszeichen? Text gehört in einfache: '…'. Oder ist ein Spaltenname falsch geschrieben?"
+                    en:
+                      "The database looks for a column with this name and finds none. Is a text in double quotes or in no quotes at all?
+                      Text goes in single quotes: '…'. Or is a column name spelt wrong?"
+              tables: [buch]
             - task:
                 de: Mia sucht neue Bücher. Gib Titel und Jahr aller Bücher aus, die nach 2019 erschienen sind.
                 en: Mia is looking for new books. Give the title and year (jahr) of all books that came out after 2019.
@@ -375,6 +384,15 @@ blocks:
                       "Die richtigen Spalten, aber in anderer Reihenfolge. Nenne sie so, wie die Aufgabe sie nennt: erst titel, dann
                       jahr."
                     en: "The right columns, but in another order. Name them as the task does: first titel, then jahr."
+                - error: Referenced column "
+                  message:
+                    de:
+                      "Die Datenbank sucht eine Spalte mit diesem Namen und findet keine. Steht ein Text in doppelten oder in gar keinen
+                      Anführungszeichen? Text gehört in einfache: '…'. Oder ist ein Spaltenname falsch geschrieben?"
+                    en:
+                      "The database looks for a column with this name and finds none. Is a text in double quotes or in no quotes at all?
+                      Text goes in single quotes: '…'. Or is a column name spelt wrong?"
+              tables: [buch]
             - task:
                 de:
                   Selin sucht neue Sachbücher und Comics. Gib die Titel aller Bücher mit dem genre Sachbuch oder Comic aus, die 2020
@@ -406,6 +424,15 @@ blocks:
                   message:
                     de: "Kein Buch ist zugleich Sachbuch und Comic. Für „das eine oder das andere“ brauchst du OR."
                     en: "No book is non-fiction and a comic at the same time. For “one or the other” you need OR."
+                - error: Referenced column "
+                  message:
+                    de:
+                      "Die Datenbank sucht eine Spalte mit diesem Namen und findet keine. Steht ein Text in doppelten oder in gar keinen
+                      Anführungszeichen? Text gehört in einfache: '…'. Oder ist ein Spaltenname falsch geschrieben?"
+                    en:
+                      "The database looks for a column with this name and finds none. Is a text in double quotes or in no quotes at all?
+                      Text goes in single quotes: '…'. Or is a column name spelt wrong?"
+              tables: [buch]
             - task:
                 de:
                   Selin erinnert sich nur an „Spur“ im Titel. Gib Titel und Autor (autor) aller Bücher aus, in deren Titel die
@@ -435,6 +462,15 @@ blocks:
                       "Die richtigen Spalten, aber in anderer Reihenfolge. Nenne sie so, wie die Aufgabe sie nennt: erst titel, dann
                       autor."
                     en: "The right columns, but in another order. Name them as the task does: first titel, then autor."
+                - error: Referenced column "
+                  message:
+                    de:
+                      "Die Datenbank sucht eine Spalte mit diesem Namen und findet keine. Steht ein Text in doppelten oder in gar keinen
+                      Anführungszeichen? Text gehört in einfache: '…'. Oder ist ein Spaltenname falsch geschrieben?"
+                    en:
+                      "The database looks for a column with this name and finds none. Is a text in double quotes or in no quotes at all?
+                      Text goes in single quotes: '…'. Or is a column name spelt wrong?"
+              tables: [buch]
             - task:
                 de:
                   Ali will etwas Kurzes, aber keinen Krimi. Gib die Titel aller Bücher mit weniger als 200 Seiten aus, die keine
@@ -452,6 +488,15 @@ blocks:
                   message:
                     de: "„Weniger als 200“ heißt < 200. Mit <= zählt ein Buch mit genau 200 Seiten mit."
                     en: "“Fewer than 200” means < 200. With <= a book with exactly 200 pages counts too."
+                - error: Referenced column "
+                  message:
+                    de:
+                      "Die Datenbank sucht eine Spalte mit diesem Namen und findet keine. Steht ein Text in doppelten oder in gar keinen
+                      Anführungszeichen? Text gehört in einfache: '…'. Oder ist ein Spaltenname falsch geschrieben?"
+                    en:
+                      "The database looks for a column with this name and finds none. Is a text in double quotes or in no quotes at all?
+                      Text goes in single quotes: '…'. Or is a column name spelt wrong?"
+              tables: [buch]
         examples:
           accepted:
             - seed: 1
@@ -502,6 +547,15 @@ blocks:
                       "Die richtigen Spalten, aber in anderer Reihenfolge. Nenne sie so, wie die Aufgabe sie nennt: erst titel, dann
                       autor."
                     en: "The right columns, but in another order. Name them as the task does: first titel, then autor."
+                - error: Referenced column "
+                  message:
+                    de:
+                      "Die Datenbank sucht eine Spalte mit diesem Namen und findet keine. Steht ein Text in doppelten oder in gar keinen
+                      Anführungszeichen? Text gehört in einfache: '…'. Oder ist ein Spaltenname falsch geschrieben?"
+                    en:
+                      "The database looks for a column with this name and finds none. Is a text in double quotes or in no quotes at all?
+                      Text goes in single quotes: '…'. Or is a column name spelt wrong?"
+              tables: [buch]
             - task:
                 de:
                   "Die Klassen 9a, 9b und 9c machen einen Lesewettbewerb. Gib Vorname und Klasse aller Leserinnen und Leser dieser
@@ -525,6 +579,19 @@ blocks:
                   message:
                     de: "LIKE '9%' findet alle 9. Klassen, auch eine 9d. Gesucht sind nur 9a, 9b und 9c."
                     en: "LIKE '9%' finds all year-9 classes, a 9d too. Only 9a, 9b and 9c are asked for."
+                - error: Referenced column "
+                  message:
+                    de:
+                      "Die Datenbank sucht eine Spalte mit diesem Namen und findet keine. Steht ein Text in doppelten oder in gar keinen
+                      Anführungszeichen? Text gehört in einfache: '…'. Oder ist ein Spaltenname falsch geschrieben?"
+                    en:
+                      "The database looks for a column with this name and finds none. Is a text in double quotes or in no quotes at all?
+                      Text goes in single quotes: '…'. Or is a column name spelt wrong?"
+                - error: Could not convert string '.*' to BOOL
+                  message:
+                    de: "Jede Bedingung braucht ihren eigenen Vergleich: klasse = '9a' OR klasse = '9b', nicht klasse = '9a' OR '9b'."
+                    en: "Each condition needs its own comparison: klasse = '9a' OR klasse = '9b', not klasse = '9a' OR '9b'."
+              tables: [leser]
         examples:
           accepted:
             - seed: 1

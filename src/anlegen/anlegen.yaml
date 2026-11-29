@@ -249,6 +249,7 @@ blocks:
                   message:
                     de: "DECIMAL ohne Angabe hat 3 Stellen nach dem Punkt. Für Cent schreibst du DECIMAL(5,2)."
                     en: "DECIMAL without details has 3 digits after the point. For cents you write DECIMAL(5,2)."
+              tables: []
             - task:
                 de:
                   "Lege die Tabelle wunsch an wie eben. Trage zwei Wünsche ein: Nummer 1 „Kalle Komet“ für 8,95 € und Nummer 2 „Die
@@ -272,6 +273,27 @@ blocks:
                   message:
                     de: "Es fehlt ein Wunsch. Trage beide ein, zum Beispiel mit einer zweiten INSERT-Anweisung."
                     en: "One wish is missing. Enter both, for example with a second INSERT statement."
+                - error: Referenced column "
+                  message:
+                    de:
+                      "Die Datenbank sucht eine Spalte mit diesem Namen und findet keine. Steht ein Text in doppelten oder in gar keinen
+                      Anführungszeichen? Text gehört in einfache: '…'. Oder ist ein Spaltenname falsch geschrieben?"
+                    en:
+                      "The database looks for a column with this name and finds none. Is a text in double quotes or in no quotes at all?
+                      Text goes in single quotes: '…'. Or is a column name spelt wrong?"
+                - error: columns but \d+ values were supplied
+                  message:
+                    de:
+                      "Die Zahl der Werte passt nicht zu den Datenfeldern. Steht eine Kommazahl mit Komma da? In SQL schreibst du einen
+                      Punkt: 8.95."
+                    en:
+                      "The number of values does not fit the fields. Is a decimal number written with a comma? In SQL you write a point:
+                      8.95."
+                - error: duplicate key
+                  message:
+                    de: "Zwei Wünsche haben dieselbe Nummer. Der Primärschlüssel lässt das nicht zu: Gib jedem Wunsch eine eigene."
+                    en: "Two wishes have the same number. The primary key does not allow that: give each wish its own."
+              tables: []
             - task:
                 de:
                   "Die Bibliothek gibt Ausweise aus. Lege die Tabelle ausweis an: ausweis_id (ganze Zahl, Primärschlüssel), vorname
@@ -296,6 +318,19 @@ blocks:
                   message:
                     de: "Die Werte sind vertauscht: Lea hat bezahlt (true), Tom nicht (false)."
                     en: "The values are swapped: Lea has paid (true), Tom has not (false)."
+                - error: Referenced column "
+                  message:
+                    de:
+                      "Die Datenbank sucht eine Spalte mit diesem Namen und findet keine. Steht ein Text in doppelten oder in gar keinen
+                      Anführungszeichen? Text gehört in einfache: '…'. Oder ist ein Spaltenname falsch geschrieben?"
+                    en:
+                      "The database looks for a column with this name and finds none. Is a text in double quotes or in no quotes at all?
+                      Text goes in single quotes: '…'. Or is a column name spelt wrong?"
+                - error: Could not convert string '.*' to BOOL
+                  message:
+                    de: Wahrheitswerte schreibst du true oder false, ohne Anführungszeichen.
+                    en: You write Booleans as true or false, without quotes.
+              tables: []
         examples:
           accepted:
             - seed: 1

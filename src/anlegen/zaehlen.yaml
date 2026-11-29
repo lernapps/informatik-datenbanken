@@ -182,6 +182,15 @@ blocks:
                   message:
                     de: "Du sortierst nach dem Titel. „Das dickste zuerst“ heißt: nach den Seiten sortieren."
                     en: "You sort by the title. “The thickest first” means: sort by the pages."
+                - error: Referenced column "
+                  message:
+                    de:
+                      "Die Datenbank sucht eine Spalte mit diesem Namen und findet keine. Steht ein Text in doppelten oder in gar keinen
+                      Anführungszeichen? Text gehört in einfache: '…'. Oder ist ein Spaltenname falsch geschrieben?"
+                    en:
+                      "The database looks for a column with this name and finds none. Is a text in double quotes or in no quotes at all?
+                      Text goes in single quotes: '…'. Or is a column name spelt wrong?"
+              tables: [buch]
             - task:
                 de: Mia liest alle Fantasy-Bücher der Reihe nach. Gib Titel und Jahr aller Fantasy-Bücher aus, das älteste zuerst.
                 en:
@@ -194,6 +203,15 @@ blocks:
                   message:
                     de: "DESC sortiert von groß nach klein, also das neueste zuerst. Das älteste Buch hat das kleinste Jahr: Lass DESC weg."
                     en: "DESC sorts from large to small, so the newest first. The oldest book has the smallest year: leave out DESC."
+                - error: Referenced column "
+                  message:
+                    de:
+                      "Die Datenbank sucht eine Spalte mit diesem Namen und findet keine. Steht ein Text in doppelten oder in gar keinen
+                      Anführungszeichen? Text gehört in einfache: '…'. Oder ist ein Spaltenname falsch geschrieben?"
+                    en:
+                      "The database looks for a column with this name and finds none. Is a text in double quotes or in no quotes at all?
+                      Text goes in single quotes: '…'. Or is a column name spelt wrong?"
+              tables: [buch]
         examples:
           accepted:
             - seed: 1
@@ -228,6 +246,15 @@ blocks:
                   message:
                     de: "Du zählst alle Bücher. Mit WHERE zählst du nur die Krimis."
                     en: "You count all books. With WHERE you count only the crime novels."
+                - error: Referenced column "
+                  message:
+                    de:
+                      "Die Datenbank sucht eine Spalte mit diesem Namen und findet keine. Steht ein Text in doppelten oder in gar keinen
+                      Anführungszeichen? Text gehört in einfache: '…'. Oder ist ein Spaltenname falsch geschrieben?"
+                    en:
+                      "The database looks for a column with this name and finds none. Is a text in double quotes or in no quotes at all?
+                      Text goes in single quotes: '…'. Or is a column name spelt wrong?"
+              tables: [buch]
             - task:
                 de:
                   "Wie viele Ausleihen sind noch offen? Zähle in der Tabelle ausleihe (Datenfelder ausleihe_id, leser_id, buch_id,
@@ -245,6 +272,15 @@ blocks:
                   message:
                     de: "Du zählst alle Ausleihen, auch die zurückgegebenen. Mit WHERE zählst du nur die offenen."
                     en: "You count all loans, also the returned ones. With WHERE you count only the open ones."
+                - error: Referenced column "
+                  message:
+                    de:
+                      "Die Datenbank sucht eine Spalte mit diesem Namen und findet keine. Steht ein Text in doppelten oder in gar keinen
+                      Anführungszeichen? Text gehört in einfache: '…'. Oder ist ein Spaltenname falsch geschrieben?"
+                    en:
+                      "The database looks for a column with this name and finds none. Is a text in double quotes or in no quotes at all?
+                      Text goes in single quotes: '…'. Or is a column name spelt wrong?"
+              tables: [ausleihe]
             - task:
                 de: Tom sucht kurze Comics für die Pause. Wie viele Comics haben weniger als 50 Seiten?
                 en: Tom is looking for short comics (Comic) for the break. How many comics have fewer than 50 pages (seiten)?
@@ -258,6 +294,15 @@ blocks:
                   message:
                     de: "„Weniger als 50“ heißt < 50. Mit <= zählen Comics mit genau 50 Seiten mit."
                     en: "“Fewer than 50” means < 50. With <= comics with exactly 50 pages count too."
+                - error: Referenced column "
+                  message:
+                    de:
+                      "Die Datenbank sucht eine Spalte mit diesem Namen und findet keine. Steht ein Text in doppelten oder in gar keinen
+                      Anführungszeichen? Text gehört in einfache: '…'. Oder ist ein Spaltenname falsch geschrieben?"
+                    en:
+                      "The database looks for a column with this name and finds none. Is a text in double quotes or in no quotes at all?
+                      Text goes in single quotes: '…'. Or is a column name spelt wrong?"
+              tables: [buch]
         examples:
           accepted:
             - seed: 1

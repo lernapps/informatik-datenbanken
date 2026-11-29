@@ -163,29 +163,50 @@ blocks:
               en: |
                 The foreign key is on the many side: in ausleihe, not in leser. It holds the number, not the name,
                 because only the number is unique.
-      # TODO(app-templates sql): wieder als SqlFeld, sobald ein Fremdschlüssel im Schema einer Datenbank der Runtime greift
-      # (DuckDB 1.4.3 findet die Tabelle hinter REFERENCES nur im Schema main; Fund an app-templates).
-      - type: code
-        language: sql
-        code: |
-          CREATE TABLE leser2 (leser_id INTEGER PRIMARY KEY, vorname VARCHAR);
-          CREATE TABLE ausleihe2 (
-            ausleihe_id INTEGER PRIMARY KEY,
-            leser_id INTEGER REFERENCES leser2 (leser_id)
-          );
-          INSERT INTO leser2 VALUES (7, 'Lea');
-          INSERT INTO ausleihe2 VALUES (1, 99);
-        caption:
-          de: "REFERENCES macht leser_id in ausleihe2 zum Fremdschlüssel. Die Ausleihe ist für Leser 99, den es nicht gibt."
-          en: "REFERENCES makes leser_id in ausleihe2 a foreign key. The loan is for reader 99, who does not exist."
-      - type: code
-        language: plaintext
-        code: |
-          Constraint Error: Violates foreign key constraint because key "leser_id: 99"
-          does not exist in the referenced table
-        caption:
-          de: "Das meldet das Datenbanksystem: Es nimmt die Ausleihe nicht an. Mit der 7 statt der 99 klappt sie."
-          en: "This is what the database management system reports: it does not accept the loan. With 7 instead of 99 it works."
+      - type: vue-component
+        component: SqlFeld
+        props:
+          database: bibliothek
+          tables: [leser, ausleihe]
+          query: "INSERT INTO ausleihe VALUES (16, 7, 1, false);
+
+            SELECT * FROM ausleihe WHERE ausleihe_id = 16;"
+          hint:
+            de:
+              "In der Tabelle ausleihe sind leser_id und buch_id Fremdschlüssel. Führe die Anweisungen aus: Die Ausleihe für Leser
+              7 klappt. Ändere dann die 7 in 99: Einen Leser 99 gibt es nicht."
+            en:
+              "In the table ausleihe, leser_id and buch_id are foreign keys. Run the statements: the loan for reader 7 works. Then
+              change the 7 to 99: there is no reader 99."
+        nojs:
+          de: |
+            Ein Feld mit INSERT INTO ausleihe VALUES (16, 7, 1, false);. Die Ausleihe für Leser 7 nimmt die Datenbank an.
+            Mit Leser 99 meldet sie einen Fehler („Violates foreign key constraint“), weil es diesen Leser nicht gibt.
+          en: |
+            A field with INSERT INTO ausleihe VALUES (16, 7, 1, false);. The database accepts the loan for reader 7. With
+            reader 99 it reports an error (“Violates foreign key constraint”), because that reader does not exist.
+      - type: vue-component
+        component: SqlFeld
+        props:
+          database: bibliothek
+          tables: [buch, ausleihe]
+          query: "DELETE FROM buch WHERE buch_id = 9;
+
+            SELECT COUNT(*) AS anzahl FROM buch;"
+          hint:
+            de:
+              "Buch 9 ist ausgeliehen: Eine Ausleihe zeigt darauf. Führe die Anweisungen aus. Die Datenbank lässt das Buch nicht
+              löschen, solange eine Ausleihe darauf zeigt."
+            en:
+              "Book 9 is on loan: a loan points to it. Run the statements. The database does not let you delete the book while a
+              loan points to it."
+        nojs:
+          de: |
+            Ein Feld mit DELETE FROM buch WHERE buch_id = 9;. Die Datenbank meldet einen Fehler („is still referenced by a
+            foreign key“): Auf Buch 9 zeigt noch eine Ausleihe.
+          en: |
+            A field with DELETE FROM buch WHERE buch_id = 9;. The database reports an error (“is still referenced by a
+            foreign key”): a loan still points to book 9.
       - type: definition
         term:
           de: Beziehung
@@ -334,6 +355,21 @@ blocks:
                   message:
                     de: "Du verbindest die falschen Datenfelder. Der Fremdschlüssel in ausleihe, der auf leser zeigt, ist leser_id."
                     en: "You link the wrong fields. The foreign key in ausleihe that refers to leser is leser_id."
+                - error: Referenced column "
+                  message:
+                    de:
+                      "Die Datenbank sucht eine Spalte mit diesem Namen und findet keine. Steht ein Text in doppelten oder in gar keinen
+                      Anführungszeichen? Text gehört in einfache: '…'. Oder ist ein Spaltenname falsch geschrieben?"
+                    en:
+                      "The database looks for a column with this name and finds none. Is a text in double quotes or in no quotes at all?
+                      Text goes in single quotes: '…'. Or is a column name spelt wrong?"
+                - error: Ambiguous reference to column
+                  message:
+                    de:
+                      Beide Tabellen haben ein Datenfeld mit diesem Namen. Schreibe den Tabellennamen davor, zum Beispiel
+                      ausleihe.leser_id.
+                    en: Both tables have a field with this name. Write the table name in front, for example ausleihe.leser_id.
+              tables: [leser, ausleihe]
             - task:
                 de:
                   "Für Profis: Welche Bücher sind noch nicht zurückgegeben? Gib die Titel aus. Verbinde ausleihe und buch mit JOIN und
@@ -355,6 +391,21 @@ blocks:
                   message:
                     de: "Du verbindest die falschen Datenfelder. Der Fremdschlüssel in ausleihe, der auf buch zeigt, ist buch_id."
                     en: "You link the wrong fields. The foreign key in ausleihe that refers to buch is buch_id."
+                - error: Referenced column "
+                  message:
+                    de:
+                      "Die Datenbank sucht eine Spalte mit diesem Namen und findet keine. Steht ein Text in doppelten oder in gar keinen
+                      Anführungszeichen? Text gehört in einfache: '…'. Oder ist ein Spaltenname falsch geschrieben?"
+                    en:
+                      "The database looks for a column with this name and finds none. Is a text in double quotes or in no quotes at all?
+                      Text goes in single quotes: '…'. Or is a column name spelt wrong?"
+                - error: Ambiguous reference to column
+                  message:
+                    de:
+                      Beide Tabellen haben ein Datenfeld mit diesem Namen. Schreibe den Tabellennamen davor, zum Beispiel
+                      ausleihe.leser_id.
+                    en: Both tables have a field with this name. Write the table name in front, for example ausleihe.leser_id.
+              tables: [buch, ausleihe]
             - task:
                 de:
                   "Für Profis: Gib die buch_id aller Bücher aus, die Lea ausgeliehen hat. Lea findest du über ihren Vornamen in der
@@ -376,6 +427,21 @@ blocks:
                   message:
                     de: "Du verbindest buch_id mit leser_id. Zu leser passt der Fremdschlüssel leser_id."
                     en: "You link buch_id with leser_id. The foreign key that matches leser is leser_id."
+                - error: Referenced column "
+                  message:
+                    de:
+                      "Die Datenbank sucht eine Spalte mit diesem Namen und findet keine. Steht ein Text in doppelten oder in gar keinen
+                      Anführungszeichen? Text gehört in einfache: '…'. Oder ist ein Spaltenname falsch geschrieben?"
+                    en:
+                      "The database looks for a column with this name and finds none. Is a text in double quotes or in no quotes at all?
+                      Text goes in single quotes: '…'. Or is a column name spelt wrong?"
+                - error: Ambiguous reference to column
+                  message:
+                    de:
+                      Beide Tabellen haben ein Datenfeld mit diesem Namen. Schreibe den Tabellennamen davor, zum Beispiel
+                      ausleihe.leser_id.
+                    en: Both tables have a field with this name. Write the table name in front, for example ausleihe.leser_id.
+              tables: [leser, ausleihe]
         examples:
           accepted:
             - seed: 1

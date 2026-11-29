@@ -2,9 +2,8 @@
 // Ein Feld zum Ausprobieren: die SqlQuery der Runtime mit einer vorgegebenen Abfrage auf einer Datenbank der App.
 // Keine Übung: Es prüft nichts und gibt keine Antwort ab. Jede Ausführung beginnt wieder mit den Starttabellen.
 import { SqlQuery } from "@lernapps/app-templates/explainer/engines/sql";
-import { eigeneIds } from "./SqlKennung.ts";
 
-const props = defineProps<{
+defineProps<{
   /**
    * Die Datenbank, ein Ordner in src/datasets/.
    * @verbatim
@@ -17,18 +16,20 @@ const props = defineProps<{
   query: string;
   /** Ein Satz über dem Feld: was man ausprobieren soll. */
   hint: string;
+  /**
+   * Die Tabellen, die das Feld unter „Tabellen“ nennt, wenn nur einige gebraucht werden.
+   * @verbatim
+   */
+  tables?: string[];
   /** Die Sprache der Seite, vom Explainer gegeben. */
   lang: string;
 }>();
-
-// eigene ids für dieses Feld, auch wenn die Seite mehrere Abfragefelder hat
-eigeneIds(`${props.database} ${props.query}`);
 </script>
 
 <template>
   <div class="sql-feld">
     <p class="sql-feld-hinweis">{{ hint }}</p>
-    <SqlQuery :database="database" :initial="query" :lang="lang" />
+    <SqlQuery :database="database" :initial="query" :lang="lang" :tables="tables" />
   </div>
 </template>
 
