@@ -31,8 +31,11 @@
   anzahl: 26
   felder: 4
 - text:
-    de: "Die Schulmensa speichert für jedes ihrer 35 Gerichte Name, Preis, ob es vegetarisch ist, Preis für Gäste und Kalorien."
-    en: "The school canteen stores name, price, whether it is vegetarian, price for guests and calories for each of its 35 dishes."
+    de: "Die Schulmensa speichert für jedes ihrer 35 Gerichte Name, Preis, ob es vegetarisch ist, Preis für Gäste und
+      Kalorien."
+    en:
+      "The school canteen stores name, price, whether it is vegetarian, price for guests and calories for each of its 35
+      dishes."
   anzahl: 35
   felder: 5
 - text:

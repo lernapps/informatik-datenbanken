@@ -118,8 +118,12 @@ blocks:
           de: Inkonsistenz
           en: data inconsistency
         explanation:
-          de: Gespeicherte Daten widersprechen sich, zum Beispiel zwei verschiedene Klassen für Lea. Entsteht das beim Ändern, spricht man von einer Änderungsanomalie.
-          en: Stored data contradict each other, for example two different classes for Lea. If it happens while changing data, it is called an update anomaly.
+          de:
+            Gespeicherte Daten widersprechen sich, zum Beispiel zwei verschiedene Klassen für Lea. Entsteht das beim Ändern,
+            spricht man von einer Änderungsanomalie.
+          en:
+            Stored data contradict each other, for example two different classes for Lea. If it happens while changing data, it
+            is called an update anomaly.
       - type: text
         text:
           de: |
@@ -199,6 +203,9 @@ blocks:
         explanation:
           de: "Redundanz macht Inkonsistenz möglich. Eine Sicherungskopie ist etwas anderes: Sie liegt außerhalb der Datenbank."
           en: "Redundancy makes inconsistency possible. A backup is something else: it is kept outside the database."
+        hint:
+          de: "Redundanz: dieselbe Angabe mehrfach in einer Datenbank. Inkonsistenz: Angaben widersprechen sich. Eine Sicherungskopie liegt woanders."
+          en: "Redundancy: the same fact several times in one database. Inconsistency: facts contradict each other. A backup is kept somewhere else."
       - type: text
         text:
           de: |
@@ -231,8 +238,12 @@ blocks:
                     de: "Die richtigen Spalten, aber in anderer Reihenfolge. Nenne sie so, wie die Aufgabe sie nennt: erst nr, dann klasse."
                     en: "The right columns, but in another order. Name them as the task does: first nr, then klasse."
             - task:
-                de: In wie vielen Zeilen ist der Autor Jonas Imhoff gespeichert? Gib nr und titel dieser Zeilen der Tabelle ausleihliste aus.
-                en: In how many rows is the author (autor) Jonas Imhoff stored? Give nr and titel of these rows of the table ausleihliste.
+                de:
+                  In wie vielen Zeilen ist der Autor Jonas Imhoff gespeichert? Gib nr und titel dieser Zeilen der Tabelle ausleihliste
+                  aus.
+                en:
+                  In how many rows is the author (autor) Jonas Imhoff stored? Give nr and titel of these rows of the table
+                  ausleihliste.
               solution: SELECT nr, titel FROM ausleihliste WHERE autor = 'Jonas Imhoff';
               mistakes:
                 - sql: SELECT nr, titel FROM ausleihliste WHERE autor = 'Imhoff';
@@ -275,7 +286,12 @@ blocks:
         answer: false
         explanation:
           de: "Jede Angabe steht danach genau einmal da. Über die Nummern leser_id und buch_id gehört alles wieder zusammen."
-          en: "Afterwards each fact is there exactly once. With the numbers leser_id and buch_id, everything belongs together again."
+          en:
+            "Afterwards each fact is there exactly once. With the numbers leser_id and buch_id, everything belongs together
+            again."
+        hint:
+          de: "Folge Leas Nummer von ausleihe zu leser: Findest du ihre Klasse wieder?"
+          en: "Follow Lea's number from ausleihe to leser: can you find her class again?"
       - type: single-choice
         id: kopie-sicherer
         text:

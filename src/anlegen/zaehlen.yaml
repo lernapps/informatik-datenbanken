@@ -40,8 +40,12 @@ blocks:
       - type: number
         id: count-zeilen
         text:
-          de: "Die Tabelle buch hat 3000 Datensätze. Die Abfrage SELECT COUNT(*) FROM buch; zählt sie. Wie viele Zeilen hat ihre Ergebnistabelle?"
-          en: "The table buch has 3000 records. The query SELECT COUNT(*) FROM buch; counts them. How many rows does its result table have?"
+          de:
+            "Die Tabelle buch hat 3000 Datensätze. Die Abfrage SELECT COUNT(*) FROM buch; zählt sie. Wie viele Zeilen hat ihre
+            Ergebnistabelle?"
+          en:
+            "The table buch has 3000 records. The query SELECT COUNT(*) FROM buch; counts them. How many rows does its result
+            table have?"
         answer: 1
         tolerance: 0
         mistakes:
@@ -90,7 +94,11 @@ blocks:
         component: SqlFeld
         props:
           database: bibliothek-gross
-          query: "SELECT COUNT(*)\nFROM buch\nWHERE genre = 'Krimi';"
+          query: "SELECT COUNT(*)
+
+            FROM buch
+
+            WHERE genre = 'Krimi';"
           hint:
             de: "Führe die Abfrage aus: Sie zählt die Krimis unter 3000 Büchern. Zähle dann die Comics."
             en: "Run the query: it counts the crime novels among 3000 books. Then count the comics."
@@ -120,6 +128,9 @@ blocks:
         explanation:
           de: "DESC sortiert von groß nach klein: das neueste Jahr zuerst, 2023, 2022, 2019, 2010."
           en: "DESC sorts from large to small: the latest year first, 2023, 2022, 2019, 2010."
+        hint:
+          de: "DESC heißt absteigend: Das größte Jahr kommt zuerst."
+          en: "DESC means descending: the largest year comes first."
       - type: true-false
         id: ohne-order-by
         text:
@@ -127,8 +138,15 @@ blocks:
           en: Without ORDER BY it is guaranteed that the rows of a query always come in the same order.
         answer: false
         explanation:
-          de: "Ohne ORDER BY ist keine Reihenfolge garantiert. Oft bleibt sie gleich, sie kann sich aber ändern, zum Beispiel bei großen Tabellen. Wer eine Reihenfolge braucht, schreibt ORDER BY."
-          en: "Without ORDER BY no order is guaranteed. It often stays the same, but it can change, for example with large tables. If you need an order, write ORDER BY."
+          de:
+            "Ohne ORDER BY ist keine Reihenfolge garantiert. Oft bleibt sie gleich, sie kann sich aber ändern, zum Beispiel bei
+            großen Tabellen. Wer eine Reihenfolge braucht, schreibt ORDER BY."
+          en:
+            "Without ORDER BY no order is guaranteed. It often stays the same, but it can change, for example with large tables.
+            If you need an order, write ORDER BY."
+        hint:
+          de: Was verspricht die Datenbank, wenn du nicht sagst, wie sortiert werden soll?
+          en: What does the database promise if you do not say how to sort?
   - type: section
     id: uebung
     title:
@@ -150,7 +168,9 @@ blocks:
           tasks:
             - task:
                 de: Frau Berg will die Liste der Krimis. Gib Titel und Seiten aller Krimis aus, das dickste Buch zuerst.
-                en: Frau Berg wants the list of crime novels (Krimi). Give the title and pages (seiten) of all crime novels, the thickest book first.
+                en:
+                  Frau Berg wants the list of crime novels (Krimi). Give the title and pages (seiten) of all crime novels, the
+                  thickest book first.
               solution: SELECT titel, seiten FROM buch WHERE genre = 'Krimi' ORDER BY seiten DESC;
               order: exact
               mistakes:
@@ -164,7 +184,9 @@ blocks:
                     en: "You sort by the title. “The thickest first” means: sort by the pages."
             - task:
                 de: Mia liest alle Fantasy-Bücher der Reihe nach. Gib Titel und Jahr aller Fantasy-Bücher aus, das älteste zuerst.
-                en: Mia reads all fantasy books in order. Give the title and year (jahr) of all books with the genre Fantasy, the oldest first.
+                en:
+                  Mia reads all fantasy books in order. Give the title and year (jahr) of all books with the genre Fantasy, the oldest
+                  first.
               solution: SELECT titel, jahr FROM buch WHERE genre = 'Fantasy' ORDER BY jahr;
               order: exact
               mistakes:
@@ -207,8 +229,12 @@ blocks:
                     de: "Du zählst alle Bücher. Mit WHERE zählst du nur die Krimis."
                     en: "You count all books. With WHERE you count only the crime novels."
             - task:
-                de: "Wie viele Ausleihen sind noch offen? Zähle in der Tabelle ausleihe (Datenfelder ausleihe_id, leser_id, buch_id, zurueckgegeben) alle Ausleihen, die noch nicht zurückgegeben sind."
-                en: "How many loans are still open? In the table ausleihe (fields ausleihe_id, leser_id, buch_id, zurueckgegeben = returned), count all loans that have not been returned yet."
+                de:
+                  "Wie viele Ausleihen sind noch offen? Zähle in der Tabelle ausleihe (Datenfelder ausleihe_id, leser_id, buch_id,
+                  zurueckgegeben) alle Ausleihen, die noch nicht zurückgegeben sind."
+                en:
+                  "How many loans are still open? In the table ausleihe (fields ausleihe_id, leser_id, buch_id, zurueckgegeben =
+                  returned), count all loans that have not been returned yet."
               solution: SELECT COUNT(*) FROM ausleihe WHERE zurueckgegeben = false;
               mistakes:
                 - sql: SELECT COUNT(*) FROM ausleihe WHERE zurueckgegeben = true;

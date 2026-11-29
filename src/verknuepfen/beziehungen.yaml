@@ -3,8 +3,11 @@ title:
   de: Tabellen verknüpfen mit Fremdschlüsseln
   en: Linking tables with foreign keys
 description:
-  de: "Beziehungen zwischen Objekttypen modellieren und mit Fremdschlüsseln in verknüpften Tabellen umsetzen; für Profis: JOIN."
-  en: "Modelling relationships between entities and putting them into linked tables with foreign keys; going further: JOIN."
+  de:
+    "Beziehungen zwischen Objekttypen modellieren und mit Fremdschlüsseln in verknüpften Tabellen umsetzen; für Profis:
+    JOIN."
+  en: "Modelling relationships between entities and putting them into linked tables with foreign keys; going further:
+    JOIN."
 competencies: [beziehungen-und-fremdschluessel]
 blocks:
   - type: section
@@ -303,6 +306,9 @@ blocks:
         explanation:
           de: "Der Primärschlüssel macht jeden Datensatz eindeutig; der Fremdschlüssel nutzt ihn, um Tabellen zu verbinden."
           en: "The primary key makes each record unique; the foreign key uses it to link tables."
+        hint:
+          de: Welcher Schlüssel gehört zur eigenen Tabelle, welcher zeigt auf eine andere? Und was heißt 1 zu n?
+          en: Which key belongs to its own table, which one points to another? And what does 1 to n mean?
       - type: vue-component
         component: SqlUebung
         props:
@@ -310,40 +316,62 @@ blocks:
           hidden: bibliothek-verdeckt
           tasks:
             - task:
-                de: "Für Profis: Gib zu jeder Ausleihe die ausleihe_id und den Vornamen der Leserin oder des Lesers aus. Verbinde ausleihe und leser mit JOIN."
-                en: "Going further: give, for each loan, the ausleihe_id and the first name (vorname) of the reader. Link ausleihe and leser with JOIN."
+                de:
+                  "Für Profis: Gib zu jeder Ausleihe die ausleihe_id und den Vornamen der Leserin oder des Lesers aus. Verbinde
+                  ausleihe und leser mit JOIN."
+                en:
+                  "Going further: give, for each loan, the ausleihe_id and the first name (vorname) of the reader. Link ausleihe and
+                  leser with JOIN."
               solution: SELECT ausleihe.ausleihe_id, leser.vorname FROM ausleihe JOIN leser ON ausleihe.leser_id = leser.leser_id;
               mistakes:
                 - sql: SELECT ausleihe.ausleihe_id, leser.vorname FROM ausleihe, leser;
                   message:
-                    de: "Ohne Bedingung verbindet die Datenbank jede Ausleihe mit jedem Leser. Sag mit JOIN … ON, welche Nummern zusammenpassen."
+                    de:
+                      "Ohne Bedingung verbindet die Datenbank jede Ausleihe mit jedem Leser. Sag mit JOIN … ON, welche Nummern
+                      zusammenpassen."
                     en: "Without a condition the database pairs every loan with every reader. Say with JOIN … ON which numbers must match."
                 - sql: SELECT ausleihe.ausleihe_id, leser.vorname FROM ausleihe JOIN leser ON ausleihe.ausleihe_id = leser.leser_id;
                   message:
                     de: "Du verbindest die falschen Datenfelder. Der Fremdschlüssel in ausleihe, der auf leser zeigt, ist leser_id."
                     en: "You link the wrong fields. The foreign key in ausleihe that refers to leser is leser_id."
             - task:
-                de: "Für Profis: Welche Bücher sind noch nicht zurückgegeben? Gib die Titel aus. Verbinde ausleihe und buch mit JOIN und prüfe zurueckgegeben."
-                en: "Going further: which books have not been returned yet? Give the titles. Link ausleihe and buch with JOIN and check zurueckgegeben."
-              solution: SELECT buch.titel FROM ausleihe JOIN buch ON ausleihe.buch_id = buch.buch_id WHERE ausleihe.zurueckgegeben = false;
+                de:
+                  "Für Profis: Welche Bücher sind noch nicht zurückgegeben? Gib die Titel aus. Verbinde ausleihe und buch mit JOIN und
+                  prüfe zurueckgegeben."
+                en:
+                  "Going further: which books have not been returned yet? Give the titles. Link ausleihe and buch with JOIN and check
+                  zurueckgegeben."
+              solution:
+                SELECT buch.titel FROM ausleihe JOIN buch ON ausleihe.buch_id = buch.buch_id WHERE ausleihe.zurueckgegeben =
+                false;
               mistakes:
                 - sql: SELECT buch.titel FROM ausleihe JOIN buch ON ausleihe.buch_id = buch.buch_id WHERE ausleihe.zurueckgegeben = true;
                   message:
                     de: "Das sind die Bücher, die schon zurück sind. Gesucht sind die anderen: zurueckgegeben = false."
                     en: "Those are the books that are already back. The others are asked for: zurueckgegeben = false."
-                - sql: SELECT buch.titel FROM ausleihe JOIN buch ON ausleihe.ausleihe_id = buch.buch_id WHERE ausleihe.zurueckgegeben = false;
+                - sql:
+                    SELECT buch.titel FROM ausleihe JOIN buch ON ausleihe.ausleihe_id = buch.buch_id WHERE ausleihe.zurueckgegeben =
+                    false;
                   message:
                     de: "Du verbindest die falschen Datenfelder. Der Fremdschlüssel in ausleihe, der auf buch zeigt, ist buch_id."
                     en: "You link the wrong fields. The foreign key in ausleihe that refers to buch is buch_id."
             - task:
-                de: "Für Profis: Gib die buch_id aller Bücher aus, die Lea ausgeliehen hat. Lea findest du über ihren Vornamen in der Tabelle leser."
-                en: "Going further: give the buch_id of all books Lea has borrowed. You find Lea by her first name (vorname) in the table leser."
-              solution: SELECT ausleihe.buch_id FROM ausleihe JOIN leser ON ausleihe.leser_id = leser.leser_id WHERE leser.vorname = 'Lea';
+                de:
+                  "Für Profis: Gib die buch_id aller Bücher aus, die Lea ausgeliehen hat. Lea findest du über ihren Vornamen in der
+                  Tabelle leser."
+                en:
+                  "Going further: give the buch_id of all books Lea has borrowed. You find Lea by her first name (vorname) in the
+                  table leser."
+              solution:
+                SELECT ausleihe.buch_id FROM ausleihe JOIN leser ON ausleihe.leser_id = leser.leser_id WHERE leser.vorname =
+                'Lea';
               mistakes:
                 - sql: SELECT ausleihe.buch_id FROM ausleihe WHERE ausleihe.leser_id = 7;
                   message:
                     de: "Hier stimmt Leas Nummer 7, in anderen Daten hat Lea eine andere. Suche sie über den Vornamen: mit JOIN auf leser."
-                    en: "Here Lea's number 7 is right, but in other data Lea has another one. Find her by her first name: with JOIN on leser."
+                    en:
+                      "Here Lea's number 7 is right, but in other data Lea has another one. Find her by her first name: with JOIN on
+                      leser."
                 - sql: SELECT ausleihe.buch_id FROM ausleihe JOIN leser ON ausleihe.buch_id = leser.leser_id WHERE leser.vorname = 'Lea';
                   message:
                     de: "Du verbindest buch_id mit leser_id. Zu leser passt der Fremdschlüssel leser_id."

@@ -8,7 +8,7 @@ phase: code
 # prePushFailures: failed pre-push runs, written by the hook.
 prePushFailures: 0
 # failedChecks: failed rules and runs, written by lernapps check and the hooks.
-failedChecks: { checks-pass: 4, explainer-readable-without-js: 1 }
+failedChecks: { checks-pass: 5, explainer-readable-without-js: 1 }
 ---
 
 # Plan: informatik-datenbanken, first version
@@ -78,6 +78,12 @@ da sind, wie Tabellen mit Schlüsseln aufgebaut sind und wie verknüpfte Tabelle
 - sql-abfrage: Abfragen lesen (Ergebnis vorhersagen), dann schreiben, erst klein, dann groß. Fehler: "…" statt '…'; `klasse = '9a' OR '9b'`; AND statt OR; SELECT und WHERE vertauscht; Klammern bei AND/OR.
 - redundanz-und-konsistenz: Widerspruch in der flachen Ausleihliste finden. Fehler: doppelt ist sicherer; Redundanz = doppelter Datensatz; Inkonsistenz = Tippfehler.
 - beziehungen-und-fremdschluessel: Fremdschlüssel setzen, JOIN schreiben. Fehler: Fremdschlüssel auf der 1-Seite; Name statt Nummer als Verweis; JOIN ohne ON.
+
+**Prüferrunden** (Subagenten, Funde eingearbeitet)
+- Musterseite abfragen: Fachprüfer (falsche Abfrage als richtig gewertet: Bedingung umgestellt ohne Klammern; „prüft zuerst AND“ → „AND gehört enger zusammen“; weitere Meldungen) und Lernende 9. Kl. (Lösungen im Text verraten, zwei Fehler mit gleichem Ergebnis, Wahr/Falsch wiederholt Zuordnung, Tabelle leser erklärt, englische Glossen).
+- Ganze App, Fachprüfer: Lea wechselte die Klasse widersprüchlich (jetzt Gedankenspiel, sie bleibt 9b); fehlender PRIMARY KEY galt als richtig (Aufgabe mit DESCRIBE); Bücher zweimal zugleich ausgeliehen (Generator: eine offene Ausleihe je Buch); Linie „hat“; Änderungsanomalie; Glossar ergänzt (Tabelle, Abfrage, Beziehung, Datenbankschema); ORDER BY ohne Garantie; <= in der Vergleichstabelle; Zählaufgaben ohne mehrwertige Angaben.
+- Ganze App, Lernende 9. Kl.: Fremdschlüssel-Beispiel lief nicht (DuckDB findet REFERENCES-Tabellen nur im Schema main → Code mit Meldung, Fund an app-templates); Paula-Szene widersprach der Kartei; Übergänge zwischen Seiten; Preise 8.50 → 8.95 (Anzeige); Titel im großen Bestand ohne Dopplung mit der kleinen Bibliothek; DatenModell bricht lange Namen um; eigene Hinweise für alle Wahr/Falsch-, Zuordnungs- und Ordnungsaufgaben.
+- Nicht behoben (Runtime): englische Datenbankfehler ohne eigene Meldung, Ladehinweis 8 MB/9 MB je Feld, „Tabellen“ zeigt alle Tabellen der Datenbank (auch die aus Kapitel 3), Titel trennt bei 360 px im Wort, ohne WebAssembly keine „Lösung“.
 
 **Umfang**: drin wie unter Key decisions; nicht drin: GROUP BY, n:m-Beziehungen, DATE, Normalformen, Unterabfragen. Daten: kleine Bibliothek 12 Bücher, große 3000 Bücher/600 Leser/6000 Ausleihen. Sprachen de und en.
 

@@ -3,8 +3,10 @@ title:
   de: Wozu Datenbanken?
   en: What are databases for?
 description:
-  de: "Wo im Alltag Datenbanken große Datenbestände verwalten, und warum ein Karteikasten bei 3000 Büchern nicht mehr reicht."
-  en: "Where databases look after large amounts of data in everyday life, and why a card index is not enough for 3000 books."
+  de: "Wo im Alltag Datenbanken große Datenbestände verwalten, und warum ein Karteikasten bei 3000 Büchern nicht mehr
+    reicht."
+  en: "Where databases look after large amounts of data in everyday life, and why a card index is not enough for 3000
+    books."
 competencies: [datenbanken-im-alltag]
 blocks:
   - type: section
@@ -16,8 +18,12 @@ blocks:
       - type: labelled-figure
         image: images/klasse-9b.svg
         alt:
-          de: "Acht Personen vor Bücherregalen in einer Bibliothek: eine Lehrerin und sieben Jugendliche. Rechts steht ein Holzkasten voller Karteikarten auf dem Tisch."
-          en: "Eight people in front of bookshelves in a library: a teacher and seven teenagers. On the right, a wooden box full of index cards stands on the table."
+          de:
+            "Acht Personen vor Bücherregalen in einer Bibliothek: eine Lehrerin und sieben Jugendliche. Rechts steht ein
+            Holzkasten voller Karteikarten auf dem Tisch."
+          en:
+            "Eight people in front of bookshelves in a library: a teacher and seven teenagers. On the right, a wooden box full
+            of index cards stands on the table."
         caption:
           de: Die Klasse 9b mit Frau Berg in der Schulbibliothek. Die Zahlen gehören zu den Namen darunter.
           en: Class 9b with Frau Berg in the school library. The numbers go with the names below.
@@ -62,8 +68,12 @@ blocks:
       - type: single-choice
         id: krimis-suchen
         text:
-          de: "Ein Karteikasten hat 3000 Karten, nach Titel sortiert. Auf jeder Karte stehen Titel, Autor, Genre, Jahr und Seiten. Wie findest du alle Krimis?"
-          en: "A card index has 3000 cards, sorted by title. Each card shows the title, author, genre, year and pages. How do you find all the crime novels?"
+          de:
+            "Ein Karteikasten hat 3000 Karten, nach Titel sortiert. Auf jeder Karte stehen Titel, Autor, Genre, Jahr und Seiten.
+            Wie findest du alle Krimis?"
+          en:
+            "A card index has 3000 cards, sorted by title. Each card shows the title, author, genre, year and pages. How do you
+            find all the crime novels?"
         options:
           - text:
               de: Ich muss jede der 3000 Karten ansehen.
@@ -117,7 +127,9 @@ blocks:
           de: Datenbanksystem
           en: database management system (DBMS)
         explanation:
-          de: Das Programm, das Datenbanken speichert, prüft und darin sucht. Die Datenbank sind die Daten, das Datenbanksystem ist das Programm.
+          de:
+            Das Programm, das Datenbanken speichert, prüft und darin sucht. Die Datenbank sind die Daten, das Datenbanksystem
+            ist das Programm.
           en: The software that stores and checks databases and searches them. The database is the data; the DBMS is the software.
       - type: text
         text:
@@ -138,8 +150,12 @@ blocks:
             de: "Drück auf „Ausführen“. Zähle die Sekunden, bis die Zahl da ist."
             en: "Press “Run”. Count the seconds until the number appears."
         nojs:
-          de: "Ein Feld für SQL-Abfragen auf dem ganzen Bestand der Bibliothek, mit einer Abfrage, die alle Krimis zählt. Das Ergebnis ist 355: So viele Krimis hat die Bibliothek."
-          en: "A field for SQL queries on the library's whole stock, with a query that counts all crime novels. The result is 355: the library has that many crime novels."
+          de:
+            "Ein Feld für SQL-Abfragen auf dem ganzen Bestand der Bibliothek, mit einer Abfrage, die alle Krimis zählt. Das
+            Ergebnis ist 355: So viele Krimis hat die Bibliothek."
+          en:
+            "A field for SQL queries on the library's whole stock, with a query that counts all crime novels. The result is 355:
+            the library has that many crime novels."
   - type: section
     id: beispiel
     title:
@@ -222,6 +238,9 @@ blocks:
         explanation:
           de: "Überall gibt es sehr viele Angaben derselben Art, die viele Menschen schnell finden wollen."
           en: "Everywhere there is very much information of the same kind that many people want to find quickly."
+        hint:
+          de: "Frag dich bei jedem Ort: Was wird dort tausendfach gespeichert und gesucht?"
+          en: "For each place ask: what is stored and searched thousands of times there?"
       - type: multiple-choice
         id: wozu-datenbank
         text:
@@ -284,8 +303,12 @@ blocks:
               en: A database is a single spreadsheet file on the computer.
             correct: false
             info:
-              de: "Eine Tabellendatei ist keine Datenbank: Eine Datenbank hat oft viele Tabellen, die zusammengehören, und ein Datenbanksystem prüft sie."
-              en: "A spreadsheet file is not a database: a database often has many tables that belong together, and a DBMS checks them."
+              de:
+                "Eine Tabellendatei ist keine Datenbank: Eine Datenbank hat oft viele Tabellen, die zusammengehören, und ein
+                Datenbanksystem prüft sie."
+              en:
+                "A spreadsheet file is not a database: a database often has many tables that belong together, and a DBMS checks
+                them."
         explanation:
           de: "Datenbank = die geordneten Daten in Tabellen. Datenbanksystem = das Programm, das mit ihnen arbeitet."
           en: "Database = the organised data in tables. DBMS = the software that works with them."
@@ -298,6 +321,9 @@ blocks:
         explanation:
           de: "Auch Schulen, Vereine, Bibliotheken und die Apps auf deinem Handy speichern ihre Daten in Datenbanken."
           en: "Schools, clubs, libraries and the apps on your phone store their data in databases too."
+        hint:
+          de: Denk an deine Schule, deine Bibliothek und die Apps auf deinem Handy.
+          en: Think of your school, your library and the apps on your phone.
       - type: text
         text:
           de: |

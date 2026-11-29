@@ -174,8 +174,12 @@ blocks:
 
             WHERE genre = 'Krimi';"
           hint:
-            de: "Führe Jonas Abfrage aus: Sie findet alle 3 Krimis der 12 Bücher. Ändere dann 'Krimi' in 'Fantasy' und führe sie noch einmal aus."
-            en: "Run Jona's query: it finds all 3 crime novels among the 12 books. Then change 'Krimi' to 'Fantasy' and run it again."
+            de:
+              "Führe Jonas Abfrage aus: Sie findet alle 3 Krimis der 12 Bücher. Ändere dann 'Krimi' in 'Fantasy' und führe sie
+              noch einmal aus."
+            en:
+              "Run Jona's query: it finds all 3 crime novels among the 12 books. Then change 'Krimi' to 'Fantasy' and run it
+              again."
         nojs:
           de: |
             Ein Feld für SQL-Abfragen auf der Bibliothek, mit der Abfrage **SELECT titel FROM buch WHERE genre = 'Krimi';**.
@@ -282,7 +286,9 @@ blocks:
               de:
                 "Prüfe jede Zeile einzeln: Ist es ein Krimi? Hat es über 300 Seiten? Zähle die Zeilen, für die mindestens eins
                 stimmt."
-              en: "Check each row on its own: is it a crime novel? Does it have more than 300 pages? Count the rows where at least one is true."
+              en:
+                "Check each row on its own: is it a crime novel? Does it have more than 300 pages? Count the rows where at least one
+                is true."
         hint:
           de: Gehe die 6 Zeilen durch und mach bei jeder einen Haken, wenn mindestens eine Bedingung stimmt.
           en: Go through the 6 rows and tick each one where at least one condition is true.
@@ -322,6 +328,9 @@ blocks:
         explanation:
           de: "SELECT wählt die Spalten, FROM die Tabelle, WHERE die Zeilen: mit einer Bedingung für jede Zeile."
           en: "SELECT chooses the columns, FROM the table, WHERE the rows: with a condition for each row."
+        hint:
+          de: "Lies die Abfrage Zeile für Zeile: Was steht hinter SELECT, was hinter FROM, was hinter WHERE?"
+          en: "Read the query line by line: what comes after SELECT, after FROM, after WHERE?"
       - type: text
         text:
           de: |
@@ -362,21 +371,33 @@ blocks:
                     en: "The rows are right. But two columns are asked for: titel and jahr, separated by a comma."
                 - sql: SELECT jahr, titel FROM buch WHERE jahr > 2019;
                   message:
-                    de: "Die richtigen Spalten, aber in anderer Reihenfolge. Nenne sie so, wie die Aufgabe sie nennt: erst titel, dann jahr."
+                    de:
+                      "Die richtigen Spalten, aber in anderer Reihenfolge. Nenne sie so, wie die Aufgabe sie nennt: erst titel, dann
+                      jahr."
                     en: "The right columns, but in another order. Name them as the task does: first titel, then jahr."
             - task:
-                de: Selin sucht neue Sachbücher und Comics. Gib die Titel aller Bücher mit dem genre Sachbuch oder Comic aus, die 2020 oder später erschienen sind.
-                en: Selin is looking for new non-fiction books (Sachbuch) and comics (Comic). Give the titles of all books of these two genres that came out in 2020 or later.
+                de:
+                  Selin sucht neue Sachbücher und Comics. Gib die Titel aller Bücher mit dem genre Sachbuch oder Comic aus, die 2020
+                  oder später erschienen sind.
+                en:
+                  Selin is looking for new non-fiction books (Sachbuch) and comics (Comic). Give the titles of all books of these two
+                  genres that came out in 2020 or later.
               solution: SELECT titel FROM buch WHERE jahr >= 2020 AND (genre = 'Sachbuch' OR genre = 'Comic');
               mistakes:
                 - sql: SELECT titel FROM buch WHERE jahr >= 2020 AND genre = 'Sachbuch' OR genre = 'Comic';
                   message:
-                    de: "Ohne Klammern gehört AND enger zusammen als OR. So kommen auch alte Comics dazu. Setze Klammern um den Teil mit OR."
+                    de:
+                      "Ohne Klammern gehört AND enger zusammen als OR. So kommen auch alte Comics dazu. Setze Klammern um den Teil mit
+                      OR."
                     en: "Without brackets, AND binds more tightly than OR. So old comics come in too. Put brackets round the part with OR."
                 - sql: SELECT titel FROM buch WHERE genre = 'Sachbuch' OR genre = 'Comic' AND jahr >= 2020;
                   message:
-                    de: "Hier gilt jahr >= 2020 nur für Comics, denn AND gehört enger zusammen als OR. So kommen auch alte Sachbücher dazu. Setze Klammern um den Teil mit OR."
-                    en: "Here jahr >= 2020 only applies to comics, because AND binds more tightly than OR. So old non-fiction books come in too. Put brackets round the part with OR."
+                    de:
+                      "Hier gilt jahr >= 2020 nur für Comics, denn AND gehört enger zusammen als OR. So kommen auch alte Sachbücher dazu.
+                      Setze Klammern um den Teil mit OR."
+                    en:
+                      "Here jahr >= 2020 only applies to comics, because AND binds more tightly than OR. So old non-fiction books come in
+                      too. Put brackets round the part with OR."
                 - sql: SELECT titel FROM buch WHERE jahr > 2020 AND (genre = 'Sachbuch' OR genre = 'Comic');
                   message:
                     de: "„2020 oder später“ schließt 2020 ein. Mit > fehlen die Bücher von 2020."
@@ -390,21 +411,29 @@ blocks:
                   Selin erinnert sich nur an „Spur“ im Titel. Gib Titel und Autor (autor) aller Bücher aus, in deren Titel die
                   Buchstaben „Spur“ vorkommen, auch in einem längeren Wort wie „Spuren“.
                 en:
-                  Selin only remembers “Spur” in the title. Give the title and author (autor) of all books whose title contains
-                  the letters “Spur”, also inside a longer word such as “Spuren”.
+                  Selin only remembers “Spur” in the title. Give the title and author (autor) of all books whose title contains the
+                  letters “Spur”, also inside a longer word such as “Spuren”.
               solution: SELECT titel, autor FROM buch WHERE titel LIKE '%Spur%';
               mistakes:
                 - sql: SELECT titel, autor FROM buch WHERE titel = 'Spur';
                   message:
-                    de: "Deine Abfrage findet kein Buch. Ohne % muss der ganze Titel genau „Spur“ heißen. Prüfe auch die Groß- und Kleinschreibung."
+                    de:
+                      "Deine Abfrage findet kein Buch. Ohne % muss der ganze Titel genau „Spur“ heißen. Prüfe auch die Groß- und
+                      Kleinschreibung."
                     en: "Your query finds no book. Without % the whole title must be exactly “Spur”. Check capital and small letters too."
                 - sql: SELECT titel, autor FROM buch WHERE titel LIKE 'Spur%';
                   message:
-                    de: "'Spur%' findet nur Titel, die mit Spur anfangen. Das Wort kann auch in der Mitte stehen. Was muss vor Spur stehen dürfen?"
-                    en: "'Spur%' only finds titles that start with Spur. The word can be in the middle too. What must be allowed in front of Spur?"
+                    de:
+                      "'Spur%' findet nur Titel, die mit Spur anfangen. Das Wort kann auch in der Mitte stehen. Was muss vor Spur stehen
+                      dürfen?"
+                    en:
+                      "'Spur%' only finds titles that start with Spur. The word can be in the middle too. What must be allowed in front of
+                      Spur?"
                 - sql: SELECT autor, titel FROM buch WHERE titel LIKE '%Spur%';
                   message:
-                    de: "Die richtigen Spalten, aber in anderer Reihenfolge. Nenne sie so, wie die Aufgabe sie nennt: erst titel, dann autor."
+                    de:
+                      "Die richtigen Spalten, aber in anderer Reihenfolge. Nenne sie so, wie die Aufgabe sie nennt: erst titel, dann
+                      autor."
                     en: "The right columns, but in another order. Name them as the task does: first titel, then autor."
             - task:
                 de:
@@ -469,23 +498,29 @@ blocks:
                     en: "With OR you get all non-fiction books and all books from 2025. Both at once are asked for: AND."
                 - sql: SELECT autor, titel FROM buch WHERE genre = 'Sachbuch' AND jahr = 2025;
                   message:
-                    de: "Die richtigen Spalten, aber in anderer Reihenfolge. Nenne sie so, wie die Aufgabe sie nennt: erst titel, dann autor."
+                    de:
+                      "Die richtigen Spalten, aber in anderer Reihenfolge. Nenne sie so, wie die Aufgabe sie nennt: erst titel, dann
+                      autor."
                     en: "The right columns, but in another order. Name them as the task does: first titel, then autor."
             - task:
                 de:
                   "Die Klassen 9a, 9b und 9c machen einen Lesewettbewerb. Gib Vorname und Klasse aller Leserinnen und Leser dieser
-                  drei Klassen aus. Sie stehen in der Tabelle leser mit den Datenfeldern leser_id, vorname und klasse; die Klasse
-                  ist ein Text."
+                  drei Klassen aus. Sie stehen in der Tabelle leser mit den Datenfeldern leser_id, vorname und klasse;
+                  die Klasse ist ein Text."
                 en:
                   "Classes 9a, 9b and 9c have a reading contest. Give the first name (vorname) and class (klasse) of all readers in
-                  these three classes. They are in the table leser with the fields leser_id, vorname and klasse; the class is
-                  text."
+                  these three classes. They are in the table leser with the fields leser_id, vorname and klasse; the
+                  class is text."
               solution: SELECT vorname, klasse FROM leser WHERE klasse = '9a' OR klasse = '9b' OR klasse = '9c';
               mistakes:
                 - sql: SELECT vorname, klasse FROM leser WHERE klasse = '9a' AND klasse = '9b' AND klasse = '9c';
                   message:
-                    de: "Deine Abfrage findet niemanden. Prüfe zwei Dinge: Niemand ist in drei Klassen zugleich, für „die eine oder die andere Klasse“ brauchst du OR. Und die Klassen stehen klein geschrieben in der Tabelle: '9a'."
-                    en: "Your query finds nobody. Check two things: nobody is in three classes at once, so for “one class or another” you need OR. And the classes are written in small letters in the table: '9a'."
+                    de:
+                      "Deine Abfrage findet niemanden. Prüfe zwei Dinge: Niemand ist in drei Klassen zugleich, für „die eine oder die
+                      andere Klasse“ brauchst du OR. Und die Klassen stehen klein geschrieben in der Tabelle: '9a'."
+                    en:
+                      "Your query finds nobody. Check two things: nobody is in three classes at once, so for “one class or another” you
+                      need OR. And the classes are written in small letters in the table: '9a'."
                 - sql: SELECT vorname, klasse FROM leser WHERE klasse LIKE '9%';
                   message:
                     de: "LIKE '9%' findet alle 9. Klassen, auch eine 9d. Gesucht sind nur 9a, 9b und 9c."
@@ -510,6 +545,9 @@ blocks:
         explanation:
           de: "Eine Abfrage liest nur. Sie gibt eine Ergebnistabelle zurück, die Tabelle buch bleibt, wie sie war."
           en: "A query only reads. It gives back a result table; the table buch stays as it was."
+        hint:
+          de: "Denk an das Wort Ergebnistabelle: Wohin schreibt SELECT sein Ergebnis?"
+          en: "Think of the word result table: where does SELECT put its result?"
       - type: text
         text:
           de: |

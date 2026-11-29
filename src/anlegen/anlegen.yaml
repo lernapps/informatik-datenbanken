@@ -62,6 +62,9 @@ blocks:
             "Ganze Zahlen ohne Komma, Kommazahlen mit Punkt, Text in einfachen Anführungszeichen, Wahrheitswerte als true oder
             false."
           en: "Integers without a point, decimal numbers with a point, text in single quotes, Booleans as true or false."
+        hint:
+          de: "Achte auf Punkt, Anführungszeichen und auf true: Jeder Wert verrät seinen Typ."
+          en: "Look for a point, quotes and true: each value gives away its type."
   - type: section
     id: erklaerung
     title:
@@ -220,18 +223,28 @@ blocks:
           hidden: bibliothek-verdeckt
           tasks:
             - task:
-                de: "Lege die Tabelle wunsch an: wunsch_id (ganze Zahl, Primärschlüssel), titel (Text), preis (Kommazahl mit 2 Stellen nach dem Punkt). Zeige dann mit DESCRIBE wunsch; ihr Tabellenschema."
-                en: "Create the table wunsch: wunsch_id (integer, primary key), titel (text), preis (decimal number with 2 digits after the point). Then show its table schema with DESCRIBE wunsch;."
+                de:
+                  "Lege die Tabelle wunsch an: wunsch_id (ganze Zahl, Primärschlüssel), titel (Text), preis (Kommazahl mit 2 Stellen
+                  nach dem Punkt). Zeige dann mit DESCRIBE wunsch; ihr Tabellenschema."
+                en:
+                  "Create the table wunsch: wunsch_id (integer, primary key), titel (text), preis (decimal number with 2 digits after
+                  the point). Then show its table schema with DESCRIBE wunsch;."
               solution: "CREATE TABLE wunsch (wunsch_id INTEGER PRIMARY KEY, titel VARCHAR, preis DECIMAL(5,2)); DESCRIBE wunsch;"
               mistakes:
                 - sql: "CREATE TABLE wunsch (wunsch_id INTEGER, titel VARCHAR, preis DECIMAL(5,2)); DESCRIBE wunsch;"
                   message:
-                    de: "In der Spalte key fehlt PRI: Die Tabelle hat keinen Primärschlüssel. Schreibe PRIMARY KEY hinter das Datenfeld, das der Schlüssel ist."
+                    de:
+                      "In der Spalte key fehlt PRI: Die Tabelle hat keinen Primärschlüssel. Schreibe PRIMARY KEY hinter das Datenfeld, das
+                      der Schlüssel ist."
                     en: "PRI is missing in the column key: the table has no primary key. Write PRIMARY KEY after the field that is the key."
                 - sql: "CREATE TABLE wunsch (wunsch_id INTEGER PRIMARY KEY, titel VARCHAR, preis INTEGER); DESCRIBE wunsch;"
                   message:
-                    de: "preis hat den Typ INTEGER: Der speichert nur ganze Zahlen, die Cent gingen verloren. Für eine Kommazahl mit 2 Stellen nach dem Punkt brauchst du DECIMAL(5,2)."
-                    en: "preis has the type INTEGER: it only stores whole numbers, so the cents would be lost. For a decimal number with 2 digits after the point you need DECIMAL(5,2)."
+                    de:
+                      "preis hat den Typ INTEGER: Der speichert nur ganze Zahlen, die Cent gingen verloren. Für eine Kommazahl mit 2
+                      Stellen nach dem Punkt brauchst du DECIMAL(5,2)."
+                    en:
+                      "preis has the type INTEGER: it only stores whole numbers, so the cents would be lost. For a decimal number with 2
+                      digits after the point you need DECIMAL(5,2)."
                 - sql: "CREATE TABLE wunsch (wunsch_id INTEGER PRIMARY KEY, titel VARCHAR, preis DECIMAL); DESCRIBE wunsch;"
                   message:
                     de: "DECIMAL ohne Angabe hat 3 Stellen nach dem Punkt. Für Cent schreibst du DECIMAL(5,2)."
@@ -290,8 +303,8 @@ blocks:
             - seed: 2
               answer:
                 "CREATE TABLE wunsch (wunsch_id INTEGER PRIMARY KEY, titel VARCHAR, preis DECIMAL(5,2)); INSERT INTO wunsch
-                VALUES (1, 'Kalle Komet', 8.95); INSERT INTO wunsch VALUES (2, 'Die Reise unter dem Eis', 14.95); SELECT *
-                FROM wunsch;"
+                VALUES (1, 'Kalle Komet', 8.95); INSERT INTO wunsch VALUES (2, 'Die Reise unter dem Eis', 14.95); SELECT
+                * FROM wunsch;"
           rejected:
             - seed: 1
               answer: "CREATE TABLE wunsch (wunsch_id INTEGER, titel VARCHAR, preis DECIMAL(5,2)); DESCRIBE wunsch;"

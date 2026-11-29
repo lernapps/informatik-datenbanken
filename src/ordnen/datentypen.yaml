@@ -104,3 +104,6 @@ blocks:
         explanation:
           de: "Jahre sind ganze Zahlen, Preise Kommazahlen, Namen Text. „Ausgeliehen“ ist nur wahr oder falsch."
           en: "Years are integers, prices decimal numbers, names text. “On loan” is only true or false."
+        hint:
+          de: Kann man damit rechnen? Hat es ein Komma? Ist es nur ja oder nein? Sonst ist es Text.
+          en: Can you calculate with it? Does it have a point? Is it only yes or no? Otherwise it is text.

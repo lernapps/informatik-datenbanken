@@ -129,9 +129,11 @@ blocks:
           en: table schema
         explanation:
           de:
-            Der Bauplan einer Tabelle, ohne die Werte. Er nennt den Namen der Tabelle und ihre Datenfelder mit Datentyp.
-            Später kommt der Schlüssel dazu.
-          en: The plan of a table, without the values. It names the table and its fields with their data types. Later the key is added.
+            Der Bauplan einer Tabelle, ohne die Werte. Er nennt den Namen der Tabelle und ihre Datenfelder mit Datentyp. Später
+            kommt der Schlüssel dazu.
+          en:
+            The plan of a table, without the values. It names the table and its fields with their data types. Later the key is
+            added.
       - type: vue-component
         component: DatenModell
         props:
@@ -263,6 +265,11 @@ blocks:
         explanation:
           de: "Die Postleitzahl ist Text, weil sie mit 0 anfangen kann und man nicht mit ihr rechnet."
           en: "The postcode is text because it can start with 0 and you never calculate with it."
+        hint:
+          de:
+            INTEGER ganze Zahl, DECIMAL Kommazahl, VARCHAR Text, BOOLEAN Wahrheitswert. Mit einer Postleitzahl rechnet man
+            nicht.
+          en: INTEGER integer, DECIMAL decimal number, VARCHAR text, BOOLEAN Boolean. You never calculate with a postcode.
       - type: true-false
         id: datensatz-spalte
         text:
@@ -272,6 +279,9 @@ blocks:
         explanation:
           de: "Ein Datensatz ist eine Zeile: alle Werte zu einem Buch. Die Spalte titel ist ein Datenfeld."
           en: "A record is a row: all values about one book. The column titel is a field."
+        hint:
+          de: Ein Datensatz gehört zu einem Buch. Steht ein Buch in einer Zeile oder in einer Spalte?
+          en: A record belongs to one book. Is one book in a row or in a column?
       - type: single-choice
         id: preis-schreiben
         text:

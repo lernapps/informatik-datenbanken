@@ -38,7 +38,9 @@ blocks:
       - type: single-choice
         id: welche-paula
         text:
-          de: "Paula aus der 8b hat ein Buch ausgeliehen. Was muss auf dem Zettel stehen, damit die Bibliothek in dieser Tabelle genau eine Paula findet?"
+          de:
+            "Paula aus der 8b hat ein Buch ausgeliehen. Was muss auf dem Zettel stehen, damit die Bibliothek in dieser Tabelle
+            genau eine Paula findet?"
           en: "Paula from 8b borrowed a book. What must the note say so that the library finds exactly one Paula in this table?"
         material:
           - type: table
@@ -89,7 +91,9 @@ blocks:
           de: Primärschlüssel
           en: primary key
         explanation:
-          de: "Ein Datenfeld, dessen Wert jeden Datensatz einer Tabelle eindeutig macht. Kein Wert kommt zweimal vor, keiner bleibt leer."
+          de:
+            "Ein Datenfeld, dessen Wert jeden Datensatz einer Tabelle eindeutig macht. Kein Wert kommt zweimal vor, keiner
+            bleibt leer."
           en: "A field whose value identifies each record of a table uniquely. No value appears twice, none is left empty."
       - type: text
         text:
@@ -163,8 +167,11 @@ blocks:
       - type: multiple-choice
         id: schluessel-buch
         text:
-          de: "Die Bibliothek will von beliebten Büchern mehrere Exemplare kaufen. Welche Datenfelder eignen sich als Primärschlüssel für die Tabelle buch? Wähle alle passenden."
-          en: "The library wants to buy several copies of popular books. Which fields are suitable as the primary key of the table buch? Choose all that fit."
+          de: "Die Bibliothek will von beliebten Büchern mehrere Exemplare kaufen. Welche Datenfelder eignen sich als
+            Primärschlüssel für die Tabelle buch? Wähle alle passenden."
+          en:
+            "The library wants to buy several copies of popular books. Which fields are suitable as the primary key of the table
+            buch? Choose all that fit."
         options:
           - text:
               { de: "buch_id, eine Nummer, die jedes Exemplar bekommt", en: "buch_id, a number that each copy gets" }
@@ -192,7 +199,9 @@ blocks:
               de: "Eine Zahl ist nicht automatisch ein Schlüssel. Viele Bücher haben gleich viele Seiten."
               en: "A number is not a key just because it is a number. Many books have the same number of pages."
         explanation:
-          de: "Ein Primärschlüssel muss für jedes Exemplar anders sein. Das schaffen nur Nummern, die die Bibliothek selbst vergibt."
+          de:
+            "Ein Primärschlüssel muss für jedes Exemplar anders sein. Das schaffen nur Nummern, die die Bibliothek selbst
+            vergibt."
           en: "A primary key must be different for each copy. Only numbers that the library gives out itself manage that."
   - type: section
     id: uebung
@@ -209,11 +218,17 @@ blocks:
         explanation:
           de: "Der Primärschlüssel muss in jedem Datensatz anders sein, egal was in den anderen Datenfeldern steht."
           en: "The primary key must be different in every record, whatever is in the other fields."
+        hint:
+          de: Wozu dient ein Primärschlüssel? Was wäre, wenn zwei Datensätze denselben hätten?
+          en: What is a primary key for? What if two records had the same one?
       - type: number
         id: schluessel-werte
         text:
-          de: "Die Tabelle leser hat 600 Datensätze. leser_id ist der Primärschlüssel. Wie viele verschiedene Werte stehen in der Spalte leser_id?"
-          en: "The table leser has 600 records. leser_id is the primary key. How many different values are in the column leser_id?"
+          de:
+            "Die Tabelle leser hat 600 Datensätze. leser_id ist der Primärschlüssel. Wie viele verschiedene Werte stehen in der
+            Spalte leser_id?"
+          en: "The table leser has 600 records. leser_id is the primary key. How many different values are in the column
+            leser_id?"
         answer: 600
         tolerance: 0
         mistakes:
@@ -246,6 +261,9 @@ blocks:
         explanation:
           de: "Ein Primärschlüssel ist eindeutig, nie leer und bleibt gleich. Jedes dieser Felder verletzt eine dieser Regeln."
           en: "A primary key is unique, never empty and stays the same. Each of these fields breaks one of these rules."
+        hint:
+          de: Ein Primärschlüssel ist eindeutig, nie leer und bleibt gleich. Welche Regel verletzt jedes Feld?
+          en: A primary key is unique, never empty and stays the same. Which rule does each field break?
       - type: text
         text:
           de: |

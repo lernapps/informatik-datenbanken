@@ -219,8 +219,12 @@ blocks:
           de:
             "Buch ist der Objekttyp, „Torjäger“ ein einzelnes Buch. seiten ist eine Eigenschaft jedes Buchs, 180 ihr Wert bei
             „Torjäger“."
-          en: "Book is the entity, “Torjäger” one single book. seiten is a property of every book, 180 its value for
-            “Torjäger”."
+          en: "Book is the entity, “Torjäger” one single book. seiten is a property of every book, 180 its value for “Torjäger”."
+        hint:
+          de:
+            Ein Objekt ist ein einzelnes Ding, ein Objekttyp die Art, ein Attribut eine Eigenschaft, ein Attributwert ihr
+            Inhalt.
+          en: An object is one single thing, an entity the kind, an attribute a property, a value its content.
       - type: matching
         id: wert-und-attribut
         text:
@@ -254,6 +258,9 @@ blocks:
         explanation:
           de: "Jeder Wert gehört zu genau einem Attribut. 9b ist ein Wert von klasse beim Objekttyp Leser."
           en: "Each value belongs to exactly one attribute. 9b is a value of klasse in the entity Reader."
+        hint:
+          de: "Frag bei jedem Wert: Ist das ein Titel, eine Art von Buch, ein Jahr oder eine Klasse?"
+          en: "For each value ask: is it a title, a kind of book, a year or a class?"
       - type: multiple-choice
         id: attribute-von-buch
         text:

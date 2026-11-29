@@ -50,8 +50,15 @@ blocks:
           - left: { de: SELECT, en: SELECT }
             right: { de: liest nur, en: only reads }
         explanation:
-          de: "INSERT, UPDATE und DELETE ändern die Tabelle. SELECT liest nur und gibt eine Ergebnistabelle zurück, eine neue Tabelle mit dem Ergebnis."
-          en: "INSERT, UPDATE and DELETE change the table. SELECT only reads and gives back a result table, a new table with the result."
+          de:
+            "INSERT, UPDATE und DELETE ändern die Tabelle. SELECT liest nur und gibt eine Ergebnistabelle zurück, eine neue
+            Tabelle mit dem Ergebnis."
+          en:
+            "INSERT, UPDATE and DELETE change the table. SELECT only reads and gives back a result table, a new table with the
+            result."
+        hint:
+          de: Nur eine der vier Anweisungen lässt die Tabelle, wie sie ist.
+          en: Only one of the four statements leaves the table as it is.
   - type: section
     id: erklaerung
     title:
@@ -92,10 +99,16 @@ blocks:
         component: SqlFeld
         props:
           database: bibliothek
-          query: "DELETE FROM buch;\nSELECT COUNT(*) FROM buch;"
+          query: "DELETE FROM buch;
+
+            SELECT COUNT(*) FROM buch;"
           hint:
-            de: "Führe die Anweisungen aus: DELETE ohne WHERE löscht alle 12 Bücher. Lösche dann die erste Zeile und führe nur SELECT COUNT(*) FROM buch; aus."
-            en: "Run the statements: DELETE without WHERE deletes all 12 books. Then delete the first line and run only SELECT COUNT(*) FROM buch;."
+            de:
+              "Führe die Anweisungen aus: DELETE ohne WHERE löscht alle 12 Bücher. Lösche dann die erste Zeile und führe nur
+              SELECT COUNT(*) FROM buch; aus."
+            en:
+              "Run the statements: DELETE without WHERE deletes all 12 books. Then delete the first line and run only SELECT
+              COUNT(*) FROM buch;."
         nojs:
           de: |
             Ein Feld mit DELETE FROM buch; und SELECT COUNT(*) FROM buch;. Die Ergebnistabelle zeigt 0: Ohne WHERE sind
@@ -112,7 +125,9 @@ blocks:
       - type: single-choice
         id: update-ohne-where
         text:
-          de: "In der kleinen Bibliothek hat die Tabelle leser 8 Datensätze. Was macht UPDATE leser SET klasse = '9c'; ohne WHERE?"
+          de:
+            "In der kleinen Bibliothek hat die Tabelle leser 8 Datensätze. Was macht UPDATE leser SET klasse = '9c'; ohne
+            WHERE?"
           en: "In the small library, the table leser has 8 records. What does UPDATE leser SET klasse = '9c'; do without WHERE?"
         options:
           - text:
@@ -156,6 +171,9 @@ blocks:
         explanation:
           de: "DELETE löscht immer den ganzen Datensatz, also die ganze Zeile mit allen Datenfeldern."
           en: "DELETE always deletes the whole record, that is the whole row with all its fields."
+        hint:
+          de: "Ein Datensatz ist eine ganze Zeile. Was löscht DELETE: eine Zeile oder einen Wert?"
+          en: "A record is a whole row. What does DELETE delete: a row or a value?"
   - type: section
     id: uebung
     title:
@@ -177,7 +195,9 @@ blocks:
           hidden: bibliothek-verdeckt
           tasks:
             - task:
-                de: "Angenommen, Lea (leser_id 7) wechselt in die 9c. Ändere ihre Klasse. Zeige danach vorname und klasse aller Leserinnen und Leser."
+                de:
+                  "Angenommen, Lea (leser_id 7) wechselt in die 9c. Ändere ihre Klasse. Zeige danach vorname und klasse aller
+                  Leserinnen und Leser."
                 en: "Suppose Lea (leser_id 7) moves to 9c. Change her class (klasse). Then show vorname and klasse of all readers."
               solution: "UPDATE leser SET klasse = '9c' WHERE leser_id = 7; SELECT vorname, klasse FROM leser;"
               mistakes:
@@ -190,14 +210,24 @@ blocks:
                     de: "Die Abfrage zeigt die Tabelle, aber Lea ist noch in der 9b. Ändere zuerst ihre Klasse mit UPDATE."
                     en: "The query shows the table, but Lea is still in 9b. First change her class with UPDATE."
             - task:
-                de: "Die Bibliothek nennt das genre Science-Fiction ab jetzt SciFi. Ändere das bei allen Büchern. Zeige danach Titel und genre aller Bücher mit dem genre SciFi."
-                en: "From now on the library calls the genre Science-Fiction SciFi. Change it for all books. Then show the title and genre of all books with the genre SciFi."
-              solution: "UPDATE buch SET genre = 'SciFi' WHERE genre = 'Science-Fiction'; SELECT titel, genre FROM buch WHERE genre = 'SciFi';"
+                de:
+                  "Die Bibliothek nennt das genre Science-Fiction ab jetzt SciFi. Ändere das bei allen Büchern. Zeige danach Titel und
+                  genre aller Bücher mit dem genre SciFi."
+                en:
+                  "From now on the library calls the genre Science-Fiction SciFi. Change it for all books. Then show the title and
+                  genre of all books with the genre SciFi."
+              solution:
+                "UPDATE buch SET genre = 'SciFi' WHERE genre = 'Science-Fiction'; SELECT titel, genre FROM buch WHERE genre =
+                'SciFi';"
               mistakes:
                 - sql: "UPDATE buch SET genre = 'SciFi'; SELECT titel, genre FROM buch WHERE genre = 'SciFi';"
                   message:
-                    de: "Jetzt ist jedes Buch SciFi: Ohne WHERE ändert UPDATE alle Datensätze. Ändere nur die mit dem genre Science-Fiction."
-                    en: "Now every book is SciFi: without WHERE, UPDATE changes all records. Change only those with the genre Science-Fiction."
+                    de:
+                      "Jetzt ist jedes Buch SciFi: Ohne WHERE ändert UPDATE alle Datensätze. Ändere nur die mit dem genre
+                      Science-Fiction."
+                    en:
+                      "Now every book is SciFi: without WHERE, UPDATE changes all records. Change only those with the genre
+                      Science-Fiction."
             - task:
                 de: "Alle Comics werden aussortiert. Lösche alle Bücher mit dem genre Comic. Zeige danach, wie viele Bücher übrig sind."
                 en: "All comics (Comic) are taken out. Delete all books with the genre Comic. Then show how many books are left."
