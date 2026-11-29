@@ -1,3 +1,4 @@
+// TODO(app-templates sql): entfernen, sobald islands.ts jeder Insel einen eigenen idPrefix gibt.
 // Ein eigener Präfix für die ids (useId) einer SqlQuery. Jede Komponente einer Seite ist eine Vue-App für sich und
 // zählt ihre ids von vorn; ohne eigenen Präfix hätten zwei Abfragefelder einer Seite dieselbe id, und das Label des
 // zweiten zeigte auf das erste (Fund an app-templates: islands.ts setzt idPrefix nur in der Selbsteinschätzung).
