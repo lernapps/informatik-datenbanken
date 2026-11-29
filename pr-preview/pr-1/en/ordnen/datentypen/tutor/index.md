@@ -71,4 +71,5 @@ point: 12.95. A Boolean is only true or false.
 - Answer format: match each item on the left with one on the right
 - Solution: Year it came out, e.g. 2019 – integer; Price, e.g. 8.50 – decimal number; Name of the author – text; is on loan right now – Boolean
 - Explanation: Years are integers, prices decimal numbers, names text. “On loan” is only true or false.
+- The app's hint: Can you calculate with it? Does it have a point? Is it only yes or no? Otherwise it is text.
 - Link: [../?via=tutor#typ-zuordnen](../?via=tutor#typ-zuordnen)

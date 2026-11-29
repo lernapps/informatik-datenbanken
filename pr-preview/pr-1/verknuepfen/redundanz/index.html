@@ -137,7 +137,7 @@ Lea die Klasse, ändert man genau eine Zeile in leser. Wie die Nummern Tabellen 
 </section>
 <section class="explainer-section">
 <h2 id="uebung">Übung</h2>
-<div class="explainer-block" data-block="uebung/1" data-block-id="861ed822" data-block-type="matching" data-block-order="11">
+<div class="explainer-block" data-block="uebung/1" data-block-id="619fe2ed" data-block-type="matching" data-block-order="11">
 <div class="explainer-exercise explainer-question" id="begriffe-redundanz">
 <p class="explainer-exercise-label">Aufgabe</p>
 <div class="question" id="frage-begriffe-redundanz" data-id="begriffe-redundanz" data-type="matching">
@@ -163,7 +163,7 @@ Lea die Klasse, ändert man genau eine Zeile in leser. Wie die Nummern Tabellen 
 <p><strong>Richtige Antwort:</strong> Redundanz – eine Angabe mehrfach; Inkonsistenz – Angaben widersprechen sich; Sicherungskopie – Kopie an anderem Ort</p>
 <p class="question-explanation">Redundanz macht Inkonsistenz möglich. Eine Sicherungskopie ist etwas anderes: Sie liegt außerhalb der Datenbank.</p>
 </details>
-<script type="application/json" class="explainer-exercise-data">{"kind":"question","lang":"de","question":{"id":"begriffe-redundanz","text":"Ordne jedem Begriff zu, was er bedeutet.","explanation":"Redundanz macht Inkonsistenz möglich. Eine Sicherungskopie ist etwas anderes: Sie liegt außerhalb der Datenbank.","links":[],"type":"matching","pairs":[{"left":"Redundanz","right":"eine Angabe mehrfach"},{"left":"Inkonsistenz","right":"Angaben widersprechen sich"},{"left":"Sicherungskopie","right":"Kopie an anderem Ort"}]},"rendered":{}}</script>
+<script type="application/json" class="explainer-exercise-data">{"kind":"question","lang":"de","question":{"id":"begriffe-redundanz","text":"Ordne jedem Begriff zu, was er bedeutet.","explanation":"Redundanz macht Inkonsistenz möglich. Eine Sicherungskopie ist etwas anderes: Sie liegt außerhalb der Datenbank.","links":[],"hint":"Redundanz: dieselbe Angabe mehrfach in einer Datenbank. Inkonsistenz: Angaben widersprechen sich. Eine Sicherungskopie liegt woanders.","type":"matching","pairs":[{"left":"Redundanz","right":"eine Angabe mehrfach"},{"left":"Inkonsistenz","right":"Angaben widersprechen sich"},{"left":"Sicherungskopie","right":"Kopie an anderem Ort"}]},"rendered":{}}</script>
 </div>
 </div>
 <div class="explainer-block" data-block="uebung/2" data-block-id="7d37a3e2" data-block-type="text" data-block-order="12">
@@ -182,7 +182,7 @@ deine Abfrage auch auf einer anderen Liste, die du nicht siehst.</p></div>
 <script type="application/json" class="explainer-component-props">{"database":"bibliothek","hidden":"bibliothek-verdeckt","tasks":[{"task":"Gib nr und klasse aller Zeilen der Tabelle ausleihliste aus, in denen der Vorname Lea steht.","solution":"SELECT nr, klasse FROM ausleihliste WHERE vorname = 'Lea';","mistakes":[{"sql":"SELECT nr, klasse FROM ausleihliste WHERE klasse = '9b';","message":"Das sind alle Zeilen der 9b. Gesucht sind die Zeilen von Lea: Die Bedingung gehört an vorname."},{"sql":"SELECT * FROM ausleihliste WHERE vorname = 'Lea';","message":"Die Zeilen stimmen, aber du zeigst alle Spalten. Gesucht sind nur zwei Datenfelder."},{"sql":"SELECT klasse, nr FROM ausleihliste WHERE vorname = 'Lea';","message":"Die richtigen Spalten, aber in anderer Reihenfolge. Nenne sie so, wie die Aufgabe sie nennt: erst nr, dann klasse."}]},{"task":"In wie vielen Zeilen ist der Autor Jonas Imhoff gespeichert? Gib nr und titel dieser Zeilen der Tabelle ausleihliste aus.","solution":"SELECT nr, titel FROM ausleihliste WHERE autor = 'Jonas Imhoff';","mistakes":[{"sql":"SELECT nr, titel FROM ausleihliste WHERE autor = 'Imhoff';","message":"Deine Abfrage findet keine Zeile. Mit = muss der ganze Text stimmen: Vorname und Nachname."},{"sql":"SELECT nr, autor FROM ausleihliste WHERE autor = 'Jonas Imhoff';","message":"Die Zeilen stimmen. Gesucht ist aber der Titel, nicht noch einmal der Autor."}]},{"task":"In der neuen Tabelle leser steht jede Person nur einmal. Gib vorname und klasse von Lea aus der Tabelle leser aus.","solution":"SELECT vorname, klasse FROM leser WHERE vorname = 'Lea';","mistakes":[{"sql":"SELECT vorname, klasse FROM ausleihliste WHERE vorname = 'Lea';","message":"Das ist die alte Liste, in der Lea mehrfach steht. Frage die Tabelle leser."},{"sql":"SELECT * FROM leser WHERE vorname = 'Lea';","message":"Die Zeile stimmt, aber du zeigst alle Spalten. Gesucht sind vorname und klasse."}]}]}</script>
 </div>
 </div>
-<div class="explainer-block" data-block="uebung/4" data-block-id="aa186121" data-block-type="true-false" data-block-order="14">
+<div class="explainer-block" data-block="uebung/4" data-block-id="90eca002" data-block-type="true-false" data-block-order="14">
 <div class="explainer-exercise explainer-question" id="aufteilen-verliert">
 <p class="explainer-exercise-label">Aufgabe</p>
 <div class="question" id="frage-aufteilen-verliert" data-id="aufteilen-verliert" data-type="true-false">
@@ -204,7 +204,7 @@ deine Abfrage auch auf einer anderen Liste, die du nicht siehst.</p></div>
 <p><strong>Richtige Antwort:</strong> Die Aussage stimmt nicht.</p>
 <p class="question-explanation">Jede Angabe steht danach genau einmal da. Über die Nummern leser_id und buch_id gehört alles wieder zusammen.</p>
 </details>
-<script type="application/json" class="explainer-exercise-data">{"kind":"question","lang":"de","question":{"id":"aufteilen-verliert","text":"Wenn man die Ausleihliste auf die Tabellen leser, buch und ausleihe aufteilt, gehen Angaben verloren.","explanation":"Jede Angabe steht danach genau einmal da. Über die Nummern leser_id und buch_id gehört alles wieder zusammen.","links":[],"type":"true-false","answer":false},"rendered":{}}</script>
+<script type="application/json" class="explainer-exercise-data">{"kind":"question","lang":"de","question":{"id":"aufteilen-verliert","text":"Wenn man die Ausleihliste auf die Tabellen leser, buch und ausleihe aufteilt, gehen Angaben verloren.","explanation":"Jede Angabe steht danach genau einmal da. Über die Nummern leser_id und buch_id gehört alles wieder zusammen.","links":[],"hint":"Folge Leas Nummer von ausleihe zu leser: Findest du ihre Klasse wieder?","type":"true-false","answer":false},"rendered":{}}</script>
 </div>
 </div>
 <div class="explainer-block" data-block="uebung/5" data-block-id="2c0ca346" data-block-type="single-choice" data-block-order="15">
@@ -287,7 +287,7 @@ klären wir als Nächstes.</p></div>
 <span class="explainer-feedback-local">Nur in diesem Browser gespeichert</span>
 <button type="button" class="explainer-feedback-off">Beenden</button>
 </div>
-<script type="application/json" class="explainer-feedback-data">{"storage":"informatik-datenbanken","app":"Daten speichern und finden: Datenbanken","root":"../../","repository":"lernapps/informatik-datenbanken","revision":"77a4850","page":{"title":"Doppelt gespeichert, schnell widersprüchlich","order":10}}</script>
+<script type="application/json" class="explainer-feedback-data">{"storage":"informatik-datenbanken","app":"Daten speichern und finden: Datenbanken","root":"../../","repository":"lernapps/informatik-datenbanken","revision":"83b6b8b","page":{"title":"Doppelt gespeichert, schnell widersprüchlich","order":10}}</script>
 </aside>
 </template>
 <footer class="page-footer"><p>Eine Erklär-App auf lernapps.net · <a href="https://lernapps.net/imprint/">Impressum</a> · <a href="https://lernapps.net/privacy/">Datenschutz</a></p></footer>

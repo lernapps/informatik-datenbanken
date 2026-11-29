@@ -120,6 +120,7 @@ Exemplar eine eigene buch_id.
 - Antwortformat: „Stimmt“ oder „Stimmt nicht“ wählen
 - Lösung: Die Aussage stimmt nicht.
 - Erklärung: Der Primärschlüssel muss in jedem Datensatz anders sein, egal was in den anderen Datenfeldern steht.
+- Tipp der App: Wozu dient ein Primärschlüssel? Was wäre, wenn zwei Datensätze denselben hätten?
 - Link: [../?via=tutor#schluessel-doppelt](../?via=tutor#schluessel-doppelt)
 
 ### Aufgabe schluessel-werte
@@ -140,4 +141,5 @@ Exemplar eine eigene buch_id.
 - Antwortformat: jedem Eintrag links den passenden rechts zuordnen
 - Lösung: nachname – kommt doppelt vor; klasse – ändert sich jedes Jahr; handynummer – kann fehlen
 - Erklärung: Ein Primärschlüssel ist eindeutig, nie leer und bleibt gleich. Jedes dieser Felder verletzt eine dieser Regeln.
+- Tipp der App: Ein Primärschlüssel ist eindeutig, nie leer und bleibt gleich. Welche Regel verletzt jedes Feld?
 - Link: [../?via=tutor#schluessel-eignung](../?via=tutor#schluessel-eignung)

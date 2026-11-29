@@ -123,6 +123,7 @@ each book?
 - Answer format: match each item on the left with one on the right
 - Solution: School office – students and classes; Timetable app – stops and times; Online shop – items and prices; Library – books and loans
 - Explanation: Everywhere there is very much information of the same kind that many people want to find quickly.
+- The app's hint: For each place ask: what is stored and searched thousands of times there?
 - Link: [../?via=tutor#datenbanken-alltag](../?via=tutor#datenbanken-alltag)
 
 ### Exercise wozu-datenbank
@@ -156,4 +157,5 @@ each book?
 - Answer format: choose “true” or “false”
 - Solution: The statement is false.
 - Explanation: Schools, clubs, libraries and the apps on your phone store their data in databases too.
+- The app's hint: Think of your school, your library and the apps on your phone.
 - Link: [../?via=tutor#nur-firmen](../?via=tutor#nur-firmen)

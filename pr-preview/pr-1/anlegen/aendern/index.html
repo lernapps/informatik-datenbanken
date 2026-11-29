@@ -60,7 +60,7 @@
 <div class="block-text"><p>Du kannst schon Tabellen anlegen, <strong>Datensätze</strong> eintragen und mit Abfragen suchen. Auf dieser Seite änderst
 und löschst du Datensätze. Dafür brauchst du WHERE wie bei Abfragen.</p></div>
 </div>
-<div class="explainer-block" data-block="einstieg/3" data-block-id="894c5a56" data-block-type="matching" data-block-order="3">
+<div class="explainer-block" data-block="einstieg/3" data-block-id="cdad91e9" data-block-type="matching" data-block-order="3">
 <div class="explainer-exercise explainer-question" id="anweisungen">
 <p class="explainer-exercise-label">Aufgabe</p>
 <div class="question" id="frage-anweisungen" data-id="anweisungen" data-type="matching">
@@ -87,7 +87,7 @@ und löschst du Datensätze. Dafür brauchst du WHERE wie bei Abfragen.</p></div
 <p><strong>Richtige Antwort:</strong> INSERT – trägt neue ein; UPDATE – ändert Werte; DELETE – löscht sie; SELECT – liest nur</p>
 <p class="question-explanation">INSERT, UPDATE und DELETE ändern die Tabelle. SELECT liest nur und gibt eine Ergebnistabelle zurück, eine neue Tabelle mit dem Ergebnis.</p>
 </details>
-<script type="application/json" class="explainer-exercise-data">{"kind":"question","lang":"de","question":{"id":"anweisungen","text":"Was macht jede Anweisung mit den Datensätzen einer Tabelle?","explanation":"INSERT, UPDATE und DELETE ändern die Tabelle. SELECT liest nur und gibt eine Ergebnistabelle zurück, eine neue Tabelle mit dem Ergebnis.","links":[],"type":"matching","pairs":[{"left":"INSERT","right":"trägt neue ein"},{"left":"UPDATE","right":"ändert Werte"},{"left":"DELETE","right":"löscht sie"},{"left":"SELECT","right":"liest nur"}]},"rendered":{}}</script>
+<script type="application/json" class="explainer-exercise-data">{"kind":"question","lang":"de","question":{"id":"anweisungen","text":"Was macht jede Anweisung mit den Datensätzen einer Tabelle?","explanation":"INSERT, UPDATE und DELETE ändern die Tabelle. SELECT liest nur und gibt eine Ergebnistabelle zurück, eine neue Tabelle mit dem Ergebnis.","links":[],"hint":"Nur eine der vier Anweisungen lässt die Tabelle, wie sie ist.","type":"matching","pairs":[{"left":"INSERT","right":"trägt neue ein"},{"left":"UPDATE","right":"ändert Werte"},{"left":"DELETE","right":"löscht sie"},{"left":"SELECT","right":"liest nur"}]},"rendered":{}}</script>
 </div>
 </div>
 </section>
@@ -161,7 +161,7 @@ alle 12 Bücher gelöscht. Bei der nächsten Ausführung sind sie wieder da.</p>
 <script type="application/json" class="explainer-exercise-data">{"kind":"question","lang":"de","question":{"id":"update-ohne-where","text":"In der kleinen Bibliothek hat die Tabelle leser 8 Datensätze. Was macht UPDATE leser SET klasse = '9c'; ohne WHERE?","explanation":"UPDATE ohne WHERE ändert jeden Datensatz. Darum steht bei UPDATE und DELETE fast immer ein WHERE.","links":[],"type":"single-choice","options":[{"text":"Alle 8 Leserinnen und Leser sind danach in der 9c.","correct":true,"info":"Ohne WHERE gilt SET für jeden Datensatz der Tabelle."},{"text":"Nur Lea ist danach in der 9c.","correct":false,"info":"Die Datenbank weiß nicht, dass Lea gemeint ist. Das muss im WHERE stehen."},{"text":"Die Datenbank meldet einen Fehler, weil WHERE fehlt.","correct":false,"info":"WHERE ist bei UPDATE erlaubt, aber nicht nötig. Ohne WHERE meldet die Datenbank keinen Fehler."},{"text":"Die Datenbank legt einen neuen Datensatz mit der Klasse 9c an.","correct":false,"info":"Neue Datensätze trägt INSERT ein. UPDATE ändert nur vorhandene."}]},"rendered":{}}</script>
 </div>
 </div>
-<div class="explainer-block" data-block="beispiel/2" data-block-id="8ebec6c2" data-block-type="true-false" data-block-order="8">
+<div class="explainer-block" data-block="beispiel/2" data-block-id="273370c7" data-block-type="true-false" data-block-order="8">
 <div class="explainer-exercise explainer-question" id="delete-ganzer-datensatz">
 <p class="explainer-exercise-label">Aufgabe</p>
 <div class="question" id="frage-delete-ganzer-datensatz" data-id="delete-ganzer-datensatz" data-type="true-false">
@@ -183,7 +183,7 @@ alle 12 Bücher gelöscht. Bei der nächsten Ausführung sind sie wieder da.</p>
 <p><strong>Richtige Antwort:</strong> Die Aussage stimmt nicht.</p>
 <p class="question-explanation">DELETE löscht immer den ganzen Datensatz, also die ganze Zeile mit allen Datenfeldern.</p>
 </details>
-<script type="application/json" class="explainer-exercise-data">{"kind":"question","lang":"de","question":{"id":"delete-ganzer-datensatz","text":"DELETE FROM buch WHERE buch_id = 3; löscht nur den Wert im Datenfeld buch_id. Titel und Autor bleiben stehen.","explanation":"DELETE löscht immer den ganzen Datensatz, also die ganze Zeile mit allen Datenfeldern.","links":[],"type":"true-false","answer":false},"rendered":{}}</script>
+<script type="application/json" class="explainer-exercise-data">{"kind":"question","lang":"de","question":{"id":"delete-ganzer-datensatz","text":"DELETE FROM buch WHERE buch_id = 3; löscht nur den Wert im Datenfeld buch_id. Titel und Autor bleiben stehen.","explanation":"DELETE löscht immer den ganzen Datensatz, also die ganze Zeile mit allen Datenfeldern.","links":[],"hint":"Ein Datensatz ist eine ganze Zeile. Was löscht DELETE: eine Zeile oder einen Wert?","type":"true-false","answer":false},"rendered":{}}</script>
 </div>
 </div>
 </section>
@@ -252,7 +252,7 @@ denn jetzt?</p>
 <span class="explainer-feedback-local">Nur in diesem Browser gespeichert</span>
 <button type="button" class="explainer-feedback-off">Beenden</button>
 </div>
-<script type="application/json" class="explainer-feedback-data">{"storage":"informatik-datenbanken","app":"Daten speichern und finden: Datenbanken","root":"../../","repository":"lernapps/informatik-datenbanken","revision":"77a4850","page":{"title":"Datensätze ändern und löschen","order":9}}</script>
+<script type="application/json" class="explainer-feedback-data">{"storage":"informatik-datenbanken","app":"Daten speichern und finden: Datenbanken","root":"../../","repository":"lernapps/informatik-datenbanken","revision":"83b6b8b","page":{"title":"Datensätze ändern und löschen","order":9}}</script>
 </aside>
 </template>
 <footer class="page-footer"><p>Eine Erklär-App auf lernapps.net · <a href="https://lernapps.net/imprint/">Impressum</a> · <a href="https://lernapps.net/privacy/">Datenschutz</a></p></footer>

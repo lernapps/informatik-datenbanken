@@ -113,6 +113,7 @@ each object. So “Krimi” is not an attribute but a value of the attribute gen
 - Answer format: match each item on the left with one on the right
 - Solution: Book – entity; the book “Torjäger” on the shelf – object; seiten (pages) – attribute; 180 – value
 - Explanation: Book is the entity, “Torjäger” one single book. seiten is a property of every book, 180 its value for “Torjäger”.
+- The app's hint: An object is one single thing, an entity the kind, an attribute a property, a value its content.
 - Link: [../?via=tutor#begriffe-zuordnen](../?via=tutor#begriffe-zuordnen)
 
 ### Exercise wert-und-attribut
@@ -121,6 +122,7 @@ each object. So “Krimi” is not an attribute but a value of the attribute gen
 - Answer format: match each item on the left with one on the right
 - Solution: “Die Insel aus Glas” – titel (title); Abenteuer (adventure) – genre; 2010 – jahr (year); 9b – klasse (class)
 - Explanation: Each value belongs to exactly one attribute. 9b is a value of klasse in the entity Reader.
+- The app's hint: For each value ask: is it a title, a kind of book, a year or a class?
 - Link: [../?via=tutor#wert-und-attribut](../?via=tutor#wert-und-attribut)
 
 ### Exercise attribute-von-buch

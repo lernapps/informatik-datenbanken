@@ -112,6 +112,7 @@ einen Wert. „Krimi“ ist darum kein Attribut, sondern ein Wert des Attributs 
 - Antwortformat: jedem Eintrag links den passenden rechts zuordnen
 - Lösung: Buch – Objekttyp; das Buch „Torjäger“ im Regal – Objekt; seiten – Attribut; 180 – Attributwert
 - Erklärung: Buch ist der Objekttyp, „Torjäger“ ein einzelnes Buch. seiten ist eine Eigenschaft jedes Buchs, 180 ihr Wert bei „Torjäger“.
+- Tipp der App: Ein Objekt ist ein einzelnes Ding, ein Objekttyp die Art, ein Attribut eine Eigenschaft, ein Attributwert ihr Inhalt.
 - Link: [../?via=tutor#begriffe-zuordnen](../?via=tutor#begriffe-zuordnen)
 
 ### Aufgabe wert-und-attribut
@@ -120,6 +121,7 @@ einen Wert. „Krimi“ ist darum kein Attribut, sondern ein Wert des Attributs 
 - Antwortformat: jedem Eintrag links den passenden rechts zuordnen
 - Lösung: „Die Insel aus Glas“ – titel; Abenteuer – genre; 2010 – jahr; 9b – klasse
 - Erklärung: Jeder Wert gehört zu genau einem Attribut. 9b ist ein Wert von klasse beim Objekttyp Leser.
+- Tipp der App: Frag bei jedem Wert: Ist das ein Titel, eine Art von Buch, ein Jahr oder eine Klasse?
 - Link: [../?via=tutor#wert-und-attribut](../?via=tutor#wert-und-attribut)
 
 ### Aufgabe attribute-von-buch

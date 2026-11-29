@@ -72,4 +72,5 @@ Informatik mit Punkt: 12.95. Ein Wahrheitswert ist nur wahr oder falsch.
 - Antwortformat: jedem Eintrag links den passenden rechts zuordnen
 - Lösung: Erscheinungsjahr, z. B. 2019 – ganze Zahl; Preis, z. B. 8.50 – Kommazahl; Name der Autorin – Text; ist gerade ausgeliehen – Wahrheitswert
 - Erklärung: Jahre sind ganze Zahlen, Preise Kommazahlen, Namen Text. „Ausgeliehen“ ist nur wahr oder falsch.
+- Tipp der App: Kann man damit rechnen? Hat es ein Komma? Ist es nur ja oder nein? Sonst ist es Text.
 - Link: [../?via=tutor#typ-zuordnen](../?via=tutor#typ-zuordnen)

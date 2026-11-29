@@ -198,7 +198,7 @@ einer Spalte.</p></div>
 </section>
 <section class="explainer-section">
 <h2 id="uebung">Übung</h2>
-<div class="explainer-block" data-block="uebung/1" data-block-id="f2d67a77" data-block-type="matching" data-block-order="16">
+<div class="explainer-block" data-block="uebung/1" data-block-id="0c88ad94" data-block-type="matching" data-block-order="16">
 <div class="explainer-exercise explainer-question" id="teile-der-abfrage">
 <p class="explainer-exercise-label">Aufgabe</p>
 <div class="question" id="frage-teile-der-abfrage" data-id="teile-der-abfrage" data-type="matching">
@@ -224,7 +224,7 @@ einer Spalte.</p></div>
 <p><strong>Richtige Antwort:</strong> SELECT – welche Spalten; FROM – welche Tabelle; WHERE – welche Zeilen</p>
 <p class="question-explanation">SELECT wählt die Spalten, FROM die Tabelle, WHERE die Zeilen: mit einer Bedingung für jede Zeile.</p>
 </details>
-<script type="application/json" class="explainer-exercise-data">{"kind":"question","lang":"de","question":{"id":"teile-der-abfrage","text":"Was legt jeder Teil einer Abfrage fest?","explanation":"SELECT wählt die Spalten, FROM die Tabelle, WHERE die Zeilen: mit einer Bedingung für jede Zeile.","links":[],"type":"matching","pairs":[{"left":"SELECT","right":"welche Spalten"},{"left":"FROM","right":"welche Tabelle"},{"left":"WHERE","right":"welche Zeilen"}]},"rendered":{}}</script>
+<script type="application/json" class="explainer-exercise-data">{"kind":"question","lang":"de","question":{"id":"teile-der-abfrage","text":"Was legt jeder Teil einer Abfrage fest?","explanation":"SELECT wählt die Spalten, FROM die Tabelle, WHERE die Zeilen: mit einer Bedingung für jede Zeile.","links":[],"hint":"Lies die Abfrage Zeile für Zeile: Was steht hinter SELECT, was hinter FROM, was hinter WHERE?","type":"matching","pairs":[{"left":"SELECT","right":"welche Spalten"},{"left":"FROM","right":"welche Tabelle"},{"left":"WHERE","right":"welche Zeilen"}]},"rendered":{}}</script>
 </div>
 </div>
 <div class="explainer-block" data-block="uebung/2" data-block-id="ec5e6aef" data-block-type="text" data-block-order="17">
@@ -258,7 +258,7 @@ wärt ihr Tage beschäftigt.</p></div>
 <script type="application/json" class="explainer-component-props">{"database":"bibliothek-gross","hidden":"bibliothek-gross-verdeckt","tasks":[{"task":"Frau Berg will neue Sachbücher bestellen. Gib Titel und Autor aller Sachbücher (genre Sachbuch) aus dem Jahr 2025 aus.","solution":"SELECT titel, autor FROM buch WHERE genre = 'Sachbuch' AND jahr = 2025;","mistakes":[{"sql":"SELECT titel, autor FROM buch WHERE genre = 'Sachbuch' OR jahr = 2025;","message":"Mit OR kommen alle Sachbücher und alle Bücher von 2025. Gesucht ist beides zugleich: AND."},{"sql":"SELECT autor, titel FROM buch WHERE genre = 'Sachbuch' AND jahr = 2025;","message":"Die richtigen Spalten, aber in anderer Reihenfolge. Nenne sie so, wie die Aufgabe sie nennt: erst titel, dann autor."}]},{"task":"Die Klassen 9a, 9b und 9c machen einen Lesewettbewerb. Gib Vorname und Klasse aller Leserinnen und Leser dieser drei Klassen aus. Sie stehen in der Tabelle leser mit den Datenfeldern leser_id, vorname und klasse; die Klasse ist ein Text.","solution":"SELECT vorname, klasse FROM leser WHERE klasse = '9a' OR klasse = '9b' OR klasse = '9c';","mistakes":[{"sql":"SELECT vorname, klasse FROM leser WHERE klasse = '9a' AND klasse = '9b' AND klasse = '9c';","message":"Deine Abfrage findet niemanden. Prüfe zwei Dinge: Niemand ist in drei Klassen zugleich, für „die eine oder die andere Klasse“ brauchst du OR. Und die Klassen stehen klein geschrieben in der Tabelle: '9a'."},{"sql":"SELECT vorname, klasse FROM leser WHERE klasse LIKE '9%';","message":"LIKE '9%' findet alle 9. Klassen, auch eine 9d. Gesucht sind nur 9a, 9b und 9c."}]}]}</script>
 </div>
 </div>
-<div class="explainer-block" data-block="uebung/6" data-block-id="96e480c4" data-block-type="true-false" data-block-order="21">
+<div class="explainer-block" data-block="uebung/6" data-block-id="fc25e93b" data-block-type="true-false" data-block-order="21">
 <div class="explainer-exercise explainer-question" id="abfrage-aendert-nichts">
 <p class="explainer-exercise-label">Aufgabe</p>
 <div class="question" id="frage-abfrage-aendert-nichts" data-id="abfrage-aendert-nichts" data-type="true-false">
@@ -280,7 +280,7 @@ wärt ihr Tage beschäftigt.</p></div>
 <p><strong>Richtige Antwort:</strong> Die Aussage stimmt nicht.</p>
 <p class="question-explanation">Eine Abfrage liest nur. Sie gibt eine Ergebnistabelle zurück, die Tabelle buch bleibt, wie sie war.</p>
 </details>
-<script type="application/json" class="explainer-exercise-data">{"kind":"question","lang":"de","question":{"id":"abfrage-aendert-nichts","text":"Nach der Abfrage SELECT titel FROM buch WHERE genre = 'Krimi'; stehen in der Tabelle buch nur noch die Krimis.","explanation":"Eine Abfrage liest nur. Sie gibt eine Ergebnistabelle zurück, die Tabelle buch bleibt, wie sie war.","links":[],"type":"true-false","answer":false},"rendered":{}}</script>
+<script type="application/json" class="explainer-exercise-data">{"kind":"question","lang":"de","question":{"id":"abfrage-aendert-nichts","text":"Nach der Abfrage SELECT titel FROM buch WHERE genre = 'Krimi'; stehen in der Tabelle buch nur noch die Krimis.","explanation":"Eine Abfrage liest nur. Sie gibt eine Ergebnistabelle zurück, die Tabelle buch bleibt, wie sie war.","links":[],"hint":"Denk an das Wort Ergebnistabelle: Wohin schreibt SELECT sein Ergebnis?","type":"true-false","answer":false},"rendered":{}}</script>
 </div>
 </div>
 <div class="explainer-block" data-block="uebung/7" data-block-id="1c8c0745" data-block-type="text" data-block-order="22">
@@ -328,7 +328,7 @@ wärt ihr Tage beschäftigt.</p></div>
 <span class="explainer-feedback-local">Nur in diesem Browser gespeichert</span>
 <button type="button" class="explainer-feedback-off">Beenden</button>
 </div>
-<script type="application/json" class="explainer-feedback-data">{"storage":"informatik-datenbanken","app":"Daten speichern und finden: Datenbanken","root":"../../","repository":"lernapps/informatik-datenbanken","revision":"77a4850","page":{"title":"Daten finden mit SELECT und WHERE","order":7}}</script>
+<script type="application/json" class="explainer-feedback-data">{"storage":"informatik-datenbanken","app":"Daten speichern und finden: Datenbanken","root":"../../","repository":"lernapps/informatik-datenbanken","revision":"83b6b8b","page":{"title":"Daten finden mit SELECT und WHERE","order":7}}</script>
 </aside>
 </template>
 <footer class="page-footer"><p>Eine Erklär-App auf lernapps.net · <a href="https://lernapps.net/imprint/">Impressum</a> · <a href="https://lernapps.net/privacy/">Datenschutz</a></p></footer>

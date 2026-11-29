@@ -123,6 +123,7 @@ Buch speichern?
 - Antwortformat: jedem Eintrag links den passenden rechts zuordnen
 - Lösung: Schulverwaltung – Schüler und Klassen; Fahrplan-App – Haltestellen und Zeiten; Online-Shop – Artikel und Preise; Bibliothek – Bücher und Ausleihen
 - Erklärung: Überall gibt es sehr viele Angaben derselben Art, die viele Menschen schnell finden wollen.
+- Tipp der App: Frag dich bei jedem Ort: Was wird dort tausendfach gespeichert und gesucht?
 - Link: [../?via=tutor#datenbanken-alltag](../?via=tutor#datenbanken-alltag)
 
 ### Aufgabe wozu-datenbank
@@ -156,4 +157,5 @@ Buch speichern?
 - Antwortformat: „Stimmt“ oder „Stimmt nicht“ wählen
 - Lösung: Die Aussage stimmt nicht.
 - Erklärung: Auch Schulen, Vereine, Bibliotheken und die Apps auf deinem Handy speichern ihre Daten in Datenbanken.
+- Tipp der App: Denk an deine Schule, deine Bibliothek und die Apps auf deinem Handy.
 - Link: [../?via=tutor#nur-firmen](../?via=tutor#nur-firmen)

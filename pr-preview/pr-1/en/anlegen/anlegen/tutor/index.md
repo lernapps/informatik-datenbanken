@@ -107,6 +107,7 @@ that we need conditions.
 - Answer format: match each item on the left with one on the right
 - Solution: INTEGER (integer) – 42; DECIMAL(5,2) (decimal) – 12.95; VARCHAR (text) – 'Krimi'; BOOLEAN (Boolean) – true
 - Explanation: Integers without a point, decimal numbers with a point, text in single quotes, Booleans as true or false.
+- The app's hint: Look for a point, quotes and true: each value gives away its type.
 - Link: [../?via=tutor#typ-und-wert](../?via=tutor#typ-und-wert)
 
 ### Exercise insert-richtig

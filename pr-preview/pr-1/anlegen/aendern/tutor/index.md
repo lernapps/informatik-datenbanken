@@ -101,6 +101,7 @@ denn jetzt?
 - Antwortformat: jedem Eintrag links den passenden rechts zuordnen
 - Lösung: INSERT – trägt neue ein; UPDATE – ändert Werte; DELETE – löscht sie; SELECT – liest nur
 - Erklärung: INSERT, UPDATE und DELETE ändern die Tabelle. SELECT liest nur und gibt eine Ergebnistabelle zurück, eine neue Tabelle mit dem Ergebnis.
+- Tipp der App: Nur eine der vier Anweisungen lässt die Tabelle, wie sie ist.
 - Link: [../?via=tutor#anweisungen](../?via=tutor#anweisungen)
 
 ### Aufgabe update-ohne-where
@@ -122,6 +123,7 @@ denn jetzt?
 - Antwortformat: „Stimmt“ oder „Stimmt nicht“ wählen
 - Lösung: Die Aussage stimmt nicht.
 - Erklärung: DELETE löscht immer den ganzen Datensatz, also die ganze Zeile mit allen Datenfeldern.
+- Tipp der App: Ein Datensatz ist eine ganze Zeile. Was löscht DELETE: eine Zeile oder einen Wert?
 - Link: [../?via=tutor#delete-ganzer-datensatz](../?via=tutor#delete-ganzer-datensatz)
 
 ### Aufgabe sql-uebung

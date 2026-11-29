@@ -125,6 +125,7 @@ that out next.
 - Answer format: match each item on the left with one on the right
 - Solution: redundancy – one fact stored twice; inconsistency – facts contradict; backup – copy kept elsewhere
 - Explanation: Redundancy makes inconsistency possible. A backup is something else: it is kept outside the database.
+- The app's hint: Redundancy: the same fact several times in one database. Inconsistency: facts contradict each other. A backup is kept somewhere else.
 - Link: [../?via=tutor#begriffe-redundanz](../?via=tutor#begriffe-redundanz)
 
 ### Exercise sql-uebung
@@ -148,6 +149,7 @@ that out next.
 - Answer format: choose “true” or “false”
 - Solution: The statement is false.
 - Explanation: Afterwards each fact is there exactly once. With the numbers leser_id and buch_id, everything belongs together again.
+- The app's hint: Follow Lea's number from ausleihe to leser: can you find her class again?
 - Link: [../?via=tutor#aufteilen-verliert](../?via=tutor#aufteilen-verliert)
 
 ### Exercise kopie-sicherer

@@ -107,6 +107,7 @@ brauchen wir Bedingungen.
 - Antwortformat: jedem Eintrag links den passenden rechts zuordnen
 - Lösung: INTEGER (ganze Zahl) – 42; DECIMAL(5,2) (Kommazahl) – 12.95; VARCHAR (Text) – 'Krimi'; BOOLEAN (Wahrheitswert) – true
 - Erklärung: Ganze Zahlen ohne Komma, Kommazahlen mit Punkt, Text in einfachen Anführungszeichen, Wahrheitswerte als true oder false.
+- Tipp der App: Achte auf Punkt, Anführungszeichen und auf true: Jeder Wert verrät seinen Typ.
 - Link: [../?via=tutor#typ-und-wert](../?via=tutor#typ-und-wert)
 
 ### Aufgabe insert-richtig

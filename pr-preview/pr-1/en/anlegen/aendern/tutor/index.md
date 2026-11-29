@@ -101,6 +101,7 @@ now?
 - Answer format: match each item on the left with one on the right
 - Solution: INSERT – enters new ones; UPDATE – changes values; DELETE – deletes them; SELECT – only reads
 - Explanation: INSERT, UPDATE and DELETE change the table. SELECT only reads and gives back a result table, a new table with the result.
+- The app's hint: Only one of the four statements leaves the table as it is.
 - Link: [../?via=tutor#anweisungen](../?via=tutor#anweisungen)
 
 ### Exercise update-ohne-where
@@ -122,6 +123,7 @@ now?
 - Answer format: choose “true” or “false”
 - Solution: The statement is false.
 - Explanation: DELETE always deletes the whole record, that is the whole row with all its fields.
+- The app's hint: A record is a whole row. What does DELETE delete: a row or a value?
 - Link: [../?via=tutor#delete-ganzer-datensatz](../?via=tutor#delete-ganzer-datensatz)
 
 ### Exercise sql-uebung

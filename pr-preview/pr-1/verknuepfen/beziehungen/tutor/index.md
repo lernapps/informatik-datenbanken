@@ -168,6 +168,7 @@ Schlüsseln, Abfragen über 3000 Bücher und zum Schluss verknüpfte Tabellen oh
 - Antwortformat: jedem Eintrag links den passenden rechts zuordnen
 - Lösung: Primärschlüssel – macht Datensatz eindeutig; Fremdschlüssel – zeigt auf andere Tabelle; 1:n-Beziehung – einer zu vielen
 - Erklärung: Der Primärschlüssel macht jeden Datensatz eindeutig; der Fremdschlüssel nutzt ihn, um Tabellen zu verbinden.
+- Tipp der App: Welcher Schlüssel gehört zur eigenen Tabelle, welcher zeigt auf eine andere? Und was heißt 1 zu n?
 - Link: [../?via=tutor#begriffe-beziehung](../?via=tutor#begriffe-beziehung)
 
 ### Aufgabe sql-uebung

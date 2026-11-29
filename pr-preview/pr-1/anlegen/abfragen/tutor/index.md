@@ -166,6 +166,7 @@ wärt ihr Tage beschäftigt.
 - Antwortformat: jedem Eintrag links den passenden rechts zuordnen
 - Lösung: SELECT – welche Spalten; FROM – welche Tabelle; WHERE – welche Zeilen
 - Erklärung: SELECT wählt die Spalten, FROM die Tabelle, WHERE die Zeilen: mit einer Bedingung für jede Zeile.
+- Tipp der App: Lies die Abfrage Zeile für Zeile: Was steht hinter SELECT, was hinter FROM, was hinter WHERE?
 - Link: [../?via=tutor#teile-der-abfrage](../?via=tutor#teile-der-abfrage)
 
 ### Aufgabe sql-uebung
@@ -205,4 +206,5 @@ wärt ihr Tage beschäftigt.
 - Antwortformat: „Stimmt“ oder „Stimmt nicht“ wählen
 - Lösung: Die Aussage stimmt nicht.
 - Erklärung: Eine Abfrage liest nur. Sie gibt eine Ergebnistabelle zurück, die Tabelle buch bleibt, wie sie war.
+- Tipp der App: Denk an das Wort Ergebnistabelle: Wohin schreibt SELECT sein Ergebnis?
 - Link: [../?via=tutor#abfrage-aendert-nichts](../?via=tutor#abfrage-aendert-nichts)

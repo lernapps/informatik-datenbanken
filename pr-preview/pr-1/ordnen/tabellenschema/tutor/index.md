@@ -148,6 +148,7 @@ Nr. | t.text | t.anzahl | t.felder | Lösung | F1 | F2
 - Antwortformat: jedem Eintrag links den passenden rechts zuordnen
 - Lösung: plz (Postleitzahl), z. B. 01067 – VARCHAR; seiten, z. B. 212 – INTEGER; preis, z. B. 12.95 – DECIMAL(5,2); zurueckgegeben, z. B. wahr – BOOLEAN
 - Erklärung: Die Postleitzahl ist Text, weil sie mit 0 anfangen kann und man nicht mit ihr rechnet.
+- Tipp der App: INTEGER ganze Zahl, DECIMAL Kommazahl, VARCHAR Text, BOOLEAN Wahrheitswert. Mit einer Postleitzahl rechnet man nicht.
 - Link: [../?via=tutor#typ-in-sql](../?via=tutor#typ-in-sql)
 
 ### Aufgabe datensatz-spalte
@@ -156,6 +157,7 @@ Nr. | t.text | t.anzahl | t.felder | Lösung | F1 | F2
 - Antwortformat: „Stimmt“ oder „Stimmt nicht“ wählen
 - Lösung: Die Aussage stimmt nicht.
 - Erklärung: Ein Datensatz ist eine Zeile: alle Werte zu einem Buch. Die Spalte titel ist ein Datenfeld.
+- Tipp der App: Ein Datensatz gehört zu einem Buch. Steht ein Buch in einer Zeile oder in einer Spalte?
 - Link: [../?via=tutor#datensatz-spalte](../?via=tutor#datensatz-spalte)
 
 ### Aufgabe preis-schreiben

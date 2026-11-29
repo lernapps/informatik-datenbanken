@@ -120,6 +120,7 @@ buch_id.
 - Answer format: choose “true” or “false”
 - Solution: The statement is false.
 - Explanation: The primary key must be different in every record, whatever is in the other fields.
+- The app's hint: What is a primary key for? What if two records had the same one?
 - Link: [../?via=tutor#schluessel-doppelt](../?via=tutor#schluessel-doppelt)
 
 ### Exercise schluessel-werte
@@ -140,4 +141,5 @@ buch_id.
 - Answer format: match each item on the left with one on the right
 - Solution: surname – can appear twice; class – changes every year; mobile number – can be missing
 - Explanation: A primary key is unique, never empty and stays the same. Each of these fields breaks one of these rules.
+- The app's hint: A primary key is unique, never empty and stays the same. Which rule does each field break?
 - Link: [../?via=tutor#schluessel-eignung](../?via=tutor#schluessel-eignung)

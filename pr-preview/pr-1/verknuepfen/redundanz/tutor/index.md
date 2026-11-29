@@ -128,6 +128,7 @@ klären wir als Nächstes.
 - Antwortformat: jedem Eintrag links den passenden rechts zuordnen
 - Lösung: Redundanz – eine Angabe mehrfach; Inkonsistenz – Angaben widersprechen sich; Sicherungskopie – Kopie an anderem Ort
 - Erklärung: Redundanz macht Inkonsistenz möglich. Eine Sicherungskopie ist etwas anderes: Sie liegt außerhalb der Datenbank.
+- Tipp der App: Redundanz: dieselbe Angabe mehrfach in einer Datenbank. Inkonsistenz: Angaben widersprechen sich. Eine Sicherungskopie liegt woanders.
 - Link: [../?via=tutor#begriffe-redundanz](../?via=tutor#begriffe-redundanz)
 
 ### Aufgabe sql-uebung
@@ -151,6 +152,7 @@ klären wir als Nächstes.
 - Antwortformat: „Stimmt“ oder „Stimmt nicht“ wählen
 - Lösung: Die Aussage stimmt nicht.
 - Erklärung: Jede Angabe steht danach genau einmal da. Über die Nummern leser_id und buch_id gehört alles wieder zusammen.
+- Tipp der App: Folge Leas Nummer von ausleihe zu leser: Findest du ihre Klasse wieder?
 - Link: [../?via=tutor#aufteilen-verliert](../?via=tutor#aufteilen-verliert)
 
 ### Aufgabe kopie-sicherer

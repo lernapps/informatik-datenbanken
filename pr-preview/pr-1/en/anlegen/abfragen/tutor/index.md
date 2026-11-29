@@ -164,6 +164,7 @@ days.
 - Answer format: match each item on the left with one on the right
 - Solution: SELECT – which columns; FROM – which table; WHERE – which rows
 - Explanation: SELECT chooses the columns, FROM the table, WHERE the rows: with a condition for each row.
+- The app's hint: Read the query line by line: what comes after SELECT, after FROM, after WHERE?
 - Link: [../?via=tutor#teile-der-abfrage](../?via=tutor#teile-der-abfrage)
 
 ### Exercise sql-uebung
@@ -203,4 +204,5 @@ days.
 - Answer format: choose “true” or “false”
 - Solution: The statement is false.
 - Explanation: A query only reads. It gives back a result table; the table buch stays as it was.
+- The app's hint: Think of the word result table: where does SELECT put its result?
 - Link: [../?via=tutor#abfrage-aendert-nichts](../?via=tutor#abfrage-aendert-nichts)

@@ -148,6 +148,7 @@ No. | t.text | t.anzahl | t.felder | Solution | F1 | F2
 - Answer format: match each item on the left with one on the right
 - Solution: plz (postcode), e.g. 01067 – VARCHAR; seiten (pages), e.g. 212 – INTEGER; preis (price), e.g. 12.95 – DECIMAL(5,2); zurueckgegeben (returned), e.g. true – BOOLEAN
 - Explanation: The postcode is text because it can start with 0 and you never calculate with it.
+- The app's hint: INTEGER integer, DECIMAL decimal number, VARCHAR text, BOOLEAN Boolean. You never calculate with a postcode.
 - Link: [../?via=tutor#typ-in-sql](../?via=tutor#typ-in-sql)
 
 ### Exercise datensatz-spalte
@@ -156,6 +157,7 @@ No. | t.text | t.anzahl | t.felder | Solution | F1 | F2
 - Answer format: choose “true” or “false”
 - Solution: The statement is false.
 - Explanation: A record is a row: all values about one book. The column titel is a field.
+- The app's hint: A record belongs to one book. Is one book in a row or in a column?
 - Link: [../?via=tutor#datensatz-spalte](../?via=tutor#datensatz-spalte)
 
 ### Exercise preis-schreiben

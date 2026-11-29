@@ -167,6 +167,7 @@ queries over 3000 books and finally linked tables without contradictions. Thank 
 - Answer format: match each item on the left with one on the right
 - Solution: primary key – makes a record unique; foreign key – refers to another table; one-to-many – one to many
 - Explanation: The primary key makes each record unique; the foreign key uses it to link tables.
+- The app's hint: Which key belongs to its own table, which one points to another? And what does 1 to n mean?
 - Link: [../?via=tutor#begriffe-beziehung](../?via=tutor#begriffe-beziehung)
 
 ### Exercise sql-uebung

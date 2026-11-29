@@ -111,6 +111,7 @@ class, for example?
 - Answer format: put the items in the right order (the app shows them shuffled)
 - Solution: 1. Robo und Rita (2023), 2. Der Schatten am Kanal (2022), 3. Die Spur im Nebel (2019), 4. Die Insel aus Glas (2010)
 - Explanation: DESC sorts from large to small: the latest year first, 2023, 2022, 2019, 2010.
+- The app's hint: DESC means descending: the largest year comes first.
 - Link: [../?via=tutor#sortieren-vorhersagen](../?via=tutor#sortieren-vorhersagen)
 
 ### Exercise ohne-order-by
@@ -119,6 +120,7 @@ class, for example?
 - Answer format: choose “true” or “false”
 - Solution: The statement is false.
 - Explanation: Without ORDER BY no order is guaranteed. It often stays the same, but it can change, for example with large tables. If you need an order, write ORDER BY.
+- The app's hint: What does the database promise if you do not say how to sort?
 - Link: [../?via=tutor#ohne-order-by](../?via=tutor#ohne-order-by)
 
 ### Exercise sql-uebung

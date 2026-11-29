@@ -113,6 +113,7 @@ die Klasse wechselt?
 - Antwortformat: die Einträge in die richtige Reihenfolge bringen (die App zeigt sie gemischt)
 - Lösung: 1. Robo und Rita (2023), 2. Der Schatten am Kanal (2022), 3. Die Spur im Nebel (2019), 4. Die Insel aus Glas (2010)
 - Erklärung: DESC sortiert von groß nach klein: das neueste Jahr zuerst, 2023, 2022, 2019, 2010.
+- Tipp der App: DESC heißt absteigend: Das größte Jahr kommt zuerst.
 - Link: [../?via=tutor#sortieren-vorhersagen](../?via=tutor#sortieren-vorhersagen)
 
 ### Aufgabe ohne-order-by
@@ -121,6 +122,7 @@ die Klasse wechselt?
 - Antwortformat: „Stimmt“ oder „Stimmt nicht“ wählen
 - Lösung: Die Aussage stimmt nicht.
 - Erklärung: Ohne ORDER BY ist keine Reihenfolge garantiert. Oft bleibt sie gleich, sie kann sich aber ändern, zum Beispiel bei großen Tabellen. Wer eine Reihenfolge braucht, schreibt ORDER BY.
+- Tipp der App: Was verspricht die Datenbank, wenn du nicht sagst, wie sortiert werden soll?
 - Link: [../?via=tutor#ohne-order-by](../?via=tutor#ohne-order-by)
 
 ### Aufgabe sql-uebung
