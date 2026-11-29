@@ -80,7 +80,7 @@ FROM buch
 WHERE genre = &#39;Krimi&#39;;
 </code></pre>
 <ul>
-<li><strong>SELECT</strong> names the columns you want to see. A star instead of the names shows all columns.</li>
+<li><strong>SELECT</strong> names the columns you want to see. An asterisk (*) instead of the names shows all columns.</li>
 <li><strong>FROM</strong> names the table.</li>
 <li><strong>WHERE</strong> names a condition. The database checks it for every row and keeps only the rows for which it
 is true.</li>
@@ -101,7 +101,7 @@ WHERE seiten &gt; 300
 </code></pre>
 <p>The brackets say: check OR first, then AND. Without brackets the database checks AND first. Then thin
 adventure books would be in the result too. <strong>NOT</strong> turns a condition round: <strong>NOT genre = &#39;Krimi&#39;</strong>.</p>
-<p>With <strong>LIKE</strong> you search for part of a text. The sign % stands for any number of characters:
+<p>With <strong>LIKE</strong> you search for part of a text. The sign % stands for any number of characters, or none:
 <strong>titel LIKE &#39;%Spur%&#39;</strong> finds every title that contains &quot;Spur&quot;.</p>
 <p><strong>Remember: Remember</strong></p>
 <p>Each condition needs its own comparison: <strong>genre = &#39;Krimi&#39; OR genre = &#39;Comic&#39;</strong>, not
@@ -153,7 +153,7 @@ sorted. That&#39;s the next step.</p>
 <li>Typical mistakes and what the app says:<ul>
 <li>0: No book is a crime novel with over 300 pages. But this is OR: one true part is enough.</li>
 <li>2: Those are only the crime novels. With OR the books with over 300 pages come in too.</li>
-<li>5: Check each row on its own: is it a crime novel? Has it over 300 pages? Count the rows where at least one is true.</li>
+<li>5: Check each row on its own: is it a crime novel? Does it have more than 300 pages? Count the rows where at least one is true.</li>
 </ul>
 </li>
 <li>Link: <a href="../?via=tutor#oder-zaehlen">../?via=tutor#oder-zaehlen</a></li>

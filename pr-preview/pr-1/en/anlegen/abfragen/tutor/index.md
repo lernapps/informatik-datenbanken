@@ -74,7 +74,7 @@ FROM buch
 WHERE genre = 'Krimi';
 ```
 
-- **SELECT** names the columns you want to see. A star instead of the names shows all columns.
+- **SELECT** names the columns you want to see. An asterisk (*) instead of the names shows all columns.
 - **FROM** names the table.
 - **WHERE** names a condition. The database checks it for every row and keeps only the rows for which it
   is true.
@@ -103,7 +103,7 @@ WHERE seiten > 300
 The brackets say: check OR first, then AND. Without brackets the database checks AND first. Then thin
 adventure books would be in the result too. **NOT** turns a condition round: **NOT genre = 'Krimi'**.
 
-With **LIKE** you search for part of a text. The sign % stands for any number of characters:
+With **LIKE** you search for part of a text. The sign % stands for any number of characters, or none:
 **titel LIKE '%Spur%'** finds every title that contains "Spur".
 
 **Remember: Remember**
@@ -155,7 +155,7 @@ sorted. That's the next step.
 - Typical mistakes and what the app says:
   - 0: No book is a crime novel with over 300 pages. But this is OR: one true part is enough.
   - 2: Those are only the crime novels. With OR the books with over 300 pages come in too.
-  - 5: Check each row on its own: is it a crime novel? Has it over 300 pages? Count the rows where at least one is true.
+  - 5: Check each row on its own: is it a crime novel? Does it have more than 300 pages? Count the rows where at least one is true.
 - Link: [../?via=tutor#oder-zaehlen](../?via=tutor#oder-zaehlen)
 
 ### Exercise teile-der-abfrage

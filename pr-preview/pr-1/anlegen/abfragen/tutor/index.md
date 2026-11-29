@@ -74,12 +74,12 @@ FROM buch
 WHERE genre = 'Krimi';
 ```
 
-- **SELECT** nennt die Spalten, die du sehen willst. Ein Stern statt der Namen zeigt alle Spalten.
+- **SELECT** nennt die Spalten, die du sehen willst. Ein Sternchen (*) statt der Namen zeigt alle Spalten.
 - **FROM** nennt die Tabelle.
 - **WHERE** nennt eine Bedingung. Die Datenbank prüft sie für jede Zeile und behält nur die Zeilen, für die
   sie wahr ist.
 
-Text steht in einfachen Anführungszeichen: **'Krimi'**. Am Ende steht ein Semikolon.
+Text steht in einfachen Anführungszeichen: **'Krimi'**. Am Ende steht ein Semikolon. Es schließt die Abfrage ab.
 
 - **Ergebnistabelle**: Die Tabelle, die eine Abfrage zurückgibt. Sie ändert die Tabellen der Datenbank nicht.
 
@@ -100,10 +100,11 @@ WHERE seiten > 300
   AND (genre = 'Fantasy' OR genre = 'Abenteuer');
 ```
 
-Die Klammern sagen: Erst wird OR geprüft, dann AND. Ohne Klammern prüft die Datenbank zuerst AND. Dann
-kämen auch dünne Abenteuer-Bücher ins Ergebnis. **NOT** dreht eine Bedingung um: **NOT genre = 'Krimi'**.
+Die Klammern fassen die beiden Teile mit OR zusammen. Ohne Klammern gehört AND enger zusammen als OR. Die
+Datenbank läse dann (seiten > 300 AND genre = 'Fantasy') OR genre = 'Abenteuer', und auch dünne
+Abenteuer-Bücher kämen ins Ergebnis. **NOT** dreht eine Bedingung um: **NOT genre = 'Krimi'**.
 
-Mit **LIKE** suchst du einen Teil eines Textes. Das Zeichen % steht für beliebig viele Zeichen:
+Mit **LIKE** suchst du einen Teil eines Textes. Das Zeichen % steht für beliebig viele Zeichen, auch für gar keins:
 **titel LIKE '%Spur%'** findet jeden Titel, in dem „Spur“ vorkommt.
 
 **Merke: Merke**

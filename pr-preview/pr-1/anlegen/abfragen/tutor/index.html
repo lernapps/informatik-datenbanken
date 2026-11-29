@@ -80,12 +80,12 @@ FROM buch
 WHERE genre = &#39;Krimi&#39;;
 </code></pre>
 <ul>
-<li><strong>SELECT</strong> nennt die Spalten, die du sehen willst. Ein Stern statt der Namen zeigt alle Spalten.</li>
+<li><strong>SELECT</strong> nennt die Spalten, die du sehen willst. Ein Sternchen (*) statt der Namen zeigt alle Spalten.</li>
 <li><strong>FROM</strong> nennt die Tabelle.</li>
 <li><strong>WHERE</strong> nennt eine Bedingung. Die Datenbank prüft sie für jede Zeile und behält nur die Zeilen, für die
 sie wahr ist.</li>
 </ul>
-<p>Text steht in einfachen Anführungszeichen: <strong>&#39;Krimi&#39;</strong>. Am Ende steht ein Semikolon.</p>
+<p>Text steht in einfachen Anführungszeichen: <strong>&#39;Krimi&#39;</strong>. Am Ende steht ein Semikolon. Es schließt die Abfrage ab.</p>
 <ul>
 <li><strong>Ergebnistabelle</strong>: Die Tabelle, die eine Abfrage zurückgibt. Sie ändert die Tabellen der Datenbank nicht.</li>
 </ul>
@@ -99,9 +99,10 @@ FROM buch
 WHERE seiten &gt; 300
   AND (genre = &#39;Fantasy&#39; OR genre = &#39;Abenteuer&#39;);
 </code></pre>
-<p>Die Klammern sagen: Erst wird OR geprüft, dann AND. Ohne Klammern prüft die Datenbank zuerst AND. Dann
-kämen auch dünne Abenteuer-Bücher ins Ergebnis. <strong>NOT</strong> dreht eine Bedingung um: <strong>NOT genre = &#39;Krimi&#39;</strong>.</p>
-<p>Mit <strong>LIKE</strong> suchst du einen Teil eines Textes. Das Zeichen % steht für beliebig viele Zeichen:
+<p>Die Klammern fassen die beiden Teile mit OR zusammen. Ohne Klammern gehört AND enger zusammen als OR. Die
+Datenbank läse dann (seiten &gt; 300 AND genre = &#39;Fantasy&#39;) OR genre = &#39;Abenteuer&#39;, und auch dünne
+Abenteuer-Bücher kämen ins Ergebnis. <strong>NOT</strong> dreht eine Bedingung um: <strong>NOT genre = &#39;Krimi&#39;</strong>.</p>
+<p>Mit <strong>LIKE</strong> suchst du einen Teil eines Textes. Das Zeichen % steht für beliebig viele Zeichen, auch für gar keins:
 <strong>titel LIKE &#39;%Spur%&#39;</strong> findet jeden Titel, in dem „Spur“ vorkommt.</p>
 <p><strong>Merke: Merke</strong></p>
 <p>Jede Bedingung braucht ihren eigenen Vergleich: <strong>genre = &#39;Krimi&#39; OR genre = &#39;Comic&#39;</strong>, nicht
