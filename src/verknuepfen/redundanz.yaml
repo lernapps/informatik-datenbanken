@@ -204,8 +204,11 @@ blocks:
           de: "Redundanz macht Inkonsistenz möglich. Eine Sicherungskopie ist etwas anderes: Sie liegt außerhalb der Datenbank."
           en: "Redundancy makes inconsistency possible. A backup is something else: it is kept outside the database."
         hint:
-          de: "Redundanz: dieselbe Angabe mehrfach in einer Datenbank. Inkonsistenz: Angaben widersprechen sich. Eine Sicherungskopie liegt woanders."
-          en: "Redundancy: the same fact several times in one database. Inconsistency: facts contradict each other. A backup is kept somewhere else."
+          de: "Redundanz: dieselbe Angabe mehrfach in einer Datenbank. Inkonsistenz: Angaben widersprechen sich. Eine
+            Sicherungskopie liegt woanders."
+          en:
+            "Redundancy: the same fact several times in one database. Inconsistency: facts contradict each other. A backup is
+            kept somewhere else."
       - type: text
         text:
           de: |
@@ -237,6 +240,15 @@ blocks:
                   message:
                     de: "Die richtigen Spalten, aber in anderer Reihenfolge. Nenne sie so, wie die Aufgabe sie nennt: erst nr, dann klasse."
                     en: "The right columns, but in another order. Name them as the task does: first nr, then klasse."
+                - error: Referenced column "
+                  message:
+                    de:
+                      "Die Datenbank sucht eine Spalte mit diesem Namen und findet keine. Steht ein Text in doppelten oder in gar keinen
+                      Anführungszeichen? Text gehört in einfache: '…'. Oder ist ein Spaltenname falsch geschrieben?"
+                    en:
+                      "The database looks for a column with this name and finds none. Is a text in double quotes or in no quotes at all?
+                      Text goes in single quotes: '…'. Or is a column name spelt wrong?"
+              tables: [ausleihliste]
             - task:
                 de:
                   In wie vielen Zeilen ist der Autor Jonas Imhoff gespeichert? Gib nr und titel dieser Zeilen der Tabelle ausleihliste
@@ -254,6 +266,15 @@ blocks:
                   message:
                     de: "Die Zeilen stimmen. Gesucht ist aber der Titel, nicht noch einmal der Autor."
                     en: "The rows are right. But the title is asked for, not the author again."
+                - error: Referenced column "
+                  message:
+                    de:
+                      "Die Datenbank sucht eine Spalte mit diesem Namen und findet keine. Steht ein Text in doppelten oder in gar keinen
+                      Anführungszeichen? Text gehört in einfache: '…'. Oder ist ein Spaltenname falsch geschrieben?"
+                    en:
+                      "The database looks for a column with this name and finds none. Is a text in double quotes or in no quotes at all?
+                      Text goes in single quotes: '…'. Or is a column name spelt wrong?"
+              tables: [ausleihliste]
             - task:
                 de: In der neuen Tabelle leser steht jede Person nur einmal. Gib vorname und klasse von Lea aus der Tabelle leser aus.
                 en: In the new table leser, each person is there only once. Give vorname and klasse of Lea from the table leser.
@@ -267,6 +288,15 @@ blocks:
                   message:
                     de: "Die Zeile stimmt, aber du zeigst alle Spalten. Gesucht sind vorname und klasse."
                     en: "The row is right, but you show all columns. vorname and klasse are asked for."
+                - error: Referenced column "
+                  message:
+                    de:
+                      "Die Datenbank sucht eine Spalte mit diesem Namen und findet keine. Steht ein Text in doppelten oder in gar keinen
+                      Anführungszeichen? Text gehört in einfache: '…'. Oder ist ein Spaltenname falsch geschrieben?"
+                    en:
+                      "The database looks for a column with this name and finds none. Is a text in double quotes or in no quotes at all?
+                      Text goes in single quotes: '…'. Or is a column name spelt wrong?"
+              tables: [leser]
         examples:
           accepted:
             - seed: 1

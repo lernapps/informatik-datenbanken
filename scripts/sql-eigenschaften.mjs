@@ -26,14 +26,41 @@ const db = await duckdb.createDuckDB(
 );
 await db.instantiate();
 const c = db.connect();
+// wie die Runtime (sql-tables.ts): jede Datenbank eine eigene (ATTACH), Tabellen nach dem Schema in dataset.yaml
+const id = (n) => `"${n.replaceAll('"', '""')}"`;
+const lit = (t) => `'${t.replaceAll("'", "''")}'`;
 for (const name of readdirSync(ordner)) {
-  c.query(`CREATE SCHEMA "${name}"`);
-  for (const datei of readdirSync(join(ordner, name)).filter((d) => /\.csv(\.gz)?$/.test(d))) {
-    const tabelle = datei.replace(/\.csv(\.gz)?$/, "");
+  c.query(`ATTACH ':memory:' AS ${id(name)}`);
+  c.query(`USE ${id(name)}`);
+  const schema = parse(readFileSync(join(ordner, name, "dataset.yaml"), "utf8")).tables ?? {};
+  const dateien = readdirSync(join(ordner, name)).filter((d) => /\.csv(\.gz)?$/.test(d));
+  const tabellen = [
+    ...Object.keys(schema),
+    ...dateien.map((d) => d.replace(/\.csv(\.gz)?$/, "")).filter((t) => !(t in schema)),
+  ];
+  for (const tabelle of tabellen) {
+    const datei = dateien.find((d) => d.replace(/\.csv(\.gz)?$/, "") === tabelle);
     const bytes = readFileSync(join(ordner, name, datei));
     const text = datei.endsWith(".gz") ? gunzipSync(bytes) : bytes;
-    db.registerFileBuffer(`${name}/${tabelle}.csv`, new Uint8Array(text));
-    c.query(`CREATE TABLE "${name}"."${tabelle}" AS SELECT * FROM read_csv('${name}/${tabelle}.csv')`);
+    const file = `${name}/${tabelle}.csv`;
+    db.registerFileBuffer(file, new Uint8Array(text));
+    const t = schema[tabelle];
+    if (t === undefined) {
+      c.query(`CREATE TABLE ${id(tabelle)} AS SELECT * FROM read_csv(${lit(file)})`);
+      continue;
+    }
+    const spalten = Object.entries(t.columns);
+    const teile = [
+      ...spalten.map(([s, typ]) => `${id(s)} ${typ}`),
+      ...(t.primaryKey?.length ? [`PRIMARY KEY (${t.primaryKey.map(id).join(", ")})`] : []),
+      ...Object.entries(t.references ?? {}).map(([s, ziel]) => {
+        const [andere, schluessel] = ziel.split(".");
+        return `FOREIGN KEY (${id(s)}) REFERENCES ${id(andere)} (${id(schluessel)})`;
+      }),
+    ];
+    c.query(`CREATE TABLE ${id(tabelle)} (${teile.join(", ")})`);
+    const typen = spalten.map(([s, typ]) => `${lit(s)}: ${lit(typ)}`).join(", ");
+    c.query(`INSERT INTO ${id(tabelle)} SELECT * FROM read_csv(${lit(file)}, header = true, columns = {${typen}})`);
   }
 }
 for (const s of ["SET enable_external_access = false", "SET lock_configuration = true"]) c.query(s);
@@ -49,7 +76,7 @@ const wert = (v, feld) => {
   return typeof x === "number" ? Number(x.toPrecision(12)) : x;
 };
 function ausfuehren(datenbank, sql) {
-  c.query(`SET search_path = '${datenbank}'`);
+  c.query(`USE ${id(datenbank)}`);
   c.query("BEGIN TRANSACTION");
   try {
     const t = c.query(sql);
@@ -160,7 +187,10 @@ for (const a of aufgaben) {
     console.log(
       "  Hinweis: Ergebnis auf beiden Datenbanken gleich (Daten aus der Aufgabe); abgetippte Werte nicht prüfbar",
     );
-  const falsch = [...ableiten(a.solution, loesung.sichtbar), ...(a.mistakes ?? []).map((m) => m.sql)];
+  const falsch = [
+    ...ableiten(a.solution, loesung.sichtbar),
+    ...(a.mistakes ?? []).filter((m) => m.sql).map((m) => m.sql),
+  ];
   let gefangen = 0;
   for (const sql of falsch) {
     const s = gleich(ausfuehren(a.database, sql), loesung.sichtbar, a.order);
@@ -173,7 +203,9 @@ for (const a of aufgaben) {
     if (!s && v) console.log(`  nur sichtbar gefangen (ok): ${sql}`);
   }
   // je zwei typische Fehler müssen sich unterscheiden, sonst bekommt einer die Meldung des anderen
-  const ergebnisse = (a.mistakes ?? []).map((m) => [m.sql, ausfuehren(a.database, m.sql), ausfuehren(a.hidden, m.sql)]);
+  const ergebnisse = (a.mistakes ?? [])
+    .filter((m) => m.sql)
+    .map((m) => [m.sql, ausfuehren(a.database, m.sql), ausfuehren(a.hidden, m.sql)]);
   ergebnisse.forEach(([sql1, s1, v1], i) =>
     ergebnisse.slice(i + 1).forEach(([sql2, s2, v2]) => {
       if (gleich(s1, s2, a.order) && gleich(v1, v2, a.order)) {
@@ -182,7 +214,7 @@ for (const a of aufgaben) {
       }
     }),
   );
-  for (const m of a.mistakes ?? []) {
+  for (const m of (a.mistakes ?? []).filter((m) => m.sql)) {
     const r = ausfuehren(a.database, m.sql);
     if (gleich(r, loesung.sichtbar, a.order) && gleich(ausfuehren(a.hidden, m.sql), loesung.verdeckt, a.order)) {
       console.log(`FEHLER typischer Fehler gilt als richtig: ${m.sql}`);
