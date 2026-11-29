@@ -1,0 +1,27 @@
+{
+  "format": 1,
+  "strand": "informatik/daten",
+  "pages": [
+    {
+      "path": "anlegen/bedingungen/",
+      "title": {
+        "de": "Das brauchst du hier: Vergleiche und UND, ODER",
+        "en": "What you need here: comparisons and AND, OR"
+      },
+      "recap": [
+        "informatik/rechnen-und-vergleichen",
+        "informatik/logische-verknuepfungen"
+      ]
+    },
+    {
+      "path": "anlegen/abfragen/",
+      "title": {
+        "de": "Daten finden mit SELECT und WHERE",
+        "en": "Finding data with SELECT and WHERE"
+      },
+      "competencies": [
+        "sql-abfrage"
+      ]
+    }
+  ]
+}
