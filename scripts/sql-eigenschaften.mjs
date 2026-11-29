@@ -38,14 +38,26 @@ for (const name of readdirSync(ordner)) {
 }
 for (const s of ["SET enable_external_access = false", "SET lock_configuration = true"]) c.query(s);
 
-const wert = (v) => (typeof v === "bigint" ? Number(v) : v instanceof Object && "toString" in v ? String(v) : v);
+// eine Zelle wie die Runtime (sql-result.ts): Dezimalzahl als Zahl, große Ganzzahl als Zahl, Zahlen auf 12 Stellen
+const wert = (v, feld) => {
+  if (v === null || v === undefined) return null;
+  let x = v;
+  if (feld.type.typeId === 7) x = Number(`${v}`) / 10 ** (feld.type.scale ?? 0);
+  else if (typeof v === "bigint") x = Number(v);
+  else if (typeof v === "object")
+    x = JSON.stringify(v.toJSON?.() ?? v, (_k, p) => (typeof p === "bigint" ? Number(p) : p));
+  return typeof x === "number" ? Number(x.toPrecision(12)) : x;
+};
 function ausfuehren(datenbank, sql) {
   c.query(`SET search_path = '${datenbank}'`);
   c.query("BEGIN TRANSACTION");
   try {
     const t = c.query(sql);
     const spalten = t.schema.fields.length;
-    const zeilen = t.toArray().map((z) => JSON.stringify(Object.values(z.toJSON()).map(wert)));
+    const felder = t.schema.fields;
+    const zeilen = [];
+    for (let r = 0; r < t.numRows; r++)
+      zeilen.push(JSON.stringify(felder.map((f, i) => wert(t.getChildAt(i).get(r), f))));
     return { spalten, zeilen };
   } catch (e) {
     return { fehler: String(e.message).split("\n")[0] };
@@ -98,7 +110,8 @@ function ableiten(sql, sichtbar) {
   const spalten = /^SELECT ([a-z_]+), ([a-z_]+) /.exec(sql);
   if (spalten) varianten.add(sql.replace(spalten[0], `SELECT ${spalten[2]}, ${spalten[1]} `));
   // Zahlen um eins verschoben
-  for (const t of sql.matchAll(/\b\d+\b/g))
+  // (nicht die Stellen in DECIMAL(5,2): andere Stellen speichern dieselben Werte)
+  for (const t of sql.replace(/DECIMAL\(\d+,\d+\)/g, (m) => "#".repeat(m.length)).matchAll(/\b\d+\b/g))
     for (const d of [-1, 1])
       varianten.add(sql.slice(0, t.index) + (Number(t[0]) + d) + sql.slice(t.index + t[0].length));
   // die Zeilen der sichtbaren Lösung abgetippt
@@ -140,11 +153,19 @@ for (const a of aufgaben) {
     continue;
   }
   if (loesung.verdeckt.zeilen.length === 0) console.log(`WARNUNG „${a.solution}“: leeres Ergebnis auf ${a.hidden}`);
+  // Eine Aufgabe, die ihre Daten selbst anlegt (CREATE TABLE), hat auf beiden Datenbanken dasselbe Ergebnis: Abgetippte
+  // Werte kann dort keine verdeckte Datenbank erkennen. Das ist eine Grenze des Prüfens über das Ergebnis, kein Fehler.
+  const ohneDaten = gleich(loesung.sichtbar, loesung.verdeckt, a.order);
+  if (ohneDaten)
+    console.log(
+      "  Hinweis: Ergebnis auf beiden Datenbanken gleich (Daten aus der Aufgabe); abgetippte Werte nicht prüfbar",
+    );
   const falsch = [...ableiten(a.solution, loesung.sichtbar), ...(a.mistakes ?? []).map((m) => m.sql)];
   let gefangen = 0;
   for (const sql of falsch) {
     const s = gleich(ausfuehren(a.database, sql), loesung.sichtbar, a.order);
     const v = gleich(ausfuehren(a.hidden, sql), loesung.verdeckt, a.order);
+    if (s && v && ohneDaten && sql.startsWith("SELECT * FROM (VALUES")) continue;
     if (s && v) {
       console.log(`  gleichwertig oder zu schwach: ${sql}`);
       schwach++;

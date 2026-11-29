@@ -1,0 +1,254 @@
+# yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
+title:
+  de: Der Primärschlüssel
+  en: The primary key
+description:
+  de: "Wozu ein Primärschlüssel dient und wie du für eine Tabelle einen geeigneten wählst."
+  en: "What a primary key is for and how you choose a suitable one for a table."
+competencies: [primaerschluessel]
+blocks:
+  - type: section
+    id: einstieg
+    title:
+      de: Welche Paula?
+      en: Which Paula?
+    blocks:
+      - type: text
+        text:
+          de: |
+            **Ben:** Auf der Karte steht: „Paula hat ‚Die Insel aus Glas‘ ausgeliehen.“ Aber welche Paula?
+
+            **Selin:** Bei 600 Leserinnen und Lesern gibt es Paula sicher öfter.
+
+            **Frau Berg:** Genau. Jede Zeile braucht etwas, das nur sie hat.
+          en: |
+            **Ben:** The card says: “Paula borrowed ‘Die Insel aus Glas’.” But which Paula?
+
+            **Selin:** With 600 readers there's surely more than one Paula.
+
+            **Frau Berg:** Exactly. Each row needs something that only it has.
+      - type: text
+        text:
+          de: |
+            In einer Tabelle ist jede Zeile ein **Datensatz**, jede Spalte ein **Datenfeld**. Auf dieser Seite lernst du,
+            wie man jeden Datensatz sicher wiederfindet: mit einem Primärschlüssel.
+          en: |
+            In a table, each row is a **record** and each column is a **field**. On this page you learn how to find each
+            record again for sure: with a primary key.
+      - type: single-choice
+        id: welche-paula
+        text:
+          de: "Paula aus der 9b hat das Buch ausgeliehen. In der Tabelle mit den Datensätzen 17, 42, 108 und 231: Woran erkennt die Bibliothek genau diese eine Paula?"
+          en: "Paula from 9b borrowed the book. In the table with the records 17, 42, 108 and 231: how can the library tell exactly which Paula it is?"
+        material:
+          - type: table
+            caption:
+              de: Die Tabelle leser
+              en: The table leser
+            header:
+              - { de: leser_id, en: leser_id }
+              - { de: vorname, en: vorname }
+              - { de: klasse, en: klasse }
+            rows:
+              - [{ de: "17", en: "17" }, { de: Paula, en: Paula }, { de: 7a, en: 7a }]
+              - [{ de: "42", en: "42" }, { de: Paula, en: Paula }, { de: 9b, en: 9b }]
+              - [{ de: "108", en: "108" }, { de: Noah, en: Noah }, { de: 9b, en: 9b }]
+              - [{ de: "231", en: "231" }, { de: Paula, en: Paula }, { de: 9b, en: 9b }]
+        options:
+          - text: { de: "an der leser_id", en: "by the leser_id" }
+            correct: true
+            info:
+              de: "Jede leser_id kommt nur einmal vor. Steht auf der Karte die Nummer, ist klar, welche Paula es war."
+              en: "Each leser_id appears only once. If the card shows the number, it is clear which Paula it was."
+          - text: { de: "am Vornamen", en: "by the first name" }
+            correct: false
+            info:
+              de: "Paula steht dreimal in der Tabelle. Der Vorname allein reicht nicht."
+              en: "Paula appears three times in the table. The first name alone is not enough."
+          - text: { de: "an der Klasse", en: "by the class" }
+            correct: false
+            info:
+              de: "In der 9b sind viele Leserinnen und Leser, hier schon drei."
+              en: "There are many readers in 9b; here there are already three."
+          - text: { de: "an Vorname und Klasse zusammen", en: "by first name and class together" }
+            correct: false
+            info:
+              de: "Hier gibt es zwei Paulas in der 9b: 42 und 231. Auch zusammen ist das nicht eindeutig."
+              en: "There are two Paulas in 9b here: 42 and 231. Even together this is not unique."
+        explanation:
+          de: "Nur die leser_id ist in jedem Datensatz anders. Daran erkennt die Bibliothek jede Person sicher."
+          en: "Only the leser_id is different in every record. By it the library can tell every person apart for sure."
+  - type: section
+    id: erklaerung
+    title:
+      de: Was ein Primärschlüssel ist
+      en: What a primary key is
+    blocks:
+      - type: definition
+        term:
+          de: Primärschlüssel
+          en: primary key
+        explanation:
+          de: "Ein Datenfeld, dessen Wert jeden Datensatz einer Tabelle eindeutig macht. Kein Wert kommt zweimal vor, keiner bleibt leer."
+          en: "A field whose value identifies each record of a table uniquely. No value appears twice, none is left empty."
+      - type: text
+        text:
+          de: |
+            Ein guter Primärschlüssel
+
+            - ist in jedem Datensatz anders,
+            - ist nie leer,
+            - ändert sich nicht, auch wenn jemand umzieht oder die Klasse wechselt.
+
+            Namen, Titel und Klassen kommen oft doppelt vor. Darum bekommt jede Tabelle meist eine eigene Nummer wie
+            leser_id oder buch_id. Im Datenmodell ist der Primärschlüssel unterstrichen.
+          en: |
+            A good primary key
+
+            - is different in every record,
+            - is never empty,
+            - does not change, even when someone moves house or changes class.
+
+            Names, titles and classes often appear twice. That is why each table usually gets its own number, such as
+            leser_id or buch_id. In the data model the primary key is underlined.
+      - type: vue-component
+        component: DatenModell
+        props:
+          boxes:
+            - name: { de: Leser, en: Reader }
+              attributes:
+                - { name: { de: leser_id, en: leser_id }, key: true }
+                - { name: { de: vorname, en: vorname } }
+                - { name: { de: klasse, en: klasse } }
+            - name: { de: Buch, en: Book }
+              attributes:
+                - { name: { de: buch_id, en: buch_id }, key: true }
+                - { name: { de: titel, en: titel } }
+                - { name: { de: autor, en: autor } }
+                - { name: { de: genre, en: genre } }
+                - { name: { de: jahr, en: jahr } }
+                - { name: { de: seiten, en: seiten } }
+          words:
+            key: { de: Primärschlüssel, en: primary key }
+            foreign: { de: Fremdschlüssel, en: foreign key }
+            zahl: { de: ganze Zahl, en: integer }
+            kommazahl: { de: Kommazahl, en: decimal number }
+            text: { de: Text, en: text }
+            wahrheitswert: { de: Wahrheitswert, en: Boolean }
+        nojs:
+          de: |
+            Das Datenmodell mit zwei Objekttypen. Leser: leser_id (Primärschlüssel), vorname, klasse. Buch: buch_id
+            (Primärschlüssel), titel, autor, genre, jahr, seiten.
+          en: |
+            The data model with two entities. Reader: leser_id (primary key), vorname, klasse. Book: buch_id (primary
+            key), titel, autor, genre, jahr, seiten.
+  - type: section
+    id: beispiel
+    title:
+      de: Einen Schlüssel wählen
+      en: Choosing a key
+    blocks:
+      - type: text
+        text:
+          de: |
+            **Mia:** Und bei den Büchern? Der Titel ist doch eindeutig.
+
+            **Ali:** Nein! Zwei Bücher können gleich heißen. Und kauft die Bibliothek ein Buch zweimal, braucht jedes
+            Exemplar eine eigene buch_id.
+          en: |
+            **Mia:** And the books? The title is surely unique.
+
+            **Ali:** No! Two books can have the same title. And if the library buys a book twice, each copy needs its own
+            buch_id.
+      - type: multiple-choice
+        id: schluessel-buch
+        text:
+          de: "Die Bibliothek will von beliebten Büchern mehrere Exemplare kaufen. Welche Datenfelder eignen sich als Primärschlüssel für die Tabelle buch? Wähle alle passenden."
+          en: "The library wants to buy several copies of popular books. Which fields are suitable as the primary key of the table buch? Choose all that fit."
+        options:
+          - text:
+              { de: "buch_id, eine Nummer, die jedes Exemplar bekommt", en: "buch_id, a number that each copy gets" }
+            correct: true
+            info:
+              de: "Jedes Exemplar bekommt seine eigene Nummer. Sie ist eindeutig, nie leer und ändert sich nicht."
+              en: "Each copy gets its own number. It is unique, never empty and does not change."
+          - text:
+              {
+                de: "barcode, der Aufkleber mit Strichcode auf jedem Exemplar",
+                en: "barcode, the sticker with a barcode on each copy",
+              }
+            correct: true
+            info:
+              de: "Jeder Aufkleber ist anders. Auch er macht jedes Exemplar eindeutig."
+              en: "Every sticker is different. It also identifies each copy uniquely."
+          - text: { de: "titel, der Titel des Buches", en: "titel, the title of the book" }
+            correct: false
+            info:
+              de: "Mehrere Exemplare haben denselben Titel. Und zwei Bücher können gleich heißen."
+              en: "Several copies have the same title. And two books can have the same name."
+          - text: { de: "seiten, die Zahl der Seiten", en: "seiten, the number of pages" }
+            correct: false
+            info:
+              de: "Eine Zahl ist nicht automatisch ein Schlüssel. Viele Bücher haben gleich viele Seiten."
+              en: "A number is not a key just because it is a number. Many books have the same number of pages."
+        explanation:
+          de: "Ein Primärschlüssel muss für jedes Exemplar anders sein. Das schaffen nur Nummern, die die Bibliothek selbst vergibt."
+          en: "A primary key must be different for each copy. Only numbers that the library gives out itself manage that."
+  - type: section
+    id: uebung
+    title:
+      de: Übung
+      en: Exercise
+    blocks:
+      - type: true-false
+        id: schluessel-doppelt
+        text:
+          de: "In einer Tabelle dürfen zwei Datensätze denselben Wert im Primärschlüssel haben, wenn sie sonst verschieden sind."
+          en: "In a table, two records may have the same value in the primary key if they differ in other fields."
+        answer: false
+        explanation:
+          de: "Der Primärschlüssel muss in jedem Datensatz anders sein, egal was in den anderen Datenfeldern steht."
+          en: "The primary key must be different in every record, whatever is in the other fields."
+      - type: number
+        id: schluessel-werte
+        text:
+          de: "Die Tabelle leser hat 600 Datensätze. leser_id ist der Primärschlüssel. Wie viele verschiedene Werte stehen in der Spalte leser_id?"
+          en: "The table leser has 600 records. leser_id is the primary key. How many different values are in the column leser_id?"
+        answer: 600
+        tolerance: 0
+        mistakes:
+          - answer: 1
+            message:
+              de: "Dann hätten alle denselben Schlüssel. Ein Primärschlüssel ist aber in jedem Datensatz anders."
+              en: "Then everybody would have the same key. But a primary key is different in every record."
+          - answer: 599
+            message:
+              de: "Es gibt keinen Datensatz ohne Schlüssel: Auch der erste und der letzte haben einen eigenen Wert."
+              en: "No record is without a key: the first and the last one have a value of their own too."
+        hint:
+          de: Jeder Datensatz hat einen eigenen Wert, und keiner kommt zweimal vor.
+          en: Each record has a value of its own, and none appears twice.
+        explanation:
+          de: "600 Datensätze, jeder mit einem anderen Schlüssel: 600 verschiedene Werte."
+          en: "600 records, each with a different key: 600 different values."
+      - type: matching
+        id: schluessel-eignung
+        text:
+          de: "Die Schule plant eine Tabelle schueler. Warum taugen diese Datenfelder nicht als Primärschlüssel?"
+          en: "The school is planning a table schueler (students). Why are these fields no good as the primary key?"
+        pairs:
+          - left: { de: nachname, en: surname }
+            right: { de: kommt doppelt vor, en: can appear twice }
+          - left: { de: klasse, en: class }
+            right: { de: ändert sich jedes Jahr, en: changes every year }
+          - left: { de: handynummer, en: mobile number }
+            right: { de: kann fehlen, en: can be missing }
+        explanation:
+          de: "Ein Primärschlüssel ist eindeutig, nie leer und bleibt gleich. Jedes dieser Felder verletzt eine dieser Regeln."
+          en: "A primary key is unique, never empty and stays the same. Each of these fields breaks one of these rules."
+      - type: text
+        text:
+          de: |
+            **Jona:** Dann legen wir jetzt die Tabellen an, jede mit ihrem Schlüssel. Das kommt auf der nächsten Seite.
+          en: |
+            **Jona:** Then let's create the tables now, each with its key. That's on the next page.

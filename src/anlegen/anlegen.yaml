@@ -1,0 +1,319 @@
+# yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
+title:
+  de: Eine Tabelle anlegen
+  en: Creating a table
+description:
+  de: "Mit CREATE TABLE eine Tabelle mit Datentypen und Primärschlüssel anlegen und mit INSERT Datensätze eingeben."
+  en: "Creating a table with data types and a primary key using CREATE TABLE, and entering records using INSERT."
+competencies: [datenbank-anlegen]
+blocks:
+  - type: section
+    id: einstieg
+    title:
+      de: Eine Liste für Buchwünsche
+      en: A list of book wishes
+    blocks:
+      - type: text
+        text:
+          de: |
+            **Mia:** Ich hätte gern neue Bücher. Kann die Bibliothek unsere Wünsche sammeln?
+
+            **Frau Berg:** Gern. Legt dafür eine eigene Tabelle wunsch an: eine Nummer, den Titel und den Preis.
+
+            **Jona:** Die Nummer ist der Primärschlüssel. Und der Preis hat Cent, also eine Kommazahl.
+          en: |
+            **Mia:** I'd like some new books. Can the library collect our wishes?
+
+            **Frau Berg:** Sure. Create a table of your own for that, called wunsch (wish): a number, the title and the
+            price.
+
+            **Jona:** The number is the primary key. And the price has cents, so it's a decimal number.
+      - type: text
+        text:
+          de: |
+            Eine **Tabelle** hat Spalten, die **Datenfelder**, und Zeilen, die **Datensätze**. Jedes Datenfeld hat einen
+            **Datentyp**. Auf dieser Seite legst du in einem **Datenbanksystem** eine Tabelle an und gibst Datensätze
+            ein.
+          en: |
+            A **table** has columns, the **fields**, and rows, the **records**. Each field has a **data type**. On this
+            page you create a table in a **database management system** and enter records.
+      - type: matching
+        id: typ-und-wert
+        text:
+          de: "Welcher Datentyp in SQL passt zu welchem Wert?"
+          en: "Which data type in SQL fits which value?"
+        pairs:
+          - left: { de: "INTEGER (ganze Zahl)", en: "INTEGER (integer)" }
+            right: { de: "42", en: "42" }
+          - left: { de: "DECIMAL(5,2) (Kommazahl)", en: "DECIMAL(5,2) (decimal)" }
+            right: { de: "12.95", en: "12.95" }
+          - left: { de: "VARCHAR (Text)", en: "VARCHAR (text)" }
+            right: { de: "'Krimi'", en: "'Krimi'" }
+          - left: { de: "BOOLEAN (Wahrheitswert)", en: "BOOLEAN (Boolean)" }
+            right: { de: "true", en: "true" }
+        explanation:
+          de:
+            "Ganze Zahlen ohne Komma, Kommazahlen mit Punkt, Text in einfachen Anführungszeichen, Wahrheitswerte als true oder
+            false."
+          en: "Integers without a point, decimal numbers with a point, text in single quotes, Booleans as true or false."
+  - type: section
+    id: erklaerung
+    title:
+      de: CREATE TABLE und INSERT
+      en: CREATE TABLE and INSERT
+    blocks:
+      - type: code
+        language: sql
+        code: |
+          CREATE TABLE wunsch (
+            wunsch_id INTEGER PRIMARY KEY,
+            titel VARCHAR,
+            preis DECIMAL(5,2)
+          );
+          INSERT INTO wunsch VALUES (1, 'Die Nacht der Füchse', 12.95);
+          SELECT * FROM wunsch;
+        caption:
+          de: Die Tabelle wunsch anlegen, einen Wunsch eintragen und die Tabelle zeigen
+          en: Creating the table wunsch, entering one wish and showing the table
+      - type: text
+        text:
+          de: |
+            - **CREATE TABLE** legt die Tabelle an. In Klammern stehen die Datenfelder, jedes mit seinem Datentyp.
+              **PRIMARY KEY** macht wunsch_id zum Primärschlüssel.
+            - **DECIMAL(5,2)** heißt: höchstens 5 Ziffern, davon 2 nach dem Punkt. So passt 999.99 hinein.
+            - **INSERT INTO … VALUES** trägt einen Datensatz ein. Die Werte stehen in derselben Reihenfolge wie die
+              Datenfelder.
+            - **SELECT * FROM wunsch** zeigt die ganze Tabelle. Mehr zu SELECT lernst du später.
+
+            Hier beginnt jede Ausführung wieder mit der Bibliothek, wie sie am Anfang war. Darum stehen alle drei
+            Anweisungen zusammen in einem Feld.
+          en: |
+            - **CREATE TABLE** creates the table. The fields go in brackets, each with its data type. **PRIMARY KEY**
+              makes wunsch_id the primary key.
+            - **DECIMAL(5,2)** means: at most 5 digits, 2 of them after the point. So 999.99 fits.
+            - **INSERT INTO … VALUES** enters a record. The values come in the same order as the fields.
+            - **SELECT * FROM wunsch** shows the whole table. You learn more about SELECT later.
+
+            Here every run starts again from the library as it was at the beginning. That is why all three statements
+            go together in one field.
+      - type: vue-component
+        component: SqlFeld
+        props:
+          database: bibliothek
+          query: "CREATE TABLE wunsch (
+
+            \  wunsch_id INTEGER PRIMARY KEY,
+
+            \  titel VARCHAR,
+
+            \  preis DECIMAL(5,2)
+
+            );
+
+            INSERT INTO wunsch VALUES (1, 'Die Nacht der Füchse', 12.95);
+
+            INSERT INTO wunsch VALUES (1, 'Robo und Rita', 8.50);
+
+            SELECT * FROM wunsch;"
+          hint:
+            de:
+              "Führe die Anweisungen aus. Die Datenbank meldet einen Fehler: Zwei Wünsche haben die Nummer 1. Ändere die zweite 1
+              in eine 2 und führe sie noch einmal aus."
+            en:
+              "Run the statements. The database reports an error: two wishes have the number 1. Change the second 1 to a 2 and run
+              them again."
+        nojs:
+          de: |
+            Ein Feld mit Anweisungen, die die Tabelle wunsch anlegen und zwei Wünsche mit derselben Nummer 1 eintragen.
+            Die Datenbank meldet einen Fehler, weil der Primärschlüssel doppelt wäre. Mit der Nummer 2 beim zweiten
+            Wunsch zeigt die Tabelle beide Wünsche.
+          en: |
+            A field with statements that create the table wunsch and enter two wishes with the same number 1. The
+            database reports an error, because the primary key would appear twice. With the number 2 for the second
+            wish, the table shows both wishes.
+      - type: note
+        title:
+          de: Merke
+          en: Remember
+        blocks:
+          - type: text
+            text:
+              de: |
+                Der Fehler ist kein Absturz. Der Primärschlüssel schützt die Tabelle: Die Datenbank nimmt keinen
+                Datensatz an, dessen Schlüssel es schon gibt.
+              en: |
+                The error is not a crash. The primary key protects the table: the database does not accept a record
+                whose key already exists.
+  - type: section
+    id: beispiel
+    title:
+      de: Werte richtig eintragen
+      en: Entering values correctly
+    blocks:
+      - type: single-choice
+        id: insert-richtig
+        text:
+          de:
+            "Die Tabelle wunsch hat die Datenfelder wunsch_id (INTEGER), titel (VARCHAR) und preis (DECIMAL(5,2)). Welche
+            Anweisung trägt den Wunsch 3, „Torjäger“ für 9,90 € richtig ein?"
+          en:
+            "The table wunsch has the fields wunsch_id (INTEGER), titel (VARCHAR) and preis (DECIMAL(5,2)). Which statement
+            correctly enters wish 3, “Torjäger”, for €9.90?"
+        options:
+          - text:
+              de: INSERT INTO wunsch VALUES (3, 'Torjäger', 9.90);
+              en: INSERT INTO wunsch VALUES (3, 'Torjäger', 9.90);
+            correct: true
+            info:
+              de: "Die Werte stehen in der Reihenfolge der Datenfelder, der Text in Anführungszeichen, der Preis mit Punkt."
+              en: "The values are in the order of the fields, the text in quotes, the price with a point."
+          - text:
+              de: INSERT INTO wunsch VALUES ('Torjäger', 3, 9.90);
+              en: INSERT INTO wunsch VALUES ('Torjäger', 3, 9.90);
+            correct: false
+            info:
+              de: "Die Reihenfolge stimmt nicht: Zuerst kommt wunsch_id, eine ganze Zahl. 'Torjäger' ist keine Zahl."
+              en: "The order is wrong: wunsch_id, an integer, comes first. 'Torjäger' is not a number."
+          - text:
+              de: INSERT INTO wunsch VALUES (3, 'Torjäger', 9,90);
+              en: INSERT INTO wunsch VALUES (3, 'Torjäger', 9,90);
+            correct: false
+            info:
+              de: "Mit 9,90 liest die Datenbank zwei Werte, 9 und 90, also vier statt drei. Kommazahlen stehen mit Punkt."
+              en: "With 9,90 the database reads two values, 9 and 90, so four instead of three. Decimal numbers use a point."
+          - text:
+              de: INSERT INTO wunsch VALUES (3, Torjäger, 9.90);
+              en: INSERT INTO wunsch VALUES (3, Torjäger, 9.90);
+            correct: false
+            info:
+              de: "Ohne Anführungszeichen hält die Datenbank Torjäger für den Namen einer Spalte. Text steht in '…'."
+              en: "Without quotes the database reads Torjäger as the name of a column. Text goes in '…'."
+        explanation:
+          de:
+            "Bei VALUES zählt die Reihenfolge der Datenfelder. Text braucht einfache Anführungszeichen, Kommazahlen einen
+            Punkt."
+          en: "With VALUES the order of the fields counts. Text needs single quotes, decimal numbers a point."
+  - type: section
+    id: uebung
+    title:
+      de: Übung
+      en: Exercise
+    blocks:
+      - type: text
+        text:
+          de: |
+            Schreibe jedes Mal alles in ein Feld: CREATE TABLE, INSERT und am Ende SELECT * FROM mit dem Namen der
+            Tabelle.
+          en: |
+            Each time, write everything in one field: CREATE TABLE, INSERT and at the end SELECT * FROM with the name of
+            the table.
+      - type: vue-component
+        component: SqlUebung
+        props:
+          database: bibliothek
+          hidden: bibliothek-verdeckt
+          tasks:
+            - task:
+                de:
+                  "Lege die Tabelle wunsch an: wunsch_id (ganze Zahl, Primärschlüssel), titel (Text), preis (Kommazahl mit 2 Stellen
+                  nach dem Punkt). Trage den Wunsch 1 ein: „Die Nacht der Füchse“ für 12,95 €. Zeige dann die Tabelle."
+                en:
+                  "Create the table wunsch: wunsch_id (integer, primary key), titel (text), preis (decimal number with 2 digits after
+                  the point). Enter wish 1: “Die Nacht der Füchse” for €12.95. Then show the table."
+              solution:
+                "CREATE TABLE wunsch (wunsch_id INTEGER PRIMARY KEY, titel VARCHAR, preis DECIMAL(5,2)); INSERT INTO wunsch
+                VALUES (1, 'Die Nacht der Füchse', 12.95); SELECT * FROM wunsch;"
+              mistakes:
+                - sql:
+                    "CREATE TABLE wunsch (wunsch_id INTEGER PRIMARY KEY, titel VARCHAR, preis INTEGER); INSERT INTO wunsch VALUES (1,
+                    'Die Nacht der Füchse', 12.95); SELECT * FROM wunsch;"
+                  message:
+                    de: "Der Preis steht als 13 in der Tabelle: INTEGER speichert nur ganze Zahlen. Für Cent brauchst du DECIMAL(5,2)."
+                    en: "The price is stored as 13: INTEGER only stores whole numbers. For cents you need DECIMAL(5,2)."
+                - sql:
+                    "CREATE TABLE wunsch (wunsch_id INTEGER PRIMARY KEY, titel VARCHAR, preis DECIMAL(5,2)); INSERT INTO wunsch VALUES
+                    (1, 'Die Nacht der Füchse', 12.95);"
+                  message:
+                    de:
+                      "Die Datenbank zeigt nur, wie viele Zeilen sie eingetragen hat. Hänge SELECT * FROM wunsch; an, dann siehst du die
+                      Tabelle."
+                    en: "The database only shows how many rows it entered. Add SELECT * FROM wunsch; and you see the table."
+            - task:
+                de:
+                  "Lege die Tabelle wunsch an wie eben. Trage zwei Wünsche ein: Nummer 1 „Kalle Komet“ für 8,50 € und Nummer 2 „Die
+                  Reise unter dem Eis“ für 14,90 €. Zeige dann die Tabelle."
+                en:
+                  "Create the table wunsch as before. Enter two wishes: number 1 “Kalle Komet” for €8.50 and number 2 “Die Reise unter
+                  dem Eis” for €14.90. Then show the table."
+              solution:
+                "CREATE TABLE wunsch (wunsch_id INTEGER PRIMARY KEY, titel VARCHAR, preis DECIMAL(5,2)); INSERT INTO wunsch
+                VALUES (1, 'Kalle Komet', 8.50), (2, 'Die Reise unter dem Eis', 14.90); SELECT * FROM wunsch;"
+              mistakes:
+                - sql:
+                    "CREATE TABLE wunsch (wunsch_id INTEGER PRIMARY KEY, titel VARCHAR, preis INTEGER); INSERT INTO wunsch VALUES (1,
+                    'Kalle Komet', 8.50), (2, 'Die Reise unter dem Eis', 14.90); SELECT * FROM wunsch;"
+                  message:
+                    de: "Die Preise stehen als ganze Zahlen in der Tabelle: INTEGER rundet. Für Cent brauchst du DECIMAL(5,2)."
+                    en: "The prices are stored as whole numbers: INTEGER rounds. For cents you need DECIMAL(5,2)."
+                - sql:
+                    "CREATE TABLE wunsch (wunsch_id INTEGER PRIMARY KEY, titel VARCHAR, preis DECIMAL(5,2)); INSERT INTO wunsch VALUES
+                    (1, 'Kalle Komet', 8.50); SELECT * FROM wunsch;"
+                  message:
+                    de:
+                      "Es fehlt ein Wunsch. Trage beide ein: mit zwei INSERT oder mit zwei Klammern nach VALUES, durch ein Komma
+                      getrennt."
+                    en:
+                      "One wish is missing. Enter both: with two INSERT statements or with two brackets after VALUES, separated by a
+                      comma."
+            - task:
+                de:
+                  "Die Bibliothek gibt Ausweise aus. Lege die Tabelle ausweis an: ausweis_id (ganze Zahl, Primärschlüssel), vorname
+                  (Text), bezahlt (Wahrheitswert). Trage ein: 1, Lea, hat bezahlt; 2, Tom, hat nicht bezahlt. Zeige dann
+                  die Tabelle."
+                en:
+                  "The library gives out cards. Create the table ausweis (card): ausweis_id (integer, primary key), vorname (text),
+                  bezahlt (Boolean: has paid). Enter: 1, Lea, has paid; 2, Tom, has not paid. Then show the table."
+              solution:
+                "CREATE TABLE ausweis (ausweis_id INTEGER PRIMARY KEY, vorname VARCHAR, bezahlt BOOLEAN); INSERT INTO ausweis
+                VALUES (1, 'Lea', true), (2, 'Tom', false); SELECT * FROM ausweis;"
+              mistakes:
+                - sql:
+                    "CREATE TABLE ausweis (ausweis_id INTEGER PRIMARY KEY, vorname VARCHAR, bezahlt VARCHAR); INSERT INTO ausweis
+                    VALUES (1, 'Lea', 'ja'), (2, 'Tom', 'nein'); SELECT * FROM ausweis;"
+                  message:
+                    de: "„Bezahlt oder nicht“ ist ein Wahrheitswert: Typ BOOLEAN, Werte true und false, ohne Anführungszeichen."
+                    en: "“Paid or not” is a Boolean: type BOOLEAN, values true and false, without quotes."
+                - sql:
+                    "CREATE TABLE ausweis (ausweis_id INTEGER PRIMARY KEY, vorname VARCHAR, bezahlt BOOLEAN); INSERT INTO ausweis
+                    VALUES (1, 'Lea', false), (2, 'Tom', true); SELECT * FROM ausweis;"
+                  message:
+                    de: "Die Werte sind vertauscht: Lea hat bezahlt (true), Tom nicht (false)."
+                    en: "The values are swapped: Lea has paid (true), Tom has not (false)."
+        examples:
+          accepted:
+            - seed: 1
+              answer:
+                "create table wunsch (wunsch_id integer primary key, titel varchar, preis decimal(5,2)); insert into wunsch
+                values (1, 'Die Nacht der Füchse', 12.95); select * from wunsch"
+            - seed: 2
+              answer:
+                "CREATE TABLE wunsch (wunsch_id INTEGER PRIMARY KEY, titel VARCHAR, preis DECIMAL(5,2)); INSERT INTO wunsch
+                VALUES (1, 'Kalle Komet', 8.5); INSERT INTO wunsch VALUES (2, 'Die Reise unter dem Eis', 14.9); SELECT *
+                FROM wunsch;"
+          rejected:
+            - seed: 1
+              answer:
+                "CREATE TABLE wunsch (wunsch_id INTEGER PRIMARY KEY, titel VARCHAR, preis INTEGER); INSERT INTO wunsch VALUES
+                (1, 'Die Nacht der Füchse', 12.95); SELECT * FROM wunsch;"
+            - seed: 3
+              answer:
+                "CREATE TABLE ausweis (ausweis_id INTEGER PRIMARY KEY, vorname VARCHAR, bezahlt VARCHAR); INSERT INTO ausweis
+                VALUES (1, 'Lea', 'ja'), (2, 'Tom', 'nein'); SELECT * FROM ausweis;"
+      - type: text
+        text:
+          de: |
+            **Selin:** Die Tabellen stehen. Jetzt will ich darin suchen: nur die Krimis, nur die dicken Bücher. Dafür
+            brauchen wir Bedingungen.
+          en: |
+            **Selin:** The tables are there. Now I want to search them: only the crime novels, only the thick books. For
+            that we need conditions.

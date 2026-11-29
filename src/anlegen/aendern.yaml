@@ -1,0 +1,236 @@
+# yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
+title:
+  de: Datensätze ändern und löschen
+  en: Changing and deleting records
+description:
+  de: "Mit UPDATE Datensätze ändern und mit DELETE löschen, immer mit WHERE: Ohne WHERE trifft es alle Datensätze."
+  en: "Changing records with UPDATE and deleting them with DELETE, always with WHERE: without WHERE it hits every record."
+competencies: [datenbank-anlegen]
+blocks:
+  - type: section
+    id: einstieg
+    title:
+      de: Lea wechselt die Klasse
+      en: Lea changes class
+    blocks:
+      - type: text
+        text:
+          de: |
+            **Lea:** Ich bin jetzt in der 9c. Steht das schon in der Datenbank?
+
+            **Jona:** Noch nicht. Ich ändere deine Klasse.
+
+            **Ben:** Aber pass auf, dass du nicht alle in die 9c steckst!
+          en: |
+            **Lea:** I'm in 9c now. Is that in the database yet?
+
+            **Jona:** Not yet. I'll change your class.
+
+            **Ben:** But be careful not to put everybody in 9c!
+      - type: text
+        text:
+          de: |
+            Du kannst schon Tabellen anlegen, **Datensätze** eintragen und mit Abfragen suchen. Auf dieser Seite änderst
+            und löschst du Datensätze. Dafür brauchst du WHERE wie bei Abfragen.
+          en: |
+            You can already create tables, enter **records** and search them with queries. On this page you change and
+            delete records. For that you need WHERE, as in queries.
+      - type: matching
+        id: anweisungen
+        text:
+          de: Was macht jede Anweisung mit den Datensätzen einer Tabelle?
+          en: What does each statement do with the records of a table?
+        pairs:
+          - left: { de: INSERT, en: INSERT }
+            right: { de: trägt neue ein, en: enters new ones }
+          - left: { de: UPDATE, en: UPDATE }
+            right: { de: ändert Werte, en: changes values }
+          - left: { de: DELETE, en: DELETE }
+            right: { de: löscht sie, en: deletes them }
+          - left: { de: SELECT, en: SELECT }
+            right: { de: liest nur, en: only reads }
+        explanation:
+          de: "INSERT, UPDATE und DELETE ändern die Tabelle. SELECT liest nur und gibt eine Ergebnistabelle zurück."
+          en: "INSERT, UPDATE and DELETE change the table. SELECT only reads and gives back a result table."
+  - type: section
+    id: erklaerung
+    title:
+      de: UPDATE und DELETE
+      en: UPDATE and DELETE
+    blocks:
+      - type: code
+        language: sql
+        code: |
+          UPDATE leser
+          SET klasse = '9c'
+          WHERE leser_id = 7;
+
+          DELETE FROM buch
+          WHERE buch_id = 8;
+        caption:
+          de: Leas Klasse ändern (sie hat die leser_id 7) und das Buch 8 löschen
+          en: Changing Lea's class (her leser_id is 7) and deleting book 8
+      - type: text
+        text:
+          de: |
+            - **UPDATE … SET** ändert ein Datenfeld. **WHERE** sagt, in welchen Datensätzen.
+            - **DELETE FROM** löscht ganze Datensätze. Auch hier sagt **WHERE**, welche.
+            - Mit dem **Primärschlüssel** im WHERE triffst du genau einen Datensatz.
+
+            **Ohne WHERE** trifft es alle Datensätze der Tabelle. In einem echten Datenbanksystem ist die Änderung dann
+            gespeichert. Hier beginnt jede Ausführung wieder mit der Bibliothek vom Anfang, damit du nichts kaputt
+            machen kannst.
+          en: |
+            - **UPDATE … SET** changes a field. **WHERE** says in which records.
+            - **DELETE FROM** deletes whole records. Here too, **WHERE** says which ones.
+            - With the **primary key** in WHERE you hit exactly one record.
+
+            **Without WHERE** it hits every record of the table. In a real database management system the change is
+            then stored. Here every run starts again from the library as it was at the beginning, so you cannot break
+            anything.
+      - type: vue-component
+        component: SqlFeld
+        props:
+          database: bibliothek
+          query: "DELETE FROM buch;\nSELECT COUNT(*) FROM buch;"
+          hint:
+            de: "Führe die Anweisungen aus: DELETE ohne WHERE löscht alle 12 Bücher. Lösche dann die erste Zeile und führe nur SELECT COUNT(*) FROM buch; aus."
+            en: "Run the statements: DELETE without WHERE deletes all 12 books. Then delete the first line and run only SELECT COUNT(*) FROM buch;."
+        nojs:
+          de: |
+            Ein Feld mit DELETE FROM buch; und SELECT COUNT(*) FROM buch;. Die Ergebnistabelle zeigt 0: Ohne WHERE sind
+            alle 12 Bücher gelöscht. Bei der nächsten Ausführung sind sie wieder da.
+          en: |
+            A field with DELETE FROM buch; and SELECT COUNT(*) FROM buch;. The result table shows 0: without WHERE all 12
+            books are deleted. On the next run they are back.
+  - type: section
+    id: beispiel
+    title:
+      de: Was trifft die Anweisung?
+      en: What does the statement hit?
+    blocks:
+      - type: single-choice
+        id: update-ohne-where
+        text:
+          de: "Die Tabelle leser hat 8 Datensätze. Was macht UPDATE leser SET klasse = '9c'; ohne WHERE?"
+          en: "The table leser has 8 records. What does UPDATE leser SET klasse = '9c'; do without WHERE?"
+        options:
+          - text:
+              { de: "Alle 8 Leserinnen und Leser sind danach in der 9c.", en: "All 8 readers are in 9c afterwards." }
+            correct: true
+            info:
+              de: "Ohne WHERE gilt SET für jeden Datensatz der Tabelle."
+              en: "Without WHERE, SET applies to every record of the table."
+          - text: { de: "Nur Lea ist danach in der 9c.", en: "Only Lea is in 9c afterwards." }
+            correct: false
+            info:
+              de: "Die Datenbank weiß nicht, dass Lea gemeint ist. Das muss im WHERE stehen."
+              en: "The database does not know that Lea is meant. That must be in WHERE."
+          - text:
+              {
+                de: "Die Datenbank meldet einen Fehler, weil WHERE fehlt.",
+                en: "The database reports an error because WHERE is missing.",
+              }
+            correct: false
+            info:
+              de: "WHERE ist bei UPDATE erlaubt, aber nicht nötig. Ohne WHERE meldet die Datenbank keinen Fehler."
+              en: "WHERE is allowed in UPDATE, but not required. Without WHERE the database reports no error."
+          - text:
+              {
+                de: "Die Datenbank legt einen neuen Datensatz mit der Klasse 9c an.",
+                en: "The database adds a new record with the class 9c.",
+              }
+            correct: false
+            info:
+              de: "Neue Datensätze trägt INSERT ein. UPDATE ändert nur vorhandene."
+              en: "New records are entered with INSERT. UPDATE only changes existing ones."
+        explanation:
+          de: "UPDATE ohne WHERE ändert jeden Datensatz. Darum steht bei UPDATE und DELETE fast immer ein WHERE."
+          en: "UPDATE without WHERE changes every record. That is why UPDATE and DELETE almost always have a WHERE."
+      - type: true-false
+        id: delete-ganzer-datensatz
+        text:
+          de: "DELETE FROM buch WHERE buch_id = 3; löscht nur den Wert im Datenfeld buch_id. Titel und Autor bleiben stehen."
+          en: "DELETE FROM buch WHERE buch_id = 3; deletes only the value in the field buch_id. Title and author stay."
+        answer: false
+        explanation:
+          de: "DELETE löscht immer den ganzen Datensatz, also die ganze Zeile mit allen Datenfeldern."
+          en: "DELETE always deletes the whole record, that is the whole row with all its fields."
+  - type: section
+    id: uebung
+    title:
+      de: Übung
+      en: Exercise
+    blocks:
+      - type: text
+        text:
+          de: |
+            Schreibe die Änderung und danach eine Abfrage, die das Ergebnis zeigt, beides in ein Feld. Zum Prüfen läuft
+            beides auch auf einer Bibliothek, die du nicht siehst.
+          en: |
+            Write the change and then a query that shows the result, both in one field. To check it, both also run on a
+            library that you do not see.
+      - type: vue-component
+        component: SqlUebung
+        props:
+          database: bibliothek
+          hidden: bibliothek-verdeckt
+          tasks:
+            - task:
+                de: "Lea (leser_id 7) wechselt in die 9c. Ändere ihre Klasse. Zeige danach vorname und klasse aller Leserinnen und Leser."
+                en: "Lea (leser_id 7) moves to 9c. Change her class (klasse). Then show vorname and klasse of all readers."
+              solution: "UPDATE leser SET klasse = '9c' WHERE leser_id = 7; SELECT vorname, klasse FROM leser;"
+              mistakes:
+                - sql: "UPDATE leser SET klasse = '9c'; SELECT vorname, klasse FROM leser;"
+                  message:
+                    de: "Jetzt sind alle in der 9c: Ohne WHERE ändert UPDATE jeden Datensatz. Sag mit WHERE, welcher gemeint ist."
+                    en: "Now everybody is in 9c: without WHERE, UPDATE changes every record. Say with WHERE which one is meant."
+                - sql: "SELECT vorname, klasse FROM leser;"
+                  message:
+                    de: "Die Abfrage zeigt die Tabelle, aber Lea ist noch in der 9b. Ändere zuerst ihre Klasse mit UPDATE."
+                    en: "The query shows the table, but Lea is still in 9b. First change her class with UPDATE."
+            - task:
+                de: "Die Bibliothek nennt das genre Science-Fiction ab jetzt SciFi. Ändere das bei allen Büchern. Zeige danach Titel und genre aller Bücher mit dem genre SciFi."
+                en: "From now on the library calls the genre Science-Fiction SciFi. Change it for all books. Then show the title and genre of all books with the genre SciFi."
+              solution: "UPDATE buch SET genre = 'SciFi' WHERE genre = 'Science-Fiction'; SELECT titel, genre FROM buch WHERE genre = 'SciFi';"
+              mistakes:
+                - sql: "UPDATE buch SET genre = 'SciFi'; SELECT titel, genre FROM buch WHERE genre = 'SciFi';"
+                  message:
+                    de: "Jetzt ist jedes Buch SciFi: Ohne WHERE ändert UPDATE alle Datensätze. Ändere nur die mit dem genre Science-Fiction."
+                    en: "Now every book is SciFi: without WHERE, UPDATE changes all records. Change only those with the genre Science-Fiction."
+            - task:
+                de: "Alle Comics werden aussortiert. Lösche alle Bücher mit dem genre Comic. Zeige danach, wie viele Bücher übrig sind."
+                en: "All comics (Comic) are taken out. Delete all books with the genre Comic. Then show how many books are left."
+              solution: "DELETE FROM buch WHERE genre = 'Comic'; SELECT COUNT(*) FROM buch;"
+              mistakes:
+                - sql: "DELETE FROM buch; SELECT COUNT(*) FROM buch;"
+                  message:
+                    de: "Es ist kein Buch mehr übrig: Ohne WHERE löscht DELETE alle Datensätze. Lösche nur die Comics."
+                    en: "No book is left: without WHERE, DELETE deletes all records. Delete only the comics."
+                - sql: "DELETE FROM buch WHERE genre <> 'Comic'; SELECT COUNT(*) FROM buch;"
+                  message:
+                    de: "Du hast alle Bücher außer den Comics gelöscht. Gelöscht werden sollen die Comics: genre = 'Comic'."
+                    en: "You deleted all books except the comics. The comics are the ones to delete: genre = 'Comic'."
+        examples:
+          accepted:
+            - seed: 1
+              answer: "UPDATE leser SET klasse = '9c' WHERE vorname = 'Lea'; SELECT vorname, klasse FROM leser;"
+            - seed: 3
+              answer: "DELETE FROM buch WHERE genre = 'Comic'; SELECT COUNT(buch_id) FROM buch"
+          rejected:
+            - seed: 1
+              answer: "UPDATE leser SET klasse = '9c'; SELECT vorname, klasse FROM leser;"
+            - seed: 3
+              answer: "DELETE FROM buch; SELECT COUNT(*) FROM buch;"
+      - type: text
+        text:
+          de: |
+            **Mia:** In der alten Ausleihliste steht Lea aber noch zweimal, mit zwei verschiedenen Klassen. Welche stimmt
+            denn jetzt?
+
+            **Frau Berg:** Gute Frage. Darum geht es im nächsten Kapitel.
+          en: |
+            **Mia:** But in the old loan list Lea is still there twice, with two different classes. Which one is right
+            now?
+
+            **Frau Berg:** Good question. That's what the next chapter is about.

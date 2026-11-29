@@ -5,4 +5,4 @@ title:
 summary:
   de: Die 9b legt Tabellen mit Schlüsseln an, ändert Datensätze und sucht mit SQL im Bestand der Bibliothek.
   en: Class 9b creates tables with keys, changes records and searches the library's stock with SQL.
-pages: [bedingungen, abfragen]
+pages: [primaerschluessel, anlegen, bedingungen, abfragen, zaehlen, aendern]

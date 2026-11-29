@@ -42,6 +42,8 @@ da sind, wie Tabellen mit Schlüsseln aufgebaut sind und wie verknüpfte Tabelle
 - Fehlermeldungen der Datenbank sind englisch: typische Fehler bekommen eigene Hinweise in de und en.
 - Datensätze selbst erzeugt (scripts/datensaetze.mjs, festes Seed), klein für die ersten Seiten, groß (3000 Bücher) für Abfragen und Zählen; verdeckte Datenbanken mit Grenzwerten, geprüft mit scripts/sql-eigenschaften.mjs.
 - Musterseite: `abfragen` (Kapitel 2). (Orchestrator)
+- Reihenfolge Kapitel 2 geändert: primaerschluessel, anlegen, bedingungen, abfragen, zaehlen, aendern. Grund: UPDATE/DELETE brauchen WHERE, das erst auf abfragen kommt; aendern leitet mit Leas Klassenwechsel zur Redundanz in Kapitel 3 über. (guess)
+- CREATE-TABLE-Aufgaben prüfen nur das Ergebnis: Werte, die jemand mit SELECT … VALUES abtippt, erkennt keine verdeckte Datenbank (die Daten stammen aus der Aufgabe). Hingenommen; das Skript meldet es als Hinweis. (guess)
 - Kein `scope`: keine `open-task`, kein eigenes Material des Auftraggebers; der Tutor folgt den Seiten.
 
 ## Notes
@@ -215,11 +217,12 @@ da sind, wie Tabellen mit Schlüsseln aufgebaut sind und wie verknüpfte Tabelle
 - [x] Decide whether the app needs `scope`, as "`scope`" in
       `.agents/skills/lernapps-explainer/references/structure.md` says. Write the choice under "Key decisions".
 - [x] Grundlagen: engines: [sql], duckdb-wasm 1.32.0, scripts/datensaetze.mjs und scripts/sql-eigenschaften.mjs, die vier Datenbanken, Komponenten SqlUebung, SqlFeld, DatenModell mit Tests; zeigt: Build läuft, Eigenschaftstest grün
-- [ ] Musterseite anlegen/abfragen (de+en): SELECT/FROM/WHERE, AND/OR/NOT, LIKE, Abfragen lesen und schreiben auf kleinem und großem Bestand; zeigt: alle Übungen, Text ohne JS, ohne WebAssembly, 360/1280 px
+- [x] Musterseite anlegen/abfragen (de+en): SELECT/FROM/WHERE, AND/OR/NOT, LIKE, Abfragen lesen und schreiben auf kleinem und großem Bestand; zeigt: alle Übungen, Text ohne JS, ohne WebAssembly, 360/1280 px
 <!-- tasks: pattern (2 added): the one page or screen that is the pattern for the others -->
-- [ ] **Checkpoint:** the pattern page. Load skill `lernapps-learner-check` and do its learner check on the page. Fix
+- [x] **Checkpoint:** the pattern page. Load skill `lernapps-learner-check` and do its learner check on the page. Fix
       what it finds. Then show the creator the page and ask whether the others may follow it. Stop and wait. A
       change: change the pattern first.
+      Creator: Orchestrator: Musterseite abfragen ist angenommen, die übrigen Seiten folgen diesem Muster. Bild „Die Klasse 9b in der Schulbibliothek“ mit den Figuren wie beschrieben ist festgelegt.
 - [ ] Kapitel ordnen, Seite datenbanken (Figuren 9b, Karteikasten, Unplugged-Anleitung, SqlFeld zählt) de+en
 - [ ] Kapitel ordnen, Seite datenmodell (DatenModell Buch/Leser, Übungen) de+en
 - [ ] Kapitel ordnen, Recap datentypen und Seite tabellenschema (Typ-Marken, generated Zählaufgabe) de+en
