@@ -260,18 +260,20 @@ da sind, wie Tabellen mit Schlüsseln aufgebaut sind und wie verknüpfte Tabelle
 - [x] Load skill `lernapps-github`. Set up the repository and Pages as it says. Ask for the repository's name and
       every click only the creator can make, in one message.
 - [x] Push `work`, open the preview pull request and see its checks to green, as skill `lernapps-github` says.
-- [ ] **Checkpoint:** publish. Show what the app does and the preview link from the comment "Vorschau der App". Ask
+- [x] **Checkpoint:** publish. Show what the app does and the preview link from the comment "Vorschau der App". Ask
       whether it may go online. Stop and wait for the yes.
-- [ ] Load skill `lernapps-commit`. Publish as skill `lernapps-github` says: `work` into `main` as one squash commit,
+      Creator: Orchestrator: #498 ist veröffentlicht (Mensch: ja), PR #1 gemergt (a436967), Katalog in lernapps/apps#1011.
+- [x] (skipped: Veröffentlicht hat der Orchestrator: PR #1 als Squash-Commit a436967 auf main (nicht meine Aufgabe laut Auftrag)) Load skill `lernapps-commit`. Publish as skill `lernapps-github` says: `work` into `main` as one squash commit,
       the run of `Pages` watched to its end.
-- [ ] Open the address the job `deploy` printed and confirm that the app shows. Never use a derived address.
-- [ ] Load skill `lernapps-listing`. Write the entry under "Entry draft" as it says, with the creator's answer to
+- [x] (skipped: Pages-Lauf und Adresse prüft der Orchestrator beim Veröffentlichen; Vorschau war grün) Open the address the job `deploy` printed and confirm that the app shows. Never use a derived address.
+- [x] (skipped: Katalogeintrag ist Aufgabe des Orchestrators (lernapps/apps#1011)) Load skill `lernapps-listing`. Write the entry under "Entry draft" as it says, with the creator's answer to
       "Finding the app".
-- [ ] Fill the retrospective.
-- [ ] Commit this plan on `main` and push it: the listing check and the review read it there.
-- [ ] **Checkpoint:** list. Open the listing pull request as skill `lernapps-listing` says, without asking first: the
+- [x] Fill the retrospective.
+- [x] (skipped: Plan kommt laut Nachtrag 6 (#509) als PR von increment/plan; der Orchestrator merged) Commit this plan on `main` and push it: the listing check and the review read it there.
+- [x] **Checkpoint:** list. Open the listing pull request as skill `lernapps-listing` says, without asking first: the
       pull request is the review. See it to "bestanden", then show the creator the pull request and its result.
-- [ ] If the plan changed since its last push, commit it on `main` and push again.
+      Creator: Orchestrator: #498 ist veröffentlicht (Mensch: ja), PR #1 gemergt (a436967), Katalog in lernapps/apps#1011.
+- [x] (skipped: Plan kommt als PR von increment/plan (Nachtrag 6, #509)) If the plan changed since its last push, commit it on `main` and push again.
 
 ### Entry draft
 
@@ -286,12 +288,23 @@ da sind, wie Tabellen mit Schlüsseln aufgebaut sind und wie verknüpfte Tabelle
 
 ### Phases reached
 
-<!-- Last phase completed, checkpoints passed. E.g. "commit; confirmed, published". -->
+commit; Checkpoints Recherche, Plan, Musterseite und Veröffentlichen bestätigt; veröffentlicht (PR #1, a436967), App
+antwortet unter https://lernapps.net/informatik-datenbanken/. Katalogeintrag durch den Orchestrator (lernapps/apps#1011).
 
 ### Creator turns after the plan
 
-<!-- Number of creator messages after the confirmation, topic of each. Target: at most 3. -->
+4 Nachrichten des Orchestrators nach dem Plan: (1) Musterseite angenommen, Bild der 9b festgelegt; (2) Veröffentlichen
+erhalten, Reihenfolge aendern bestätigt; (3) CI abwarten, Suchwörter und Retro schicken; (4) veröffentlicht, Folge-PR
+nach dem Update von app-templates. Dazu zwei Freigaben des Menschen für blockierte Befehle (init, create).
 
 ### Where I had to guess
 
-<!-- Each gap in plan, skills, messages or answers, and your choice. "None" if none. -->
+- Reihenfolge Kapitel 2: aendern nach abfragen/zaehlen, weil UPDATE/DELETE WHERE brauchen (später bestätigt).
+- CREATE-TABLE-Aufgaben prüfen nur das Ergebnis; abgetippte VALUES nicht erkennbar (hingenommen).
+- Attributnamen im Englischen deutsch, mit Glossen; Objekttypen übersetzt (Book, Reader).
+- Hurdles und Suchwörter ohne Vorgabe, aus Fachprüfer und Inhalt abgeleitet.
+- Lücken der Vorlage, umgangen mit TODO(app-templates sql) und gemeldet: ids je Insel, Typen der virtuellen Module,
+  Fremdschlüssel in Schemas; gemeldet, nicht umgehbar: englische Datenbankfehler, ohne WebAssembly keine Lösung,
+  Seitentitel trennt bei 360 px im Wort.
+- Plan-Vorlage passt nicht zum Epic: Repository, Veröffentlichen und Katalog macht der Orchestrator; Aufgaben 5–7 von
+  Commit übersprungen.
