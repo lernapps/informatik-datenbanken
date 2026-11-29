@@ -326,6 +326,6 @@ blocks:
       - type: text
         text:
           de: |
-            **Frau Berg:** Euer Modell steht. Jetzt machen wir daraus Tabellen, die eine Datenbank speichern kann.
+            **Frau Berg:** Euer Modell steht. Bald machen wir daraus Tabellen. Dafür braucht jedes Attribut zuerst einen Datentyp.
           en: |
-            **Frau Berg:** Your model is ready. Now we turn it into tables that a database can store.
+            **Frau Berg:** Your model is ready. Soon we turn it into tables. For that, each attribute first needs a data type.

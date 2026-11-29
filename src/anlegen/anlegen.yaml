@@ -118,7 +118,7 @@ blocks:
 
             INSERT INTO wunsch VALUES (1, 'Die Nacht der Füchse', 12.95);
 
-            INSERT INTO wunsch VALUES (1, 'Robo und Rita', 8.50);
+            INSERT INTO wunsch VALUES (1, 'Robo und Rita', 8.95);
 
             SELECT * FROM wunsch;"
           hint:
@@ -238,31 +238,27 @@ blocks:
                     en: "DECIMAL without details has 3 digits after the point. For cents you write DECIMAL(5,2)."
             - task:
                 de:
-                  "Lege die Tabelle wunsch an wie eben. Trage zwei Wünsche ein: Nummer 1 „Kalle Komet“ für 8,50 € und Nummer 2 „Die
-                  Reise unter dem Eis“ für 14,90 €. Zeige dann die Tabelle."
+                  "Lege die Tabelle wunsch an wie eben. Trage zwei Wünsche ein: Nummer 1 „Kalle Komet“ für 8,95 € und Nummer 2 „Die
+                  Reise unter dem Eis“ für 14,95 €. Zeige dann die Tabelle."
                 en:
-                  "Create the table wunsch as before. Enter two wishes: number 1 “Kalle Komet” for €8.50 and number 2 “Die Reise unter
-                  dem Eis” for €14.90. Then show the table."
+                  "Create the table wunsch as before. Enter two wishes: number 1 “Kalle Komet” for €8.95 and number 2 “Die Reise unter
+                  dem Eis” for €14.95. Then show the table."
               solution:
                 "CREATE TABLE wunsch (wunsch_id INTEGER PRIMARY KEY, titel VARCHAR, preis DECIMAL(5,2)); INSERT INTO wunsch
-                VALUES (1, 'Kalle Komet', 8.50), (2, 'Die Reise unter dem Eis', 14.90); SELECT * FROM wunsch;"
+                VALUES (1, 'Kalle Komet', 8.95), (2, 'Die Reise unter dem Eis', 14.95); SELECT * FROM wunsch;"
               mistakes:
                 - sql:
                     "CREATE TABLE wunsch (wunsch_id INTEGER PRIMARY KEY, titel VARCHAR, preis INTEGER); INSERT INTO wunsch VALUES (1,
-                    'Kalle Komet', 8.50), (2, 'Die Reise unter dem Eis', 14.90); SELECT * FROM wunsch;"
+                    'Kalle Komet', 8.95), (2, 'Die Reise unter dem Eis', 14.95); SELECT * FROM wunsch;"
                   message:
                     de: "Die Preise stehen als ganze Zahlen in der Tabelle: INTEGER rundet. Für Cent brauchst du DECIMAL(5,2)."
                     en: "The prices are stored as whole numbers: INTEGER rounds. For cents you need DECIMAL(5,2)."
                 - sql:
                     "CREATE TABLE wunsch (wunsch_id INTEGER PRIMARY KEY, titel VARCHAR, preis DECIMAL(5,2)); INSERT INTO wunsch VALUES
-                    (1, 'Kalle Komet', 8.50); SELECT * FROM wunsch;"
+                    (1, 'Kalle Komet', 8.95); SELECT * FROM wunsch;"
                   message:
-                    de:
-                      "Es fehlt ein Wunsch. Trage beide ein: mit zwei INSERT oder mit zwei Klammern nach VALUES, durch ein Komma
-                      getrennt."
-                    en:
-                      "One wish is missing. Enter both: with two INSERT statements or with two brackets after VALUES, separated by a
-                      comma."
+                    de: "Es fehlt ein Wunsch. Trage beide ein, zum Beispiel mit einer zweiten INSERT-Anweisung."
+                    en: "One wish is missing. Enter both, for example with a second INSERT statement."
             - task:
                 de:
                   "Die Bibliothek gibt Ausweise aus. Lege die Tabelle ausweis an: ausweis_id (ganze Zahl, Primärschlüssel), vorname
@@ -294,7 +290,7 @@ blocks:
             - seed: 2
               answer:
                 "CREATE TABLE wunsch (wunsch_id INTEGER PRIMARY KEY, titel VARCHAR, preis DECIMAL(5,2)); INSERT INTO wunsch
-                VALUES (1, 'Kalle Komet', 8.5); INSERT INTO wunsch VALUES (2, 'Die Reise unter dem Eis', 14.9); SELECT *
+                VALUES (1, 'Kalle Komet', 8.95); INSERT INTO wunsch VALUES (2, 'Die Reise unter dem Eis', 14.95); SELECT *
                 FROM wunsch;"
           rejected:
             - seed: 1

@@ -31,11 +31,11 @@ blocks:
       - type: text
         text:
           de: |
-            Die Bibliothek hat ihre Bücher jetzt in einer **Datenbank**: in Tabellen, die ein Datenbanksystem
+            Inzwischen stehen alle Bücher der Bibliothek in einer **Datenbank**: in Tabellen, die ein Datenbanksystem
             verwaltet. Jede Zeile ist ein **Datensatz**, also ein Buch. Jede Spalte ist ein **Datenfeld**. Auf dieser
             Seite holst du mit einer **Abfrage** genau die Datensätze und Datenfelder heraus, die du brauchst.
           en: |
-            The library now keeps its books in a **database**: in tables that a database management system looks
+            By now, all the library's books are in a **database**: in tables that a database management system looks
             after. Each row is a **record**, here one book. Each column is a **field**. On this page you use a
             **query** to get exactly the records and fields you need.
       - type: table
@@ -513,6 +513,6 @@ blocks:
       - type: text
         text:
           de: |
-            **Selin:** Frau Berg will noch wissen, *wie viele* Krimis wir haben, sortiert. Das kommt als Nächstes.
+            **Selin:** Frau Berg will noch wissen, *wie viele* Krimis wir haben, und eine sortierte Liste. Das kommt als Nächstes.
           en: |
-            **Selin:** Frau Berg also wants to know *how many* crime novels we have, sorted. That comes next.
+            **Selin:** Frau Berg also wants to know *how many* crime novels we have, and a sorted list. That comes next.

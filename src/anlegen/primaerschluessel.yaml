@@ -16,15 +16,15 @@ blocks:
       - type: text
         text:
           de: |
-            **Ben:** Auf der Karte steht: „Paula hat ‚Die Insel aus Glas‘ ausgeliehen.“ Aber welche Paula?
+            **Ben:** Auf einem Zettel am Schalter steht nur: „Paula, 8b, ‚Die Insel aus Glas‘.“ Aber welche Paula?
 
-            **Selin:** Bei 600 Leserinnen und Lesern gibt es Paula sicher öfter.
+            **Selin:** Bei 600 Leserinnen und Lesern aus der ganzen Schule gibt es Paula sicher öfter.
 
             **Frau Berg:** Genau. Jede Zeile braucht etwas, das nur sie hat.
           en: |
-            **Ben:** The card says: “Paula borrowed ‘Die Insel aus Glas’.” But which Paula?
+            **Ben:** A note at the desk only says: “Paula, 8b, ‘Die Insel aus Glas’.” But which Paula?
 
-            **Selin:** With 600 readers there's surely more than one Paula.
+            **Selin:** With 600 readers from the whole school there's surely more than one Paula.
 
             **Frau Berg:** Exactly. Each row needs something that only it has.
       - type: text
@@ -38,28 +38,28 @@ blocks:
       - type: single-choice
         id: welche-paula
         text:
-          de: "Paula aus der 9b hat das Buch ausgeliehen. In der Tabelle mit den Datensätzen 17, 42, 108 und 231: Woran erkennt die Bibliothek genau diese eine Paula?"
-          en: "Paula from 9b borrowed the book. In the table with the records 17, 42, 108 and 231: how can the library tell exactly which Paula it is?"
+          de: "Paula aus der 8b hat ein Buch ausgeliehen. Was muss auf dem Zettel stehen, damit die Bibliothek in dieser Tabelle genau eine Paula findet?"
+          en: "Paula from 8b borrowed a book. What must the note say so that the library finds exactly one Paula in this table?"
         material:
           - type: table
             caption:
               de: Die Tabelle leser
-              en: The table leser
+              en: "The table leser (vorname = first name, klasse = class)"
             header:
               - { de: leser_id, en: leser_id }
               - { de: vorname, en: vorname }
               - { de: klasse, en: klasse }
             rows:
               - [{ de: "17", en: "17" }, { de: Paula, en: Paula }, { de: 7a, en: 7a }]
-              - [{ de: "42", en: "42" }, { de: Paula, en: Paula }, { de: 9b, en: 9b }]
-              - [{ de: "108", en: "108" }, { de: Noah, en: Noah }, { de: 9b, en: 9b }]
-              - [{ de: "231", en: "231" }, { de: Paula, en: Paula }, { de: 9b, en: 9b }]
+              - [{ de: "42", en: "42" }, { de: Paula, en: Paula }, { de: 8b, en: 8b }]
+              - [{ de: "108", en: "108" }, { de: Noah, en: Noah }, { de: 6a, en: 6a }]
+              - [{ de: "231", en: "231" }, { de: Paula, en: Paula }, { de: 8b, en: 8b }]
         options:
           - text: { de: "an der leser_id", en: "by the leser_id" }
             correct: true
             info:
-              de: "Jede leser_id kommt nur einmal vor. Steht auf der Karte die Nummer, ist klar, welche Paula es war."
-              en: "Each leser_id appears only once. If the card shows the number, it is clear which Paula it was."
+              de: "Jede leser_id kommt nur einmal vor. Steht die Nummer auf dem Zettel, ist klar, welche Paula es war."
+              en: "Each leser_id appears only once. If the note shows the number, it is clear which Paula it was."
           - text: { de: "am Vornamen", en: "by the first name" }
             correct: false
             info:
@@ -68,13 +68,13 @@ blocks:
           - text: { de: "an der Klasse", en: "by the class" }
             correct: false
             info:
-              de: "In der 9b sind viele Leserinnen und Leser, hier schon drei."
-              en: "There are many readers in 9b; here there are already three."
+              de: "In der 8b sind viele Leserinnen und Leser, hier schon zwei."
+              en: "There are many readers in 8b; here there are already two."
           - text: { de: "an Vorname und Klasse zusammen", en: "by first name and class together" }
             correct: false
             info:
-              de: "Hier gibt es zwei Paulas in der 9b: 42 und 231. Auch zusammen ist das nicht eindeutig."
-              en: "There are two Paulas in 9b here: 42 and 231. Even together this is not unique."
+              de: "Hier gibt es zwei Paulas in der 8b: 42 und 231. Auch zusammen ist das nicht eindeutig."
+              en: "There are two Paulas in 8b here: 42 and 231. Even together this is not unique."
         explanation:
           de: "Nur die leser_id ist in jedem Datensatz anders. Daran erkennt die Bibliothek jede Person sicher."
           en: "Only the leser_id is different in every record. By it the library can tell every person apart for sure."
@@ -249,6 +249,6 @@ blocks:
       - type: text
         text:
           de: |
-            **Jona:** Dann legen wir jetzt die Tabellen an, jede mit ihrem Schlüssel. Das kommt auf der nächsten Seite.
+            **Jona:** Dann legen wir jetzt selbst eine Tabelle an, mit Schlüssel. Das kommt auf der nächsten Seite.
           en: |
-            **Jona:** Then let's create the tables now, each with its key. That's on the next page.
+            **Jona:** Then let's create a table ourselves now, with a key. That's on the next page.

@@ -34,7 +34,7 @@ blocks:
           - { x: 60, y: 27, text: { de: Ben, en: Ben } }
           - { x: 67, y: 33, text: { de: Ali, en: Ali } }
           - { x: 88, y: 27, text: { de: Lea, en: Lea } }
-          - { x: 79, y: 64, marker: K, text: { de: der Karteikasten, en: the card index } }
+          - { x: 79, y: 64, marker: "9", text: { de: der Karteikasten, en: the card index } }
       - type: text
         text:
           de: |
@@ -62,8 +62,8 @@ blocks:
       - type: single-choice
         id: krimis-suchen
         text:
-          de: "Ein Karteikasten hat 3000 Karten, nach Titel sortiert. Auf jeder Karte stehen Titel, Autorin oder Autor und Genre. Wie findest du alle Krimis?"
-          en: "A card index has 3000 cards, sorted by title. Each card shows the title, the author and the genre. How do you find all the crime novels?"
+          de: "Ein Karteikasten hat 3000 Karten, nach Titel sortiert. Auf jeder Karte stehen Titel, Autor, Genre, Jahr und Seiten. Wie findest du alle Krimis?"
+          en: "A card index has 3000 cards, sorted by title. Each card shows the title, author, genre, year and pages. How do you find all the crime novels?"
         options:
           - text:
               de: Ich muss jede der 3000 Karten ansehen.
@@ -74,7 +74,7 @@ blocks:
               en: "Exactly. The cards are sorted by title, not by genre. A crime novel can be anywhere."
           - text:
               de: Ich schaue nur unter dem Buchstaben K nach.
-              en: I only look under the letter K.
+              en: I only look under the letter K (crime novel is Krimi in German).
             correct: false
             info:
               de: "Unter K stehen Titel, die mit K anfangen. Ein Krimi kann aber jeden Titel haben."
@@ -124,16 +124,16 @@ blocks:
           de: |
             Ein Datenbanksystem findet in Sekunden, was du suchst: nach jedem Merkmal, nicht nur nach einem. Viele
             Menschen können gleichzeitig damit arbeiten, und es prüft, ob die Daten zusammenpassen. Probiere es aus:
-            Die Abfrage unten zählt alle Krimis im ganzen Bestand. Wie sie funktioniert, lernst du später.
+            Der Befehl im Feld unten zählt alle Krimis im ganzen Bestand. Wie sie funktioniert, lernst du später.
           en: |
             A DBMS finds what you are looking for in seconds: by any feature, not only by one. Many people can work
-            with it at the same time, and it checks that the data fit together. Try it: the query below counts all
-            crime novels in the whole stock. You will learn later how it works.
+            with it at the same time, and it checks that the data fit together. Try it: the command in the field below counts all
+            crime novels (Krimi) in the whole stock. You will learn later how it works.
       - type: vue-component
         component: SqlFeld
         props:
           database: bibliothek-gross
-          query: "SELECT COUNT(*) FROM buch WHERE genre = 'Krimi';"
+          query: "SELECT COUNT(*) AS anzahl FROM buch WHERE genre = 'Krimi';"
           hint:
             de: "Drück auf „Ausführen“. Zähle die Sekunden, bis die Zahl da ist."
             en: "Press “Run”. Count the seconds until the number appears."

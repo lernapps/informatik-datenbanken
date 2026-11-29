@@ -160,23 +160,29 @@ blocks:
               en: |
                 The foreign key is on the many side: in ausleihe, not in leser. It holds the number, not the name,
                 because only the number is unique.
-      - type: vue-component
-        component: SqlFeld
-        props:
-          database: bibliothek
-          query: "CREATE TABLE leser2 (leser_id INTEGER PRIMARY KEY, vorname VARCHAR);\nCREATE TABLE ausleihe2 (ausleihe_id INTEGER PRIMARY KEY,\n  leser_id INTEGER REFERENCES leser2(leser_id));\nINSERT INTO leser2 VALUES (7, 'Lea');\nINSERT INTO ausleihe2 VALUES (1, 7);\nSELECT * FROM ausleihe2;"
-          hint:
-            de: "REFERENCES macht leser_id zum Fremdschlüssel. Führe die Anweisungen aus. Ändere dann die 7 in der Ausleihe in 99: Einen Leser 99 gibt es nicht. Jede Ausführung beginnt neu."
-            en: "REFERENCES makes leser_id a foreign key. Run the statements. Then change the 7 in the loan to 99: there is no reader 99. Every run starts afresh."
-        nojs:
-          de: |
-            Ein Feld für SQL. Es legt die Tabellen leser2 und ausleihe2 an; REFERENCES macht leser_id in ausleihe2 zum
-            Fremdschlüssel. Die Ausleihe für Leser 7 klappt. Eine Ausleihe für Leser 99 lehnt die Datenbank ab, weil es
-            diesen Leser nicht gibt.
-          en: |
-            A field for SQL. It creates the tables leser2 and ausleihe2; REFERENCES makes leser_id in ausleihe2 a
-            foreign key. The loan for reader 7 works. The database refuses a loan for reader 99, because that reader
-            does not exist.
+      # TODO(app-templates sql): wieder als SqlFeld, sobald ein Fremdschlüssel im Schema einer Datenbank der Runtime greift
+      # (DuckDB 1.4.3 findet die Tabelle hinter REFERENCES nur im Schema main; Fund an app-templates).
+      - type: code
+        language: sql
+        code: |
+          CREATE TABLE leser2 (leser_id INTEGER PRIMARY KEY, vorname VARCHAR);
+          CREATE TABLE ausleihe2 (
+            ausleihe_id INTEGER PRIMARY KEY,
+            leser_id INTEGER REFERENCES leser2 (leser_id)
+          );
+          INSERT INTO leser2 VALUES (7, 'Lea');
+          INSERT INTO ausleihe2 VALUES (1, 99);
+        caption:
+          de: "REFERENCES macht leser_id in ausleihe2 zum Fremdschlüssel. Die Ausleihe ist für Leser 99, den es nicht gibt."
+          en: "REFERENCES makes leser_id in ausleihe2 a foreign key. The loan is for reader 99, who does not exist."
+      - type: code
+        language: plaintext
+        code: |
+          Constraint Error: Violates foreign key constraint because key "leser_id: 99"
+          does not exist in the referenced table
+        caption:
+          de: "Das meldet das Datenbanksystem: Es nimmt die Ausleihe nicht an. Mit der 7 statt der 99 klappt sie."
+          en: "This is what the database management system reports: it does not accept the loan. With 7 instead of 99 it works."
       - type: definition
         term:
           de: Beziehung
@@ -359,9 +365,9 @@ blocks:
             **Frau Berg:** Ihr habt die Bibliothek umgezogen: vom Karteikasten zum Datenmodell, dann Tabellen mit
             Schlüsseln, Abfragen über 3000 Bücher und zum Schluss verknüpfte Tabellen ohne Widersprüche. Danke, 9b!
 
-            **Tom:** Und ich weiß jetzt endlich, welche Bücher noch fehlen.
+            **Tom:** Und ich sehe jetzt mit einem JOIN, wer welches Buch noch nicht zurückgebracht hat.
           en: |
             **Frau Berg:** You have moved the library: from the card index to the data model, then tables with keys,
             queries over 3000 books and finally linked tables without contradictions. Thank you, 9b!
 
-            **Tom:** And now I finally know which books are still missing.
+            **Tom:** And now, with a JOIN, I can see who has not brought which book back yet.

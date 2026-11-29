@@ -149,3 +149,8 @@ description: Use for any content work in this app - researching, writing, extend
 - One copy, one open loan: the generator allows at most one open loan per book (`zurueckgegeben = false`).
 - Every term of the term list has one `definition` block in the app (glossary); a page that uses a term again
   explains it in a sentence.
+- A FOREIGN KEY does not work in the runtime: each database is a schema, and DuckDB 1.4.3 looks for the table behind
+  REFERENCES only in the schema main ("Table with name leser2 does not exist"). `verknuepfen/beziehungen` shows the
+  statement and DuckDB's message as `code` blocks instead of a live field (TODO(app-templates sql)).
+- Prices end in a digit other than 0 (8.95, not 8.50): the runtime shows DECIMAL values as numbers, 8.50 as 8.5.
+- Generated titles never repeat a title of the small library (else "(Neuauflage)"); series as ", Band n".

@@ -268,6 +268,8 @@ const alsZeilen = (tabellen) =>
     ]),
   );
 
+const KLEIN_TITEL = new Set([...KLEIN.buch, ...KLEIN_VERDECKT.buch].map((b) => b[1]));
+
 /** Eine große Bibliothek aus dem Seed: `buecher` Bücher, `leser` Leserinnen und Leser, `ausleihen` Ausleihen. */
 function gross(seed, { buecher, leser, ausleihen, ersteId, klassen = KLASSEN }) {
   const r = zufall(seed);
@@ -278,9 +280,11 @@ function gross(seed, { buecher, leser, ausleihen, ersteId, klassen = KLASSEN }) 
   const buch = [];
   for (let i = 0; i < buecher; i++) {
     let t;
-    do t = `${aus(ANFANG)} ${aus(ENDE)}${r() < 0.35 ? ` ${zahl(2, 9)}` : ""}`;
+    do t = `${aus(ANFANG)} ${aus(ENDE)}${r() < 0.35 ? `, Band ${zahl(2, 9)}` : ""}`;
     while (titel.has(t) && titel.size < ANFANG.length * ENDE.length * 9);
     titel.add(t);
+    // Titel der kleinen Bibliothek gehören dort zu anderen Büchern: im großen Bestand als Neuauflage
+    if (KLEIN_TITEL.has(t)) t = `${t} (Neuauflage)`;
     const genre = aus(GENRES);
     const seiten = genre === "Comic" ? zahl(32, 96) : genre === "Sachbuch" ? zahl(48, 260) : zahl(90, 640);
     buch.push({ buch_id: ersteId + i, titel: t, autor: aus(autoren), genre, jahr: zahl(1985, 2025), seiten });

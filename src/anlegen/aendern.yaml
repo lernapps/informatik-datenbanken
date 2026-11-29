@@ -112,8 +112,8 @@ blocks:
       - type: single-choice
         id: update-ohne-where
         text:
-          de: "Die Tabelle leser hat 8 Datensätze. Was macht UPDATE leser SET klasse = '9c'; ohne WHERE?"
-          en: "The table leser has 8 records. What does UPDATE leser SET klasse = '9c'; do without WHERE?"
+          de: "In der kleinen Bibliothek hat die Tabelle leser 8 Datensätze. Was macht UPDATE leser SET klasse = '9c'; ohne WHERE?"
+          en: "In the small library, the table leser has 8 records. What does UPDATE leser SET klasse = '9c'; do without WHERE?"
         options:
           - text:
               { de: "Alle 8 Leserinnen und Leser sind danach in der 9c.", en: "All 8 readers are in 9c afterwards." }

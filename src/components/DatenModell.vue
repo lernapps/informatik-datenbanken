@@ -113,7 +113,11 @@ const fremd = computed(() => props.boxes.some((kasten) => kasten.attributes.some
   }
   .datenmodell-linie {
     flex-direction: row;
-    min-width: 7rem;
+    min-width: 4.5rem;
+    flex: 0 1 6rem;
+  }
+  .datenmodell-kasten {
+    font-size: 0.95rem;
   }
   .datenmodell-strich {
     border-left: 0;
@@ -128,7 +132,7 @@ const fremd = computed(() => props.boxes.some((kasten) => kasten.attributes.some
   border-radius: 4px;
   background: var(--page-surface);
   min-width: 9rem;
-  flex: 1 1 0;
+  flex: 1 1 auto;
 }
 .datenmodell-name {
   margin: 0;
@@ -144,6 +148,8 @@ const fremd = computed(() => props.boxes.some((kasten) => kasten.attributes.some
 }
 .datenmodell-attribute li {
   display: flex;
+  flex-wrap: wrap;
+  overflow-wrap: anywhere;
   gap: 0.25rem;
   align-items: baseline;
   padding: 0.1rem 0;
