@@ -1,0 +1,331 @@
+# yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
+title:
+  de: "Das Datenmodell: Objekte und Attribute"
+  en: "The data model: entities and attributes"
+description:
+  de: Einen Ausschnitt der Wirklichkeit mit Objekttypen und Attributen beschreiben und als Diagramm zeichnen.
+  en: Describing a part of the real world with entities and attributes, and drawing it as a diagram.
+competencies: [datenmodell]
+blocks:
+  - type: section
+    id: einstieg
+    title:
+      de: Was steht auf jeder Karte?
+      en: What is on every card?
+    blocks:
+      - type: text
+        text:
+          de: |
+            **Mia:** Ich hab mir die Karten angesehen. Auf jeder steht dasselbe: Titel, Autor, Genre, Jahr und Seiten.
+
+            **Ben:** Und wer ein Buch ausleiht? Das steht nirgends.
+
+            **Selin:** Dann brauchen wir zwei Sachen: Bücher und Leser.
+          en: |
+            **Mia:** I've looked at the cards. They all show the same things: title, author, genre, year and pages.
+
+            **Ben:** And who borrows a book? That isn't written anywhere.
+
+            **Selin:** Then we need two things: books and readers.
+      - type: single-choice
+        id: was-ist-gleich
+        text:
+          de:
+            "Auf einer Karte steht: „Die Spur im Nebel, Mira Falkner, Krimi, 2019, 212 Seiten“. Auf einer anderen: „Torjäger,
+            Kemal Sander, Sport, 2020, 180 Seiten“. Was haben beide Karten gemeinsam?"
+          en:
+            "One card says: “Die Spur im Nebel, Mira Falkner, Krimi, 2019, 212 pages”. Another says: “Torjäger, Kemal Sander,
+            Sport, 2020, 180 pages”. What do both cards have in common?"
+        options:
+          - text:
+              de: Die Art der Angaben, aber nicht die Inhalte
+              en: The kind of information, but not the contents
+            correct: true
+            info:
+              de:
+                "Genau: Beide haben einen Titel, einen Autor, ein Genre, ein Jahr und eine Seitenzahl. Was dort steht, ist
+                verschieden."
+              en: "Exactly: both have a title, an author, a genre, a year and a number of pages. What they say is different."
+          - text:
+              de: Die Inhalte, aber nicht die Art der Angaben
+              en: The contents, but not the kind of information
+            correct: false
+            info:
+              de: "Die Inhalte sind verschieden: anderer Titel, anderes Jahr. Gleich ist, welche Angaben es gibt."
+              en: "The contents are different: another title, another year. What is the same is which information there is."
+          - text:
+              de: Gar nichts, es sind verschiedene Bücher
+              en: Nothing, they are different books
+            correct: false
+            info:
+              de: "Es sind verschiedene Bücher, aber beide Karten haben dieselben Felder."
+              en: "They are different books, but both cards have the same fields."
+        explanation:
+          de: "Alle Bücher werden mit denselben Angaben beschrieben. Das ist die Idee hinter einem Datenmodell."
+          en: "All books are described with the same information. That is the idea behind a data model."
+  - type: section
+    id: erklaerung
+    title:
+      de: Objekt, Objekttyp, Attribut
+      en: Object, entity, attribute
+    blocks:
+      - type: text
+        text:
+          de: |
+            Auf dieser Seite lernst du, einen Teil der Wirklichkeit so zu beschreiben, dass eine Datenbank ihn
+            speichern kann: mit einem **Datenmodell**.
+          en: |
+            On this page you learn to describe a part of the real world so that a database can store it: with a
+            **data model**.
+      - type: definition
+        term:
+          de: Objekt
+          en: object
+        explanation:
+          de: "Ein einzelnes Ding der Wirklichkeit, zum Beispiel das Buch „Die Spur im Nebel“ im Regal."
+          en: "One single real thing, for example the book “Die Spur im Nebel” on the shelf."
+      - type: definition
+        term:
+          de: Objekttyp
+          en: entity
+        explanation:
+          de: "Der Bauplan für gleichartige Objekte, zum Beispiel Buch. Man sagt auch Entitätstyp oder Klasse."
+          en:
+            "The category of objects of the same kind, for example Book. In German schools it is also called Entitätstyp or
+            Klasse."
+      - type: definition
+        term:
+          de: Attribut
+          en: attribute
+        explanation:
+          de: Eine Eigenschaft, die alle Objekte eines Objekttyps haben, zum Beispiel titel.
+          en: A property that every object of an entity has, for example titel (title).
+      - type: table
+        caption:
+          de: "Das Objekt „Die Spur im Nebel“: jedes Attribut mit seinem Wert"
+          en: "The object “Die Spur im Nebel”: each attribute with its value"
+        header:
+          - { de: Attribut, en: Attribute }
+          - { de: Attributwert, en: Value }
+        rows:
+          - [{ de: titel, en: titel }, { de: Die Spur im Nebel, en: Die Spur im Nebel }]
+          - [{ de: genre, en: genre }, { de: Krimi, en: Krimi }]
+          - [{ de: seiten, en: seiten }, { de: "212", en: "212" }]
+      - type: definition
+        term:
+          de: Attributwert
+          en: value
+        explanation:
+          de: "Was bei einem Objekt in einem Attribut steht, zum Beispiel „Die Spur im Nebel“."
+          en: "What one object has in an attribute, for example “Die Spur im Nebel”."
+  - type: section
+    id: beispiel
+    title:
+      de: Das Modell der Bibliothek
+      en: The library's model
+    blocks:
+      - type: text
+        text:
+          de: |
+            Im Diagramm ist jeder Objekttyp ein Kasten. Oben steht sein Name, im Singular. Darunter stehen seine
+            Attribute. Die Werte stehen nicht im Diagramm: Sie kommen später in die Tabellen.
+          en: |
+            In the diagram, each entity is a box. Its name is at the top, in the singular. Its attributes are listed
+            below. The values are not in the diagram: they go into the tables later. The attribute names are German:
+            titel = title, autor = author, jahr = year, seiten = pages, vorname = first name, klasse = class.
+      - type: vue-component
+        component: DatenModell
+        props:
+          boxes:
+            - name:
+                de: Buch
+                en: Book
+              attributes:
+                - { name: { de: titel, en: titel } }
+                - { name: { de: autor, en: autor } }
+                - { name: { de: genre, en: genre } }
+                - { name: { de: jahr, en: jahr } }
+                - { name: { de: seiten, en: seiten } }
+            - name:
+                de: Leser
+                en: Reader
+              attributes:
+                - { name: { de: vorname, en: vorname } }
+                - { name: { de: klasse, en: klasse } }
+          words:
+            key: { de: Primärschlüssel, en: primary key }
+            foreign: { de: Fremdschlüssel, en: foreign key }
+            zahl: { de: ganze Zahl, en: integer }
+            kommazahl: { de: Kommazahl, en: decimal number }
+            text: { de: Text, en: text }
+            wahrheitswert: { de: Wahrheitswert, en: Boolean }
+        nojs:
+          de:
+            "Das Datenmodell der Bibliothek mit zwei Objekttypen. Buch hat die Attribute titel, autor, genre, jahr und seiten.
+            Leser hat die Attribute vorname und klasse."
+          en:
+            "The library's data model with two entities. Book has the attributes titel, autor, genre, jahr and seiten. Reader
+            has the attributes vorname and klasse."
+      - type: note
+        title:
+          de: Merke
+          en: Remember
+        blocks:
+          - type: text
+            text:
+              de: |
+                Ein Kasten steht für alle Bücher, nicht für ein bestimmtes Buch. Ein Attribut hat bei jedem Objekt genau
+                einen Wert. „Krimi“ ist darum kein Attribut, sondern ein Wert des Attributs genre.
+              en: |
+                One box stands for all books, not for one particular book. An attribute has exactly one value for
+                each object. So “Krimi” is not an attribute but a value of the attribute genre.
+  - type: section
+    id: uebung
+    title:
+      de: Übung
+      en: Exercise
+    blocks:
+      - type: matching
+        id: begriffe-zuordnen
+        text:
+          de: Ordne jedem Beispiel aus der Bibliothek den passenden Begriff zu.
+          en: Match each example from the library with the right term.
+        pairs:
+          - left:
+              de: "Buch"
+              en: "Book"
+            right:
+              de: Objekttyp
+              en: entity
+          - left:
+              de: "das Buch „Torjäger“ im Regal"
+              en: "the book “Torjäger” on the shelf"
+            right:
+              de: Objekt
+              en: object
+          - left:
+              de: seiten
+              en: seiten (pages)
+            right:
+              de: Attribut
+              en: attribute
+          - left:
+              de: "180"
+              en: "180"
+            right:
+              de: Attributwert
+              en: value
+        explanation:
+          de:
+            "Buch ist der Bauplan, „Torjäger“ ein einzelnes Buch. seiten ist eine Eigenschaft jedes Buchs, 180 ihr Wert bei
+            „Torjäger“."
+          en: "Book is the category, “Torjäger” one single book. seiten is a property of every book, 180 its value for
+            “Torjäger”."
+      - type: matching
+        id: wert-und-attribut
+        text:
+          de: Zu welchem Attribut gehört jeder Wert?
+          en: Which attribute does each value belong to?
+        pairs:
+          - left:
+              de: "„Die Insel aus Glas“"
+              en: "“Die Insel aus Glas”"
+            right:
+              de: titel
+              en: titel (title)
+          - left:
+              de: Abenteuer
+              en: Abenteuer (adventure)
+            right:
+              de: genre
+              en: genre
+          - left:
+              de: "2010"
+              en: "2010"
+            right:
+              de: jahr
+              en: jahr (year)
+          - left:
+              de: 9b
+              en: 9b
+            right:
+              de: klasse
+              en: klasse (class)
+        explanation:
+          de: "Jeder Wert gehört zu genau einem Attribut. 9b ist ein Wert von klasse beim Objekttyp Leser."
+          en: "Each value belongs to exactly one attribute. 9b is a value of klasse in the entity Reader."
+      - type: multiple-choice
+        id: attribute-von-buch
+        text:
+          de: Welche davon sind Attribute des Objekttyps Buch? Wähle alle passenden.
+          en: Which of these are attributes of the entity Book? Choose all that fit.
+        options:
+          - text: { de: autor, en: autor (author) }
+            correct: true
+            info:
+              de: "Ja: Jedes Buch hat eine Autorin oder einen Autor."
+              en: "Yes: every book has an author."
+          - text: { de: seiten, en: seiten (pages) }
+            correct: true
+            info:
+              de: "Ja: Jedes Buch hat eine Seitenzahl."
+              en: "Yes: every book has a number of pages."
+          - text: { de: Fantasy, en: Fantasy }
+            correct: false
+            info:
+              de: "Fantasy ist ein Wert des Attributs genre, kein Attribut."
+              en: "Fantasy is a value of the attribute genre, not an attribute."
+          - text: { de: Lea, en: Lea }
+            correct: false
+            info:
+              de: "Lea ist ein Objekt, und zwar vom Objekttyp Leser, nicht Buch."
+              en: "Lea is an object, of the entity Reader, not Book."
+        explanation:
+          de: "Attribute sind Eigenschaften, die jedes Buch hat. Werte und einzelne Objekte sind keine Attribute."
+          en: "Attributes are properties that every book has. Values and single objects are not attributes."
+      - type: single-choice
+        id: fehler-im-modell
+        text:
+          de: "Tom hat einen Kasten für das Datenmodell gezeichnet. Was ist daran falsch?"
+          en: "Tom has drawn a box for the data model. What is wrong with it?"
+        material:
+          - type: table
+            caption:
+              de: Toms Kasten für den Objekttyp Buch
+              en: Tom's box for the entity Book
+            header: [{ de: Buch, en: Book }]
+            rows:
+              - [{ de: titel, en: titel }]
+              - [{ de: Krimi, en: Krimi }]
+              - [{ de: seiten, en: seiten }]
+        options:
+          - text:
+              de: Krimi ist ein Wert, kein Attribut.
+              en: Krimi is a value, not an attribute.
+            correct: true
+            info:
+              de: "Genau: Krimi ist ein Wert des Attributs genre. Richtig wäre das Attribut genre."
+              en: "Exactly: Krimi is a value of the attribute genre. The attribute genre would be right."
+          - text:
+              de: Der Name muss Bücher heißen.
+              en: The name must be Books.
+            correct: false
+            info:
+              de: "Ein Objekttyp heißt im Singular: Buch. Der Kasten steht für jedes einzelne Buch."
+              en: "An entity has a singular name: Book. The box stands for each single book."
+          - text:
+              de: seiten ist ein Wert, kein Attribut.
+              en: seiten is a value, not an attribute.
+            correct: false
+            info:
+              de: "seiten ist eine Eigenschaft jedes Buchs, also ein Attribut. Ein Wert wäre zum Beispiel 212."
+              en: "seiten is a property of every book, so it is an attribute. A value would be, for example, 212."
+        explanation:
+          de: "In einen Kasten gehören nur Attribute. Werte wie Krimi kommen später in die Tabelle."
+          en: "Only attributes go into a box. Values like Krimi go into the table later."
+      - type: text
+        text:
+          de: |
+            **Frau Berg:** Euer Modell steht. Jetzt machen wir daraus Tabellen, die eine Datenbank speichern kann.
+          en: |
+            **Frau Berg:** Your model is ready. Now we turn it into tables that a database can store.

@@ -12,7 +12,7 @@ intro:
     Class 9b moves the school library from a card index into a database. With them, you plan the data model, create
     tables and search the stock with real SQL queries. For years 9 and 10.
 languages: [de, en]
-chapters: [anlegen, verknuepfen]
+chapters: [ordnen, anlegen, verknuepfen]
 engines: [sql]
 tasks: { start: first }
 sources:

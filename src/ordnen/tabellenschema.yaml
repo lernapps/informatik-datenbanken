@@ -1,0 +1,321 @@
+# yaml-language-server: $schema=../../node_modules/@lernapps/app-templates/runtime/explainer/explainer.v2.schema.json
+title:
+  de: Vom Modell zum Tabellenschema
+  en: From the model to the table schema
+description:
+  de: Ein Datenmodell in ein Tabellenschema mit Datenfeldern und Datentypen überführen und Datensatz und Datenfeld
+    unterscheiden.
+  en: Turning a data model into a table schema with fields and data types, and telling records and fields apart.
+competencies: [tabellenschema]
+blocks:
+  - type: section
+    id: einstieg
+    title:
+      de: Aus dem Kasten wird eine Tabelle
+      en: The box becomes a table
+    blocks:
+      - type: text
+        text:
+          de: |
+            **Jona:** Das Modell ist fertig. Aber wie kommt es in die Datenbank?
+
+            **Frau Berg:** Aus jedem Kasten wird eine Tabelle.
+
+            **Ali:** Und jedes Attribut braucht einen Datentyp, sonst weiß die Datenbank nicht, ob sie damit rechnen
+            kann.
+          en: |
+            **Jona:** The model is ready. But how does it get into the database?
+
+            **Frau Berg:** Each box becomes a table.
+
+            **Ali:** And each attribute needs a data type, or the database won't know whether it can calculate with
+            it.
+      - type: single-choice
+        id: attribut-wird
+        text:
+          de:
+            "Aus dem Kasten Buch mit den Attributen titel, autor, genre, jahr und seiten wird die Tabelle buch. Was wird aus
+            jedem Attribut?"
+          en:
+            "The box Book with the attributes titel, autor, genre, jahr and seiten becomes the table buch. What does each
+            attribute become?"
+        options:
+          - text:
+              de: eine Spalte der Tabelle
+              en: a column of the table
+            correct: true
+            info:
+              de: "Genau: Jedes Attribut wird eine Spalte, und jedes Buch füllt eine Zeile."
+              en: "Exactly: each attribute becomes a column, and each book fills a row."
+          - text:
+              de: eine Zeile der Tabelle
+              en: a row of the table
+            correct: false
+            info:
+              de: "Eine Zeile ist ein einzelnes Buch mit all seinen Werten. Die Attribute stehen oben als Spalten."
+              en: "A row is one single book with all its values. The attributes are at the top as columns."
+          - text:
+              de: eine eigene Tabelle
+              en: a table of its own
+            correct: false
+            info:
+              de: "Eine eigene Tabelle bekommt ein Objekttyp, nicht ein Attribut."
+              en: "An entity gets a table of its own, not an attribute."
+        explanation:
+          de: "Objekttyp → Tabelle, Attribut → Spalte, Objekt → Zeile."
+          en: "Entity → table, attribute → column, object → row."
+  - type: section
+    id: erklaerung
+    title:
+      de: Datensatz, Datenfeld, Tabellenschema
+      en: Record, field, table schema
+    blocks:
+      - type: text
+        text:
+          de: |
+            Auf dieser Seite machst du aus einem Datenmodell ein Tabellenschema. In der Tabelle buch ist jede Zeile ein
+            **Datensatz** und jede Spalte ein **Datenfeld**.
+          en: |
+            On this page you turn a data model into a table schema. In the table buch, each row is a **record** and
+            each column is a **field**.
+      - type: table
+        caption:
+          de: "Die Tabelle buch mit 3 Datensätzen. Jede Spalte ist ein Datenfeld."
+          en: "The table buch with 3 records. Each column is a field."
+        header: [{ de: titel, en: titel }, { de: genre, en: genre }, { de: jahr, en: jahr }, { de: seiten, en: seiten }]
+        rows:
+          - [
+              { de: Die Spur im Nebel, en: Die Spur im Nebel },
+              { de: Krimi, en: Krimi },
+              { de: "2019", en: "2019" },
+              { de: "212", en: "212" },
+            ]
+          - [
+              { de: Robo und Rita, en: Robo und Rita },
+              { de: Comic, en: Comic },
+              { de: "2023", en: "2023" },
+              { de: "64", en: "64" },
+            ]
+          - [
+              { de: Torjäger, en: Torjäger },
+              { de: Sport, en: Sport },
+              { de: "2020", en: "2020" },
+              { de: "180", en: "180" },
+            ]
+      - type: definition
+        term:
+          de: Datensatz
+          en: record
+        explanation:
+          de: Alle Werte zu einem Objekt, in einer Zeile der Tabelle.
+          en: All the values about one object, in one row of the table.
+      - type: definition
+        term:
+          de: Datenfeld
+          en: field
+        explanation:
+          de: Eine Spalte der Tabelle für ein Attribut, mit Name und Datentyp.
+          en: A column of the table for one attribute, with a name and a data type.
+      - type: definition
+        term:
+          de: Datentyp
+          en: data type
+        explanation:
+          de: Legt fest, welche Art von Wert in einem Datenfeld stehen darf.
+          en: Fixes what kind of value a field may hold.
+      - type: definition
+        term:
+          de: Tabellenschema
+          en: table schema
+        explanation:
+          de:
+            Der Bauplan einer Tabelle, ohne die Werte. Er nennt den Namen der Tabelle, ihre Datenfelder mit Datentyp und den
+            Schlüssel.
+          en: The plan of a table, without the values. It names the table, its fields with their data types, and the key.
+      - type: vue-component
+        component: DatenModell
+        props:
+          boxes:
+            - name: { de: buch, en: buch }
+              attributes:
+                - { name: { de: titel, en: titel }, type: text }
+                - { name: { de: autor, en: autor }, type: text }
+                - { name: { de: genre, en: genre }, type: text }
+                - { name: { de: jahr, en: jahr }, type: zahl }
+                - { name: { de: seiten, en: seiten }, type: zahl }
+            - name: { de: leser, en: leser }
+              attributes:
+                - { name: { de: vorname, en: vorname }, type: text }
+                - { name: { de: klasse, en: klasse }, type: text }
+          words:
+            key: { de: Primärschlüssel, en: primary key }
+            foreign: { de: Fremdschlüssel, en: foreign key }
+            zahl: { de: ganze Zahl, en: integer }
+            kommazahl: { de: Kommazahl, en: decimal number }
+            text: { de: Text, en: text }
+            wahrheitswert: { de: Wahrheitswert, en: Boolean }
+        nojs:
+          de:
+            "Das Tabellenschema der Bibliothek. Tabelle buch: titel, autor und genre sind Text, jahr und seiten ganze Zahlen.
+            Tabelle leser: vorname und klasse sind Text."
+          en:
+            "The library's table schema. Table buch: titel, autor and genre are text, jahr and seiten integers. Table leser:
+            vorname and klasse are text."
+  - type: section
+    id: beispiel
+    title:
+      de: Datentypen in SQL
+      en: Data types in SQL
+    blocks:
+      - type: text
+        text:
+          de: |
+            Die Sprache der Datenbanken heißt **SQL**. Dort haben die Datentypen englische Namen:
+          en: |
+            The language of databases is called **SQL**. There the data types have English names:
+      - type: table
+        caption:
+          de: Die vier Datentypen und ihre Namen in SQL
+          en: The four data types and their names in SQL
+        header: [{ de: Datentyp, en: Data type }, { de: in SQL, en: in SQL }]
+        rows:
+          - [{ de: ganze Zahl, en: integer }, { de: INTEGER, en: INTEGER }]
+          - [{ de: Kommazahl, en: decimal number }, { de: "DECIMAL(5,2)", en: "DECIMAL(5,2)" }]
+          - [{ de: Text, en: text }, { de: VARCHAR, en: VARCHAR }]
+          - [{ de: Wahrheitswert, en: Boolean }, { de: BOOLEAN, en: BOOLEAN }]
+      - type: note
+        title:
+          de: Merke
+          en: Remember
+        blocks:
+          - type: text
+            text:
+              de: |
+                DECIMAL(5,2) heißt: 5 Ziffern, davon 2 nach dem Punkt, also bis 999.99. Eine Postleitzahl wie 01067
+                oder eine Telefonnummer ist Text, keine Zahl: Als Zahl ginge die 0 am Anfang verloren, und rechnen will
+                man damit nie.
+              en: |
+                DECIMAL(5,2) means: 5 digits, 2 of them after the point, so up to 999.99. A postcode like 01067 or a
+                phone number is text, not a number: as a number the 0 at the start would get lost, and you never want
+                to calculate with it.
+  - type: section
+    id: uebung
+    title:
+      de: Übung
+      en: Exercise
+    blocks:
+      - type: generated
+        id: datensaetze-zaehlen
+        given:
+          t: { pick: 1, from: { data: tabellen } }
+        task:
+          text:
+            de: "{{t.text}} Jede dieser Angaben wird ein Datenfeld. Wie viele Datensätze hat die Tabelle?"
+            en: "{{t.text}} Each of these pieces of information becomes a field. How many records does the table have?"
+        answer: { value: "t.anzahl", compare: { number: { format: integer } } }
+        mistakes:
+          - value: "t.felder"
+            message:
+              de: "Das ist die Zahl der Datenfelder, also der Spalten. Ein Datensatz ist eine Zeile: ein Objekt."
+              en: "That is the number of fields, so of columns. A record is a row: one object."
+          - value: "t.anzahl + 1"
+            message:
+              de: "Die Kopfzeile mit den Namen der Datenfelder ist kein Datensatz. Zähle nur die Zeilen mit Werten."
+              en: "The header row with the names of the fields is not a record. Count only the rows with values."
+        hint:
+          de: Jedes Objekt, das gespeichert wird, ist eine Zeile.
+          en: Each object that is stored is one row.
+        steps:
+          - de: "Jedes Objekt wird ein Datensatz, also eine Zeile: {{t.anzahl}} Datensätze."
+            en: "Each object becomes a record, that is one row: {{t.anzahl}} records."
+          - de: "Die {{t.felder}} Angaben sind die Datenfelder, also die Spalten. Sie zählen hier nicht."
+            en: "The {{t.felder}} pieces of information are the fields, that is the columns. They do not count here."
+      - type: matching
+        id: typ-in-sql
+        text:
+          de: Welcher SQL-Datentyp passt zu jedem Datenfeld?
+          en: Which SQL data type fits each field?
+        pairs:
+          - left:
+              de: "plz (Postleitzahl), z. B. 01067"
+              en: "plz (postcode), e.g. 01067"
+            right:
+              de: VARCHAR
+              en: VARCHAR
+          - left:
+              de: seiten, z. B. 212
+              en: seiten (pages), e.g. 212
+            right:
+              de: INTEGER
+              en: INTEGER
+          - left:
+              de: preis, z. B. 12.95
+              en: preis (price), e.g. 12.95
+            right:
+              de: DECIMAL(5,2)
+              en: DECIMAL(5,2)
+          - left:
+              de: zurueckgegeben, z. B. wahr
+              en: zurueckgegeben (returned), e.g. true
+            right:
+              de: BOOLEAN
+              en: BOOLEAN
+        explanation:
+          de: "Die Postleitzahl ist Text, weil sie mit 0 anfangen kann und man nicht mit ihr rechnet."
+          en: "The postcode is text because it can start with 0 and you never calculate with it."
+      - type: true-false
+        id: datensatz-spalte
+        text:
+          de: In der Tabelle buch ist ein Datensatz eine Spalte, zum Beispiel alle Titel.
+          en: In the table buch, a record is a column, for example all the titles.
+        answer: false
+        explanation:
+          de: "Ein Datensatz ist eine Zeile: alle Werte zu einem Buch. Die Spalte titel ist ein Datenfeld."
+          en: "A record is a row: all values about one book. The column titel is a field."
+      - type: single-choice
+        id: preis-schreiben
+        text:
+          de: "Ein Buch kostet 12,95 €. Wie steht der Preis in einem Datenfeld vom Typ DECIMAL(5,2)?"
+          en: "A book costs 12.95 euros. How is the price written in a field of type DECIMAL(5,2)?"
+        options:
+          - text:
+              de: "12.95"
+              en: "12.95"
+            correct: true
+            info:
+              de: "Richtig: in SQL mit Punkt, ohne Währung."
+              en: "Right: in SQL with a point, without the currency."
+          - text:
+              de: 12,95
+              en: 12,95
+            correct: false
+            info:
+              de: "In SQL trennt das Komma zwei Werte. Die Kommazahl schreibt man mit Punkt."
+              en: "In SQL a comma separates two values. A decimal number is written with a point."
+          - text:
+              de: "'12,95 €'"
+              en: "'12,95 €'"
+            correct: false
+            info:
+              de: "Das wäre ein Text. Mit einem Text kann die Datenbank nicht rechnen."
+              en: "That would be text. The database cannot calculate with text."
+          - text:
+              de: "1295"
+              en: "1295"
+            correct: false
+            info:
+              de: "Das wären 1295 Euro, und DECIMAL(5,2) erlaubt höchstens 999.99."
+              en: "That would be 1295 euros, and DECIMAL(5,2) allows at most 999.99."
+        explanation:
+          de: "Kommazahlen schreibt man in SQL mit Punkt: 12.95."
+          en: "In SQL, decimal numbers are written with a point: 12.95."
+      - type: text
+        text:
+          de: |
+            **Ben:** Und wenn zwei Bücher genau gleich heißen? Woran erkennt die Datenbank, welches gemeint ist?
+
+            **Frau Berg:** Gute Frage. Jede Tabelle braucht einen Schlüssel. Das ist der nächste Schritt.
+          en: |
+            **Ben:** And if two books have exactly the same title? How does the database know which one is meant?
+
+            **Frau Berg:** Good question. Every table needs a key. That's the next step.
